@@ -5,187 +5,224 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Endale (Dinh An Dai) · Protocol Engineer</title>
   <meta name="description" content="Dinh An Dai (Endale), Senior Protocol Engineer at Ninety Eight in Ho Chi Minh City. Blockchain infrastructure, smart contracts, Rust tooling, and Geckon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbfaf8;
-      --text: #1d1d1b;
-      --muted: #6b6a66;
-      --line: #e4e2dd;
-      --accent: #2f5d8a;
-      --card: #ffffff;
+      color-scheme: light dark;
+      --night: #0e0e0d;
+      --gold: #c5a059;
+      --gold-ink: light-dark(#8a6a2f, #d9b876);
+      --bg: light-dark(#f8f5ee, #121211);
+      --card: light-dark(#ffffff, #1a1a18);
+      --ink: light-dark(#1c1b19, #e9e5dc);
+      --muted: light-dark(#6b675e, #a29d92);
+      --line: light-dark(#e6e0d3, #2b2a27);
+      --cobalt: #1f4fd8;
+      --orange: #ff6a13;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141413;
-        --text: #e8e6e1;
-        --muted: #9a978f;
-        --line: #2c2b29;
-        --accent: #8db4dc;
-        --card: #1b1b1a;
-      }
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    main { max-width: 720px; margin: 0 auto; padding: 56px 20px 72px; }
-    a { color: var(--accent); text-decoration: none; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
+    a { color: var(--gold-ink); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 4px; }
-    h2 {
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--muted); margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero { background: var(--night); color: #ece6d8; padding: 64px 0 56px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 85% 20%, rgba(197,160,89,.22), transparent 45%);
     }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+    .avatar { width: 148px; height: 148px; border-radius: 50%; border: 2px solid var(--gold); display: block; box-shadow: 0 0 0 6px rgba(197,160,89,.12); }
+    .hello { font-family: var(--mono); color: var(--gold); font-size: .9rem; margin: 0 0 6px; }
+    h1 { font-family: var(--mono); font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.08; margin: 0 0 10px; font-weight: 700; }
+    .tagline { margin: 0 0 6px; font-size: 1.05rem; }
+    .tagline b { color: var(--gold); font-weight: 600; }
+    .where { color: #a39d90; margin: 0 0 20px; font-size: .95rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pills a {
+      font-family: var(--mono); font-size: .82rem; color: #ece6d8; border: 1px solid rgba(197,160,89,.45);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .pills a:hover { background: var(--gold); color: var(--night); text-decoration: none; }
+    .stack { margin-top: 36px; font-family: var(--mono); font-size: .8rem; color: #8d887c; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .stack span::before { content: "◆ "; color: var(--gold); }
+    @media (max-width: 620px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .avatar { width: 112px; height: 112px; }
+    }
+
+    /* Sections */
+    section { padding: 48px 0 8px; }
+    h2 { font-family: var(--mono); font-size: 1.05rem; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: ""; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); }
     h3 { font-size: 1.05rem; margin: 0; }
     p { margin: 0 0 12px; }
     ul { margin: 6px 0 0; padding-left: 20px; }
     li { margin-bottom: 4px; }
-    .role { color: var(--muted); margin: 0 0 16px; }
-    .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.95rem; }
-    .entry { margin-bottom: 28px; }
-    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .when { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-    .meta { color: var(--muted); font-size: 0.92rem; margin: 2px 0 6px; }
-    .project { margin-bottom: 20px; }
-    .project p { margin: 4px 0 0; }
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 8px;
+
+    /* Work timeline */
+    .timeline { border-left: 2px solid var(--line); margin-left: 5px; }
+    .job { position: relative; padding: 0 0 28px 24px; }
+    .job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+    .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    .meta { color: var(--muted); font-size: .92rem; margin: 2px 0 6px; }
+    .award { display: inline-block; font-family: var(--mono); font-size: .75rem; background: rgba(197,160,89,.16); color: var(--gold-ink); padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
+
+    /* Geckon band */
+    .geckon { background: var(--cobalt); color: #fff; margin-top: 40px; padding: 48px 0; }
+    .geckon h2 { color: #fff; }
+    .geckon h2::before { background: var(--orange); }
+    .geckon a { color: #ffd2b8; }
+    .geckon-top { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+    .geckon ul { padding-left: 18px; }
+    .geckon strong { color: #ffd2b8; font-weight: 600; }
+    .leds { display: grid; grid-template-columns: repeat(4, 30px); gap: 7px; padding: 12px; background: #0b1b4a; border-radius: 10px; }
+    .leds i { width: 30px; height: 30px; border-radius: 6px; background: #fff; animation: glow 4s ease-in-out infinite; }
+    @keyframes glow {
+      0%, 100% { background: var(--orange); box-shadow: 0 0 12px rgba(255,106,19,.7); }
+      33% { background: #ffffff; box-shadow: 0 0 12px rgba(255,255,255,.6); }
+      66% { background: #5b8cff; box-shadow: 0 0 12px rgba(91,140,255,.7); }
     }
+    @media (prefers-reduced-motion: reduce) { .leds i { animation: none; } }
+    @media (max-width: 620px) { .geckon-top { grid-template-columns: 1fr; } }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 28px 0 0; }
     .gallery figure { margin: 0; }
-    .gallery img {
-      width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; display: block;
-      border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-    }
-    .shot-placeholder {
-      aspect-ratio: 9 / 19.5; border: 1px dashed var(--line); border-radius: 12px; background: var(--card);
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      color: var(--muted); font-size: 0.8rem; padding: 8px;
-    }
-    .gallery figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 6px; text-align: center; }
-    footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+    .gallery img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; display: block; border-radius: 16px; border: 3px solid #0b1b4a; }
+    .shot { aspect-ratio: 9 / 19.5; border: 2px dashed rgba(255,255,255,.45); border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .8rem; color: rgba(255,255,255,.75); padding: 8px; }
+    .gallery figcaption { font-family: var(--mono); font-size: .78rem; margin-top: 8px; text-align: center; color: rgba(255,255,255,.85); }
+
+    /* Projects */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--gold)); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .card h3 a { color: var(--ink); }
+    .card p { margin: 0; font-size: .93rem; color: var(--muted); flex: 1; }
+    .tag { font-family: var(--mono); font-size: .72rem; color: var(--c, var(--gold-ink)); }
+    .rust { --c: #ce422b; } .ts { --c: #3178c6; }
+    .more { margin-top: 16px; font-size: .95rem; }
+
+    footer { margin-top: 56px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    blockquote { margin: 0 0 12px; font-style: italic; }
+    blockquote span { font-style: normal; color: var(--gold-ink); }
   </style>
 </head>
 <body>
-<main>
 
-  <header>
-    <h1>Dinh An Dai (Endale)</h1>
-    <p class="role">Senior Protocol Engineer at Ninety Eight (Coin98) · Ho Chi Minh City, Vietnam</p>
-    <div class="links">
-      <a href="mailto:endadinh@gmail.com">Email</a>
-      <a href="https://github.com/0xendale">GitHub</a>
-      <a href="https://github.com/endale98">GitHub (work)</a>
-      <a href="https://www.linkedin.com/in/endadinh/">LinkedIn</a>
-      <!-- TODO(Endale): link to the CV once its new version is published -->
+  <header class="hero">
+    <div class="wrap">
+      <img class="avatar" src="assets/avatar.jpg" alt="Thoth, an ibis-headed figure with a gold sigil, Endale's avatar" width="148" height="148" />
+      <div>
+        <p class="hello">gm, I'm</p>
+        <h1>Endale</h1>
+        <p class="tagline"><b>Builder. Thinker. Tinkerer. Learner.</b></p>
+        <p class="where">Dinh An Dai · Senior Protocol Engineer at Ninety Eight (Coin98) · Ho Chi Minh City</p>
+        <nav class="pills">
+          <a href="https://github.com/0xendale">github</a>
+          <a href="https://github.com/endale98">github · work</a>
+          <a href="https://www.linkedin.com/in/endadinh/">linkedin</a>
+          <a href="mailto:endadinh@gmail.com">email</a>
+          <!-- TODO(Endale): CV link once the new version is published -->
+        </nav>
+      </div>
+    </div>
+    <div class="wrap stack">
+      <span>Rust</span><span>Solidity</span><span>Go</span><span>TypeScript</span><span>FunC</span><span>Move</span><span>Embedded Rust</span>
     </div>
   </header>
 
-  <section>
-    <h2>About</h2>
-    <p>I build blockchain infrastructure and production smart contracts. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
-    <p>Outside work I build Geckon, a BLE-controlled LED display with Rust firmware and a Flutter app, and small open-source Rust tools for data pipelines and AI coding agents.</p>
-  </section>
+  <main>
+    <section class="wrap">
+      <h2>About</h2>
+      <p>I build blockchain infrastructure and production smart contracts. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
+      <p>Outside work I build Geckon, a Bluetooth-controlled LED display with Rust firmware and a Flutter app, and small open-source Rust tools for data pipelines and AI coding agents.</p>
+    </section>
 
-  <section id="work">
-    <h2>Work</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Ninety Eight (Coin98)</h3>
-        <span class="when">Sep 2022 to present</span>
+    <section class="wrap" id="work">
+      <h2>Work</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-head"><h3>Ninety Eight (Coin98)</h3><span class="when">Sep 2022 → now</span></div>
+          <p class="meta">Senior Protocol Engineer since Dec 2025 · <a href="https://ne.xyz/">ne.xyz</a> <span class="award">Best Performance 2024</span></p>
+          <ul>
+            <li><a href="https://viction.xyz/">Viction</a>: core migration components from the legacy client to vic-geth (Go), shipped in the initial mainnet release; a Rust and PostgreSQL data backend in development.</li>
+            <li>Starship: the sale-round and sale-pool contract suite across EVM, Solana, Aptos and CosmWasm; 10+ launches raising $4M+. <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf">Audit report</a></li>
+            <li><a href="https://www.eternals.game/">Eternals</a>: the on-chain game contract suite on Viction; NFT and PFP collections traded $600K+.</li>
+            <li><a href="https://www.defusion.xyz/">Defusion</a>: the VIC staking protocol; 22M VIC staked, 94 masternodes and 9,000+ stakers as of Sep 2026.</li>
+            <li>TON: ported aggregator logic to FunC for SuperLink and Coin98 Vault.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head"><h3>Saros Finance</h3><span class="when">Sep 2024 → Sep 2025</span></div>
+          <p class="meta">Protocol Engineer · <a href="https://saros.xyz/">saros.xyz</a></p>
+          <ul>
+            <li>Reward-distribution contracts for the DLMM protocol.</li>
+            <li>A Rust SDK for quotes and swaps, integrated by MEXC, Jupiter and Raydium.</li>
+            <li>$100M+ peak TVL and $900M+ all-time volume. Audits: <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf">core</a>, <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf">rewards</a>.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head"><h3>Uniontek Training Technology JSC</h3><span class="when">Nov 2021 → 2022</span></div>
+          <p class="meta">Backend / Blockchain Developer</p>
+          <ul><li>Smart contracts and backend services, including SDKs and APIs for contract interaction.</li></ul>
+        </div>
       </div>
-      <p class="meta">Senior Protocol Engineer since Dec 2025, Protocol Engineer before that · Best Performance of the Year 2024 · <a href="https://ne.xyz/">ne.xyz</a></p>
-      <ul>
-        <li><a href="https://viction.xyz/">Viction</a>: core migration components from the legacy client to vic-geth (Go), shipped in the initial mainnet release; a Rust and PostgreSQL data backend in development.</li>
-        <li>Starship: the sale-round and sale-pool contract suite across EVM, Solana, Aptos and CosmWasm; 10+ launches raising $4M+. <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf">Audit report</a></li>
-        <li><a href="https://www.eternals.game/">Eternals</a>: the on-chain game contract suite on Viction; NFT and PFP collections traded $600K+.</li>
-        <li><a href="https://www.defusion.xyz/">Defusion</a>: the VIC staking protocol; 22M VIC staked, 94 masternodes and 9,000+ stakers as of Sep 2026.</li>
-        <li>TON: ported aggregator logic to FunC for SuperLink and Coin98 Vault.</li>
-      </ul>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Saros Finance</h3>
-        <span class="when">Sep 2024 to Sep 2025</span>
+    <section class="geckon" id="geckon">
+      <div class="wrap">
+        <div class="geckon-top">
+          <div>
+            <h2>Geckon</h2>
+            <p>A display system for collectibles: a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
+            <ul>
+              <li><strong>Firmware:</strong> async Rust (Embassy) on the nRF52840, with a BLE GATT server speaking a Protobuf contract, a WS2812B LED driver and an animation engine for 12-, 16- and 40-cell grids.</li>
+              <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects and a feed of collector posts.</li>
+              <li><strong>Backend:</strong> Firebase, with a Cloud Functions pipeline that verifies and moderates posted photos.</li>
+            </ul>
+            <!-- TODO(Endale): firmware repo link once public -->
+          </div>
+          <div class="leds" aria-hidden="true">
+            <i></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.75s"></i>
+            <i style="animation-delay:-1s"></i><i style="animation-delay:-1.25s"></i><i style="animation-delay:-1.5s"></i><i style="animation-delay:-1.75s"></i>
+            <i style="animation-delay:-2s"></i><i style="animation-delay:-2.25s"></i><i style="animation-delay:-2.5s"></i><i style="animation-delay:-2.75s"></i>
+            <i style="animation-delay:-3s"></i><i style="animation-delay:-3.25s"></i><i style="animation-delay:-3.5s"></i><i style="animation-delay:-3.75s"></i>
+          </div>
+        </div>
+        <!-- App screenshots: drop PNGs into assets/geckon/ and swap each .shot div for
+             <img src="assets/geckon/FILE.png" alt="..." loading="lazy" /> -->
+        <div class="gallery">
+          <figure><div class="shot">Screenshot to come</div><figcaption>Studio</figcaption></figure>
+          <figure><div class="shot">Screenshot to come</div><figcaption>Device scan</figcaption></figure>
+          <figure><div class="shot">Screenshot to come</div><figcaption>Feed</figcaption></figure>
+          <figure><div class="shot">Screenshot to come</div><figcaption>Hardware</figcaption></figure>
+        </div>
       </div>
-      <p class="meta">Protocol Engineer · <a href="https://saros.xyz/">saros.xyz</a></p>
-      <ul>
-        <li>Reward-distribution contracts for the DLMM protocol.</li>
-        <li>A Rust SDK for quotes and swaps, integrated by MEXC, Jupiter and Raydium.</li>
-        <li>The protocol reached $100M+ peak TVL and $900M+ all-time volume. Audits: <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf">core</a>, <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf">rewards</a>.</li>
-      </ul>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Uniontek Training Technology JSC</h3>
-        <span class="when">Nov 2021 to 2022</span>
+    <section class="wrap" id="projects">
+      <h2>Open source</h2>
+      <div class="cards">
+        <div class="card ts"><span class="tag">TypeScript · pre-release</span><h3><a href="https://github.com/0xendale/dyl">Draw Your Life</a></h3><p>A local film studio for scripts, shot plans, animation preview and video export.</p></div>
+        <div class="card rust"><span class="tag">Rust</span><h3><a href="https://github.com/0xendale/snapjudge">snapjudge</a></h3><p>Finds LLM call sites that make bounded decisions and measures whether a judge model can answer them.</p></div>
+        <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/game-theory-mcp">game-theory-mcp</a></h3><p>An MCP server that computes game-theory answers exactly instead of letting the model guess.</p></div>
+        <div class="card ts"><span class="tag">TypeScript · MCP</span><h3><a href="https://github.com/0xendale/evm-agent-toolkit">EVM Agent Toolkit</a></h3><p>Gives coding agents clean Slither, Foundry and simulation output.</p></div>
+        <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/pipeline-viz">pipeline-viz</a></h3><p>Shows where and why items stall in a Rust data pipeline, at zero cost when switched off.</p></div>
+        <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/tokio-cancel-guard">tokio-cancel-guard</a></h3><p>Cancellation-safety primitives for Tokio.</p></div>
       </div>
-      <p class="meta">Backend / Blockchain Developer</p>
-      <ul>
-        <li>Smart contracts and backend services, including SDKs and APIs for contract interaction.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="geckon">
-    <h2>Geckon</h2>
-    <p>Geckon is a display system for collectibles: a grid of RGB-lit cells controlled over Bluetooth from a phone app.</p>
-    <ul>
-      <li><strong>Firmware:</strong> async Rust (Embassy) on the nRF52840, with a BLE GATT server speaking a Protobuf contract, a WS2812B LED driver and an animation engine for 12-, 16- and 40-cell grids.</li>
-      <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects and a feed of collector posts.</li>
-      <li><strong>Backend:</strong> Firebase, with a Cloud Functions pipeline that verifies and moderates posted photos.</li>
-    </ul>
-    <!-- TODO(Endale): firmware repo link once public, e.g. <a href="https://github.com/geckon-labs/REPO">Firmware source</a> -->
-
-    <!-- App screenshots: drop PNGs into assets/geckon/ and swap each placeholder div for
-         <img src="assets/geckon/FILE.png" alt="..." loading="lazy" /> -->
-    <div class="gallery">
-      <figure><div class="shot-placeholder">Screenshot to come</div><figcaption>Studio</figcaption></figure>
-      <figure><div class="shot-placeholder">Screenshot to come</div><figcaption>Device scan</figcaption></figure>
-      <figure><div class="shot-placeholder">Screenshot to come</div><figcaption>Feed</figcaption></figure>
-      <figure><div class="shot-placeholder">Screenshot to come</div><figcaption>Hardware</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Open source</h2>
-    <div class="project">
-      <h3><a href="https://github.com/0xendale/dyl">Draw Your Life</a></h3>
-      <p>A local film studio for scripts, shot plans, animation preview and video export. Pre-release, TypeScript.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/0xendale/snapjudge">snapjudge</a></h3>
-      <p>Finds LLM call sites that make bounded decisions and measures whether a judge model can answer them. Rust.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/0xendale/game-theory-mcp">game-theory-mcp</a></h3>
-      <p>An MCP server that computes game-theory answers exactly instead of letting the model guess. Rust, on crates.io.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/0xendale/evm-agent-toolkit">EVM Agent Toolkit</a></h3>
-      <p>An MCP server that gives coding agents clean Slither, Foundry and simulation output. TypeScript.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/0xendale/pipeline-viz">pipeline-viz</a></h3>
-      <p>Shows where and why items stall in a Rust data pipeline, with zero cost when switched off. Rust, on crates.io.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/0xendale/tokio-cancel-guard">tokio-cancel-guard</a></h3>
-      <p>Cancellation-safety primitives for Tokio. Rust, on crates.io.</p>
-    </div>
-    <p>More, including <a href="https://github.com/0xendale/ecvrf">ecvrf</a> and <a href="https://github.com/Godz-Eyes/godz-eyes-bot">Godz Eyes Bot</a>, on <a href="https://github.com/0xendale?tab=repositories">GitHub</a>.</p>
-  </section>
+      <p class="more">More, including <a href="https://github.com/0xendale/ecvrf">ecvrf</a> and <a href="https://github.com/Godz-Eyes/godz-eyes-bot">Godz Eyes Bot</a>, on <a href="https://github.com/0xendale?tab=repositories">GitHub</a> →</p>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2026 Dinh An Dai</p>
+    <div class="wrap">
+      <blockquote>"Love is the expression of one's values." <span>— Ayn Rand</span></blockquote>
+      <p>© 2026 Dinh An Dai · Ho Chi Minh City</p>
+    </div>
   </footer>
 
-</main>
 </body>
 </html>
