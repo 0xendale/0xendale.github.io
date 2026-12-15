@@ -130,7 +130,7 @@
       </div>
     </div>
     <div class="wrap stack">
-      <span>Rust</span><span>Solidity</span><span>Go</span><span>TypeScript</span><span>FunC</span><span>Move</span><span>Embedded Rust</span>
+      <span>Rust</span><span>Solidity</span><span>Go</span><span>TypeScript</span><span>FunC</span><span>Move</span><span>Embedded C</span>
     </div>
   </header>
 
@@ -138,7 +138,7 @@
     <section class="wrap">
       <h2>About</h2>
       <p>I build blockchain infrastructure and production smart contracts. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
-      <p>Outside work I build Geckon, a Bluetooth-controlled LED display with Rust firmware and a Flutter app, and small open-source Rust tools for data pipelines and AI coding agents.</p>
+      <p>Outside work I build Geckon, a Bluetooth-controlled LED display with C firmware and a Flutter app, and small open-source Rust tools for data pipelines and AI coding agents.</p>
     </section>
 
     <section class="wrap" id="work">
@@ -179,7 +179,7 @@
             <h2>Geckon</h2>
             <p>A display system for collectibles: a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
             <ul>
-              <li><strong>Firmware:</strong> async Rust (Embassy) on the nRF52840, with a BLE GATT server speaking a Protobuf contract, a WS2812B LED driver and an animation engine for 12-, 16- and 40-cell grids.</li>
+              <li><strong>Firmware:</strong> written in C; it drives the LED grid and takes commands from the app over Bluetooth. <!-- TODO(Endale): add chip, stack and features once the C repo is checked --></li>
               <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects and a feed of collector posts.</li>
               <li><strong>Backend:</strong> Firebase, with a Cloud Functions pipeline that verifies and moderates posted photos.</li>
             </ul>
