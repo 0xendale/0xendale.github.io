@@ -52,7 +52,7 @@
     .stack span::before { content: "◆ "; color: var(--gold); }
     @media (max-width: 620px) {
       .hero .wrap { grid-template-columns: 1fr; }
-      .avatar { width: 112px; height: 112px; }
+      .avatar, .avatar-wrap { width: 112px; height: 112px; }
     }
 
     /* Sections */
@@ -108,13 +108,47 @@
     footer { margin-top: 56px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
     blockquote { margin: 0 0 12px; font-style: italic; }
     blockquote span { font-style: normal; color: var(--gold-ink); }
+
+    /* Motion */
+    .avatar-wrap { position: relative; width: 148px; height: 148px; }
+    .avatar-wrap::before {
+      content: ""; position: absolute; inset: -8px; border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0 55%, rgba(197,160,89,.9) 75%, transparent 90%);
+      -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%);
+      animation: spin 9s linear infinite;
+    }
+    .avatar-wrap .avatar { position: relative; width: 100%; height: 100%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero::before { animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-8%, 6%); } }
+    .hello::after { content: "▍"; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero h1, .hero .tagline, .hero .where, .hero .pills, .hero .stack { animation: rise .7s ease-out both; }
+    .hero .tagline { animation-delay: .1s; } .hero .where { animation-delay: .2s; }
+    .hero .pills { animation-delay: .3s; } .hero .stack { animation-delay: .45s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .job::before { transition: background .4s ease, box-shadow .4s ease; }
+    .job.in::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(197,160,89,.18); }
+    .card { transition: opacity .7s ease, transform .3s ease, box-shadow .25s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -14px rgba(0,0,0,.35); }
+    .pills a { transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .pills a:hover { transform: translateY(-2px); }
+    .gallery figure { transition: opacity .7s ease, transform .3s ease; }
+    .gallery figure:hover { transform: translateY(-6px) rotate(-1deg); }
+    .side { font-family: var(--mono); font-size: .75rem; color: #ffd2b8; border: 1px solid rgba(255,210,184,.5); padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
 
   <header class="hero">
     <div class="wrap">
-      <img class="avatar" src="assets/avatar.jpg" alt="Thoth, an ibis-headed figure with a gold sigil, Endale's avatar" width="148" height="148" />
+      <div class="avatar-wrap"><img class="avatar" src="assets/avatar.jpg" alt="Thoth, an ibis-headed figure with a gold sigil, Endale's avatar" width="148" height="148" /></div>
       <div>
         <p class="hello">gm, I'm</p>
         <h1>Endale</h1>
@@ -176,8 +210,8 @@
       <div class="wrap">
         <div class="geckon-top">
           <div>
-            <h2>Geckon</h2>
-            <p>A display system for collectibles: a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
+            <h2>Geckon <span class="side">side project</span></h2>
+            <p>A side project of mine: a display system for collectibles, a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
             <ul>
               <li><strong>Firmware:</strong> written in C; it drives the LED grid and takes commands from the app over Bluetooth. <!-- TODO(Endale): add chip, stack and features once the C repo is checked --></li>
               <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects and a feed of collector posts.</li>
@@ -186,10 +220,7 @@
             <!-- TODO(Endale): firmware repo link once public -->
           </div>
           <div class="leds" aria-hidden="true">
-            <i></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.75s"></i>
-            <i style="animation-delay:-1s"></i><i style="animation-delay:-1.25s"></i><i style="animation-delay:-1.5s"></i><i style="animation-delay:-1.75s"></i>
-            <i style="animation-delay:-2s"></i><i style="animation-delay:-2.25s"></i><i style="animation-delay:-2.5s"></i><i style="animation-delay:-2.75s"></i>
-            <i style="animation-delay:-3s"></i><i style="animation-delay:-3.25s"></i><i style="animation-delay:-3.5s"></i><i style="animation-delay:-3.75s"></i>
+            <i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-1.75s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-1.75s"></i><i style="animation-delay:-2.10s"></i>
           </div>
         </div>
         <!-- App screenshots: drop PNGs into assets/geckon/ and swap each .shot div for
@@ -223,6 +254,17 @@
       <p>© 2026 Dinh An Dai · Ho Chi Minh City</p>
     </div>
   </footer>
+
+<script>
+{
+  const els = document.querySelectorAll('main section, .job, .card, .gallery figure');
+  els.forEach(e => e.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(e => io.observe(e));
+}
+</script>
 
 </body>
 </html>
