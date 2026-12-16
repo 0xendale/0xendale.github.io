@@ -198,6 +198,35 @@
     @keyframes toast { 0% { opacity: 0; translate: -50% 16px; } 12%, 80% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% -8px; } }
     .hint { font-family: var(--mono); font-size: .75rem; opacity: .55; }
     @media (prefers-reduced-motion: reduce) { .hexfield, .hint { display: none; } .job::before { rotate: 0deg; } }
+
+    /* Round 3: fly-in text, a block-chain work timeline, and AI touches (token streaming,
+       a node network in the hero). All of it is added by the last script; without it the page is static. */
+    .net { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .ch { display: inline-block; --k: clamp(0, calc(var(--e, 1) * 1.6 - var(--d, 0)), 1);
+      translate: calc((1 - var(--k)) * var(--dx, 0px)) calc((1 - var(--k)) * var(--dy, 0px));
+      rotate: calc((1 - var(--k)) * var(--r, 0deg)); scale: calc(.6 + var(--k) * .4); opacity: calc(.1 + var(--k) * .9); }
+    .w { display: inline-block; --k: clamp(0, calc(var(--e, 1) * 1.7 - var(--d, 0)), 1);
+      translate: 0 calc((1 - var(--k)) * 26px); rotate: calc((1 - var(--k)) * var(--r, 0deg)); opacity: calc(var(--k) * 1); }
+    .sc.split { translate: none; opacity: 1; }
+    .tok { opacity: 0; transition: opacity .25s ease, filter .25s ease; filter: blur(3px); }
+    .tok.on { opacity: 1; filter: none; }
+    .caret { display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--gold); opacity: .8;
+      animation: blink 1s steps(1) infinite; }
+    .blk { display: flex; flex-wrap: wrap; gap: 2px 14px; font-family: var(--mono); font-size: .7rem; color: var(--muted); margin: 0 0 6px; }
+    .blk b { color: var(--gold-ink); font-weight: 500; }
+    .blk .hash { font-variant-numeric: tabular-nums; }
+    .blk .ok { color: #6f9e7a; opacity: 0; translate: -6px 0; transition: opacity .4s ease, translate .4s ease; }
+    .job.mined .blk .ok { opacity: 1; translate: 0 0; }
+    .job.mining .blk .hash { color: var(--gold-ink); }
+    .job::after { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 3px; pointer-events: none;
+      border: 2px solid var(--gold); opacity: 0; }
+    .job.mined::after { animation: ping .9s ease-out 1; }
+    @keyframes ping { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.6; } }
+    .agent { position: absolute; z-index: 1; pointer-events: none; font-family: var(--mono); font-size: .68rem; color: var(--gold);
+      border: 1px solid rgba(200,173,127,.45); background: rgba(28,31,38,.8); padding: 2px 8px; border-radius: 999px;
+      translate: 14px 14px; opacity: 0; transition: opacity .3s ease; white-space: nowrap; }
+    .hero:hover .agent { opacity: 1; }
+    @media (hover: none) { .agent { display: none; } }
   </style>
 </head>
 <body>
@@ -505,6 +534,172 @@
   if (vid) new IntersectionObserver(([en]) => { if (en.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }, { threshold: .5 }).observe(vid);
 
   console.log('%cgm, curious one. Source: https://github.com/0xendale/0xendale.github.io', 'color:#c8ad7f;font-family:monospace');
+})();
+</script>
+
+<script>
+// Round 3 motion: fly-in headings and words, the work timeline as a chain of mined blocks,
+// AI-style token streaming, and a node network with an "agent" cursor in the hero.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const small = matchMedia('(max-width: 620px)').matches;
+
+  // 1. Headings: each letter flies in from a random spot as the heading scrolls into view.
+  const heads = [...document.querySelectorAll('main h2')];
+  heads.forEach(h => {
+    const label = h.textContent.replace(/\s+/g, ' ').trim();
+    h.setAttribute('aria-label', label);
+    [...h.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => {
+      const chars = [...n.textContent], frag = document.createDocumentFragment();
+      chars.forEach((c, i) => {
+        if (c === ' ') { frag.append(' '); return; }
+        const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
+        s.style.cssText = `--dx:${rand(-70, 70).toFixed(0)}px;--dy:${rand(-50, 30).toFixed(0)}px;--r:${rand(-120, 120).toFixed(0)}deg;--d:${(i / chars.length * .6).toFixed(3)}`;
+        frag.append(s);
+      });
+      n.replaceWith(frag);
+    });
+  });
+
+  // 2. About: words hop up into place one after another while you scroll.
+  const paras = [...document.querySelectorAll('#about p')];
+  paras.forEach(p => {
+    p.classList.add('split');
+    const walk = (node) => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const parts = n.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+        parts.forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(p);
+    const words = [...p.querySelectorAll('.w')];
+    words.forEach((w, i) => w.style.cssText = `--d:${(i / words.length * .7).toFixed(3)};--r:${rand(-8, 8).toFixed(1)}deg`);
+  });
+
+  // 3. Work timeline as a chain: each job is a block whose hash covers its text and the block below it.
+  const fnv = (str, seed) => { let h = seed >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const hex = (n) => n.toString(16).padStart(8, '0');
+  const hashOf = (str) => hex(fnv(str, 2166136261)) + hex(fnv(str, 0x9e3779b9)) + hex(fnv(str, 0x85ebca6b)) + hex(fnv(str, 0xc2b2ae35));
+  const short = (h) => '0x' + h.slice(0, 6) + '…' + h.slice(-4);
+  const jobs = [...document.querySelectorAll('.job')];
+  let prev = '0'.repeat(32);
+  const blocks = jobs.slice().reverse().map((job, height) => {
+    const h = hashOf(prev + job.textContent.replace(/\s+/g, ' '));
+    const row = document.createElement('p'); row.className = 'blk'; row.setAttribute('aria-hidden', 'true');
+    row.innerHTML = `<span><b>block #${String(height).padStart(3, '0')}</b></span><span class="hash"></span><span>prev ${short(prev)}</span><span class="ok">✓ confirmed</span>`;
+    job.prepend(row);
+    const b = { job, final: short(h), el: row.querySelector('.hash'), done: false };
+    b.el.textContent = 'hash ' + short('0'.repeat(32));
+    prev = h; return b;
+  });
+  const HEX = '0123456789abcdef';
+  const mine = (b) => {
+    b.done = true; b.job.classList.add('mining');
+    const start = performance.now(), dur = 900;
+    const tick = (now) => {
+      const t = (now - start) / dur, fixed = Math.floor(clamp(t) * b.final.length);
+      b.el.textContent = 'hash ' + [...b.final].map((c, i) => i < fixed || c === '…' || i < 2 ? c : HEX[Math.floor(Math.random() * 16)]).join('');
+      if (t < 1) requestAnimationFrame(tick);
+      else { b.el.textContent = 'hash ' + b.final; b.job.classList.remove('mining'); b.job.classList.add('mined'); }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // Scroll loop for the parts above.
+  let queued = false;
+  const update = () => {
+    queued = false; const vh = innerHeight;
+    heads.forEach(h => h.style.setProperty('--e', ease(clamp((vh * .95 - h.getBoundingClientRect().top) / (vh * .35))).toFixed(3)));
+    paras.forEach(p => p.style.setProperty('--e', ease(clamp((vh * .95 - p.getBoundingClientRect().top) / (vh * .45))).toFixed(3)));
+    blocks.forEach(b => { if (!b.done && b.job.classList.contains('lit')) mine(b); });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); update();
+
+  // 4. Token streaming, like a model writing: the tagline on load, each project card's line when it shows up.
+  const tokenize = (el) => {
+    const words = el.textContent.split(/(\s+)/); el.textContent = '';
+    const toks = [];
+    words.forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { el.append(t); return; }
+      const s = document.createElement('span'); s.className = 'tok'; s.textContent = t; el.append(s); toks.push(s); });
+    return toks;
+  };
+  const prep = (el) => { const label = el.textContent; el._toks = tokenize(el); el.setAttribute('aria-label', label); };
+  const stream = (el, delay, gap) => {
+    if (!el._toks) prep(el);
+    const toks = el._toks;
+    const caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+    let i = 0;
+    const next = () => {
+      if (i < toks.length) { toks[i].classList.add('on'); toks[i].after(caret); i++; setTimeout(next, gap + Math.random() * gap); }
+      else setTimeout(() => caret.remove(), 900);
+    };
+    setTimeout(next, delay);
+  };
+  const tag = document.querySelector('.tagline b');
+  if (tag) stream(tag, 900, 110);
+  const cardIo = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; cardIo.unobserve(en.target); stream(en.target, 150, 28);
+  }), { threshold: .6 });
+  document.querySelectorAll('.card p').forEach(p => { prep(p); cardIo.observe(p); });
+
+  // 5. Node network in the hero: points drift and link up, packets run along the links,
+  // and the cursor acts as an "agent" node that connects to whatever is near it.
+  const hero = document.querySelector('.hero');
+  const cv = document.createElement('canvas'); cv.className = 'net'; cv.setAttribute('aria-hidden', 'true');
+  hero.prepend(cv);
+  const agent = document.createElement('span'); agent.className = 'agent'; agent.setAttribute('aria-hidden', 'true'); agent.textContent = 'agent · thinking';
+  hero.append(agent);
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, nodes = [], packets = [], mx = -999, my = -999, on = true, raf = 0;
+  const LINK = small ? 90 : 120;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5); W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(small ? 26 : 48, Math.round(W * H / 16000));
+    nodes = Array.from({ length: n }, () => ({ x: rand(0, W), y: rand(0, H), vx: rand(-.18, .18), vy: rand(-.18, .18), b: Math.random() < .25 }));
+    packets = [];
+  };
+  const frame = () => {
+    raf = 0; if (!on) return;
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
+    const links = [];
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < LINK) { links.push([a, b]); ctx.strokeStyle = `rgba(200,173,127,${(.16 * (1 - d / LINK)).toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    nodes.forEach(p => {
+      const d = Math.hypot(p.x - mx, p.y - my);
+      if (d < 170) { ctx.strokeStyle = `rgba(147,174,224,${(.45 * (1 - d / 170)).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+      ctx.fillStyle = p.b ? 'rgba(147,174,224,.55)' : 'rgba(200,173,127,.45)';
+      if (p.b) ctx.fillRect(p.x - 2, p.y - 2, 4, 4); else { ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283); ctx.fill(); }
+    });
+    if (links.length && packets.length < (small ? 3 : 6) && Math.random() < .05) { const [a, b] = links[Math.floor(Math.random() * links.length)]; packets.push({ a, b, t: 0 }); }
+    packets = packets.filter(k => (k.t += .02) < 1);
+    packets.forEach(k => { const x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
+      ctx.fillStyle = 'rgba(233,162,124,.85)'; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); });
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (on && !raf) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(([en]) => { on = en.isIntersecting && !document.hidden; start(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { on = !document.hidden; start(); });
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    agent.style.left = mx + 'px'; agent.style.top = my + 'px';
+  });
+  hero.addEventListener('pointerleave', () => { mx = my = -999; });
+  addEventListener('resize', size);
+  size(); start();
 })();
 </script>
 
