@@ -11,16 +11,17 @@
   <style>
     :root {
       color-scheme: light dark;
-      --night: #0e0e0d;
-      --gold: #c5a059;
-      --gold-ink: light-dark(#8a6a2f, #d9b876);
-      --bg: light-dark(#f8f5ee, #121211);
-      --card: light-dark(#ffffff, #1a1a18);
-      --ink: light-dark(#1c1b19, #e9e5dc);
-      --muted: light-dark(#6b675e, #a29d92);
-      --line: light-dark(#e6e0d3, #2b2a27);
-      --cobalt: #1f4fd8;
-      --orange: #ff6a13;
+      --night: #1c1f26;
+      --gold: #c8ad7f;
+      --gold-ink: light-dark(#86693b, #d6bf95);
+      --bg: light-dark(#f7f4ee, #16171b);
+      --card: light-dark(#fffdf9, #1e2026);
+      --ink: light-dark(#2a2926, #e4e1da);
+      --muted: light-dark(#706c64, #9d9a93);
+      --line: light-dark(#e7e1d6, #2c2e35);
+      --cobalt: #2f3d5c;
+      --cobalt-deep: #222c44;
+      --orange: #e9a27c;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; min-width: 0; }
@@ -30,25 +31,25 @@
     .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
     /* Hero */
-    .hero { background: var(--night); color: #ece6d8; padding: 64px 0 56px; position: relative; overflow: hidden; }
+    .hero { background: var(--night); color: #e8e3d8; padding: 64px 0 56px; position: relative; overflow: hidden; }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(circle at 85% 20%, rgba(197,160,89,.22), transparent 45%);
+      background: radial-gradient(circle at 85% 20%, rgba(200,173,127,.14), transparent 45%);
     }
     .hero .wrap { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
-    .avatar { width: 148px; height: 148px; border-radius: 50%; border: 2px solid var(--gold); display: block; box-shadow: 0 0 0 6px rgba(197,160,89,.12); }
+    .avatar { width: 148px; height: 148px; border-radius: 50%; border: 2px solid var(--gold); display: block; box-shadow: 0 0 0 6px rgba(200,173,127,.10); object-fit: cover; }
     .hello { font-family: var(--mono); color: var(--gold); font-size: .9rem; margin: 0 0 6px; }
     h1 { font-family: var(--mono); font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.08; margin: 0 0 10px; font-weight: 700; }
     .tagline { margin: 0 0 6px; font-size: 1.05rem; }
     .tagline b { color: var(--gold); font-weight: 600; }
-    .where { color: #a39d90; margin: 0 0 20px; font-size: .95rem; }
+    .where { color: #a8a399; margin: 0 0 20px; font-size: .95rem; }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pills a {
-      font-family: var(--mono); font-size: .82rem; color: #ece6d8; border: 1px solid rgba(197,160,89,.45);
+      font-family: var(--mono); font-size: .82rem; color: #e8e3d8; border: 1px solid rgba(200,173,127,.4);
       padding: 6px 12px; border-radius: 999px;
     }
     .pills a:hover { background: var(--gold); color: var(--night); text-decoration: none; }
-    .stack { margin-top: 36px; font-family: var(--mono); font-size: .8rem; color: #8d887c; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .stack { margin-top: 36px; font-family: var(--mono); font-size: .8rem; color: #9a958a; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .stack span::before { content: "◆ "; color: var(--gold); }
     @media (max-width: 620px) {
       .hero .wrap { grid-template-columns: 1fr; }
@@ -71,28 +72,29 @@
     .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
     .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
     .meta { color: var(--muted); font-size: .92rem; margin: 2px 0 6px; }
-    .award { display: inline-block; font-family: var(--mono); font-size: .75rem; background: rgba(197,160,89,.16); color: var(--gold-ink); padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
+    .award { display: inline-block; font-family: var(--mono); font-size: .75rem; background: rgba(200,173,127,.16); color: var(--gold-ink); padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
 
     /* Geckon band */
     .geckon { background: var(--cobalt); color: #fff; margin-top: 40px; padding: 48px 0; }
     .geckon h2 { color: #fff; }
     .geckon h2::before { background: var(--orange); }
-    .geckon a { color: #ffd2b8; }
+    .geckon a { color: #f6cdb5; }
     .geckon-top { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
     .geckon ul { padding-left: 18px; }
-    .geckon strong { color: #ffd2b8; font-weight: 600; }
-    .leds { display: grid; grid-template-columns: repeat(4, 30px); gap: 7px; padding: 12px; background: #0b1b4a; border-radius: 10px; }
+    .geckon strong { color: #f6cdb5; font-weight: 600; }
+    .leds { display: grid; grid-template-columns: repeat(4, 30px); gap: 7px; padding: 12px; background: var(--cobalt-deep); border-radius: 10px; }
     .leds i { width: 30px; height: 30px; border-radius: 6px; background: #fff; animation: glow 4s ease-in-out infinite; }
     @keyframes glow {
-      0%, 100% { background: var(--orange); box-shadow: 0 0 12px rgba(255,106,19,.7); }
-      33% { background: #ffffff; box-shadow: 0 0 12px rgba(255,255,255,.6); }
-      66% { background: #5b8cff; box-shadow: 0 0 12px rgba(91,140,255,.7); }
+      0%, 100% { background: var(--orange); box-shadow: 0 0 10px rgba(233,162,124,.45); }
+      33% { background: #f3ede2; box-shadow: 0 0 10px rgba(243,237,226,.4); }
+      66% { background: #93aee0; box-shadow: 0 0 10px rgba(147,174,224,.45); }
     }
     @media (prefers-reduced-motion: reduce) { .leds i { animation: none; } }
     @media (max-width: 620px) { .geckon-top { grid-template-columns: 1fr; } }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 28px 0 0; }
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 28px 0 0; align-items: start; }
+    @media (max-width: 720px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
     .gallery figure { margin: 0; }
-    .gallery img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; display: block; border-radius: 16px; border: 3px solid #0b1b4a; }
+    .gallery img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; display: block; border-radius: 14px; border: 3px solid var(--cobalt-deep); }
     .shot { aspect-ratio: 9 / 19.5; border: 2px dashed rgba(255,255,255,.45); border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .8rem; color: rgba(255,255,255,.75); padding: 8px; }
     .gallery figcaption { font-family: var(--mono); font-size: .78rem; margin-top: 8px; text-align: center; color: rgba(255,255,255,.85); }
 
@@ -102,7 +104,7 @@
     .card h3 a { color: var(--ink); }
     .card p { margin: 0; font-size: .93rem; color: var(--muted); flex: 1; }
     .tag { font-family: var(--mono); font-size: .72rem; color: var(--c, var(--gold-ink)); }
-    .rust { --c: #ce422b; } .ts { --c: #3178c6; }
+    .rust { --c: #b8705c; } .ts { --c: #5b82ad; }
     .more { margin-top: 16px; font-size: .95rem; }
 
     footer { margin-top: 56px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
@@ -113,7 +115,7 @@
     .avatar-wrap { position: relative; width: 148px; height: 148px; }
     .avatar-wrap::before {
       content: ""; position: absolute; inset: -8px; border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0 55%, rgba(197,160,89,.9) 75%, transparent 90%);
+      background: conic-gradient(from 0deg, transparent 0 55%, rgba(200,173,127,.75) 75%, transparent 90%);
       -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%);
       animation: spin 9s linear infinite;
     }
@@ -128,14 +130,14 @@
     .hero .pills { animation-delay: .3s; } .hero .stack { animation-delay: .45s; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .job::before { transition: background .4s ease, box-shadow .4s ease; }
-    .job.lit::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(197,160,89,.18); }
+    .job.lit::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(200,173,127,.16); }
     .card { transition: transform .3s ease, box-shadow .25s ease; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -14px rgba(0,0,0,.35); }
     .pills a { transition: background .2s ease, color .2s ease, transform .2s ease; }
     .pills a:hover { transform: translateY(-2px); }
     .gallery figure { transition: transform .3s ease; }
-    .gallery figure:hover { transform: translateY(-6px) rotate(-1deg); }
-    .side { font-family: var(--mono); font-size: .75rem; color: #ffd2b8; border: 1px solid rgba(255,210,184,.5); padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+    .gallery figure:hover { transform: translateY(-6px); }
+    .side { font-family: var(--mono); font-size: .75rem; color: #f6cdb5; border: 1px solid rgba(246,205,181,.45); padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -161,24 +163,21 @@
     .card:nth-child(even) { --tilt: 3deg; }
     .leds.live i { animation: none; }
     .leds { rotate: calc((var(--v, .5) - .5) * -16deg); scale: calc(.88 + var(--e, 1) * .14); }
-    .gallery figure { translate: 0 calc((.5 - var(--v, .5)) * var(--k, 0px)); }
-    .gallery figure:nth-child(1) { --k: 50px; } .gallery figure:nth-child(2) { --k: 110px; }
-    .gallery figure:nth-child(3) { --k: 70px; }  .gallery figure:nth-child(4) { --k: 130px; }
-    .gallery figure:nth-child(5) { --k: 90px; }  .gallery figure:nth-child(6) { --k: 40px; }
+    .gallery { translate: 0 calc((1 - var(--e, 1)) * 30px); opacity: var(--e, 1); }
     .gallery img { height: auto; cursor: zoom-in; }
     .demo { margin: 40px auto 0; max-width: 300px; text-align: center; }
-    .demo video { width: 100%; height: auto; display: block; border-radius: 20px; border: 3px solid #0b1b4a; background: #0b1b4a;
-      box-shadow: 0 18px 40px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(255,106,19,.35); }
+    .demo video { width: 100%; height: auto; display: block; border-radius: 20px; border: 3px solid var(--cobalt-deep); background: var(--cobalt-deep);
+      box-shadow: 0 18px 40px -18px rgba(0,0,0,.5), 0 0 0 1px rgba(233,162,124,.3); }
     .demo figcaption { font-family: var(--mono); font-size: .78rem; margin-top: 10px; color: rgba(255,255,255,.85); }
     .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 420px); }
-    .lightbox::backdrop { background: rgba(8,10,20,.82); }
+    .lightbox::backdrop { background: rgba(20,22,30,.82); }
     .lightbox img { width: 100%; height: auto; max-height: 90vh; object-fit: contain; display: block; border-radius: 18px; }
 
     /* Extra flavour: hex field and cursor glow in the hero, decoding name,
        blocks on the timeline, tilt cards, magnetic pills, counters, and an easter egg. */
     .hexfield { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--glow, 0); transition: opacity .4s ease;
-      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(197,160,89,.16), transparent 70%); }
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(200,173,127,.12), transparent 70%); }
     h1 { cursor: default; font-variant-numeric: tabular-nums; }
     h1 .scr { color: var(--gold); opacity: .8; }
     .job::before { border-radius: 3px; rotate: 45deg; transition: background .4s ease, box-shadow .4s ease, rotate .5s cubic-bezier(.3,1.6,.5,1); }
@@ -186,7 +185,7 @@
     .card { position: relative; transform-style: preserve-3d; }
     .card.tilting { transition: transform .08s linear, box-shadow .25s ease; }
     .card::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; opacity: 0; transition: opacity .25s ease;
-      background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 50%), rgba(197,160,89,.18), transparent 65%); }
+      background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 50%), rgba(200,173,127,.14), transparent 65%); }
     .card.tilting::after { opacity: 1; }
     .pills a { display: inline-block; }
     .num { font-variant-numeric: tabular-nums; }
@@ -207,7 +206,7 @@
   <header class="hero">
     <canvas class="hexfield" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="avatar-wrap"><img class="avatar" src="assets/avatar.jpg" alt="Thoth, an ibis-headed figure with a gold sigil, Endale's avatar" width="148" height="148" /></div>
+      <div class="avatar-wrap"><img class="avatar" src="assets/avatar.webp" alt="Endale's avatar: a raven in sunglasses and a hoodie holding a Works on My Machine mug" width="148" height="148" /></div>
       <div class="intro">
         <p class="hello">gm, I'm</p>
         <h1 aria-label="Endale">Endale</h1>
@@ -223,7 +222,7 @@
       </div>
     </div>
     <div class="wrap stack">
-      <span>Rust</span><span>Solidity</span><span>Go</span><span>TypeScript</span><span>FunC</span><span>Move</span><span>Embedded C</span>
+      <span>Rust</span><span>Go</span><span>TypeScript</span><span>Smart contracts · EVM, Solana, TON</span>
     </div>
   </header>
 
@@ -231,7 +230,7 @@
     <section class="wrap" id="about">
       <h2>About</h2>
       <p>I build blockchain infrastructure and production smart contracts. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
-      <p>Outside work I build Geckon, a Bluetooth-controlled LED display with C firmware and a Flutter app, and small open-source Rust tools for data pipelines and AI coding agents.</p>
+      <p>Outside work I write small open-source Rust and TypeScript tools for data pipelines and AI coding agents, and tinker with Geckon, a hobby LED display for collectibles.</p>
     </section>
 
     <section class="wrap" id="work">
@@ -272,7 +271,7 @@
             <h2>Geckon <span class="side">side project</span></h2>
             <p>A side project of mine: a display system for collectibles, a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
             <ul>
-              <li><strong>Firmware:</strong> C/C++ on a Pro Micro nRF52840 (Arduino core, PlatformIO). It drives a 144-LED WS2812B 5050 RGBIC strip as 36 cells, talks to the app over a custom Bluetooth LE service with a hand-written protobuf wire format, runs nine effects that can travel across the grid, and takes updates over the air. <a href="https://github.com/geckon-labs/geckon-firmware-c">Source on GitHub</a> (MIT).</li>
+              <li><strong>Firmware:</strong> a hobby build on a Pro Micro nRF52840 that drives a 144-LED WS2812B strip as 36 cells, takes commands from the app over Bluetooth LE, runs nine light effects and updates over the air. <a href="https://github.com/geckon-labs/geckon-firmware-c">Source on GitHub</a> (MIT).</li>
               <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects, layouts for several units and a feed of collector posts.</li>
               <li><strong>Backend:</strong> Firebase, with a Cloud Functions pipeline that verifies and moderates posted photos.</li>
             </ul>
@@ -334,7 +333,7 @@
   const geckon = document.querySelector('.geckon');
   const leds = document.querySelector('.leds');
   const cells = [...leds.children];
-  const figs = [...document.querySelectorAll('.gallery figure')];
+  const gallery = document.querySelector('.gallery');
   leds.classList.add('live');
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -344,8 +343,8 @@
   // 0 as the element starts to show at the bottom, 1 as it leaves at the top.
   const through = (el, vh) => { const r = el.getBoundingClientRect(); return clamp((vh - r.top) / (vh + r.height)); };
 
-  // LED colours cycle orange -> white -> blue as you scroll, in a diagonal wave.
-  const palette = [[255,106,19],[255,255,255],[91,140,255]];
+  // LED colours cycle peach -> cream -> soft blue as you scroll, in a diagonal wave.
+  const palette = [[233,162,124],[243,237,226],[147,174,224]];
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const ledColour = (phase) => {
     const x = ((phase % 3) + 3) % 3, i = Math.floor(x), t = x - i;
@@ -373,11 +372,11 @@
     const gv = through(geckon, vh);
     leds.style.setProperty('--v', gv.toFixed(4));
     leds.style.setProperty('--e', entered(leds, vh).toFixed(3));
-    figs.forEach(f => f.style.setProperty('--v', through(f, vh).toFixed(4)));
+    gallery.style.setProperty('--e', entered(gallery, vh).toFixed(3));
     cells.forEach((c, n) => {
       const [r, g, b] = ledColour((Math.floor(n / 4) + n % 4) * 0.35 + sy / 110);
       c.style.background = `rgb(${r},${g},${b})`;
-      c.style.boxShadow = `0 0 12px rgba(${r},${g},${b},.7)`;
+      c.style.boxShadow = `0 0 10px rgba(${r},${g},${b},.45)`;
     });
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
@@ -428,7 +427,7 @@
       const x = c * CELL + CELL / 2, y = r * CELL + CELL / 2;
       const d = Math.hypot(x - mx, y - my), near = Math.max(0, 1 - d / 150) * heat;
       if (near > .2 && Math.random() < .08) grid[r * cols + c] = HEX[rnd(16)];
-      ctx.fillStyle = `rgba(197,160,89,${(.05 + near * .55).toFixed(3)})`;
+      ctx.fillStyle = `rgba(200,173,127,${(.04 + near * .45).toFixed(3)})`;
       ctx.fillText(grid[r * cols + c], x, y);
     }
   };
@@ -505,7 +504,7 @@
   const vid = document.querySelector('.demo video');
   if (vid) new IntersectionObserver(([en]) => { if (en.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }, { threshold: .5 }).observe(vid);
 
-  console.log('%cgm, curious one. Source: https://github.com/0xendale/0xendale.github.io', 'color:#c5a059;font-family:monospace');
+  console.log('%cgm, curious one. Source: https://github.com/0xendale/0xendale.github.io', 'color:#c8ad7f;font-family:monospace');
 })();
 </script>
 
