@@ -199,12 +199,8 @@
     .hint { font-family: var(--mono); font-size: .75rem; opacity: .55; }
     @media (prefers-reduced-motion: reduce) { .hexfield, .hint { display: none; } .job::before { rotate: 0deg; } }
 
-    /* Round 3: fly-in text, a block-chain work timeline, and AI touches (token streaming,
-       a node network in the hero). All of it is added by the last script; without it the page is static. */
-    .net { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .ch { display: inline-block; --k: clamp(0, calc(var(--e, 1) * 1.6 - var(--d, 0)), 1);
-      translate: calc((1 - var(--k)) * var(--dx, 0px)) calc((1 - var(--k)) * var(--dy, 0px));
-      rotate: calc((1 - var(--k)) * var(--r, 0deg)); scale: calc(.6 + var(--k) * .4); opacity: calc(.1 + var(--k) * .9); }
+    /* Blockchain and AI motion: hopping words, mined timeline blocks, token streaming, a 3D block chain in the hero
+       and a transaction rail. All of it is added by the motion script; without it the page is static. */
     .w { display: inline-block; --k: clamp(0, calc(var(--e, 1) * 1.7 - var(--d, 0)), 1);
       translate: 0 calc((1 - var(--k)) * 26px); rotate: calc((1 - var(--k)) * var(--r, 0deg)); opacity: calc(var(--k) * 1); }
     .sc.split { translate: none; opacity: 1; }
@@ -222,15 +218,26 @@
       border: 2px solid var(--gold); opacity: 0; }
     .job.mined::after { animation: ping .9s ease-out 1; }
     @keyframes ping { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.6; } }
-    .agent { position: absolute; z-index: 1; pointer-events: none; font-family: var(--mono); font-size: .68rem; color: var(--gold);
-      border: 1px solid rgba(200,173,127,.45); background: rgba(28,31,38,.8); padding: 2px 8px; border-radius: 999px;
-      translate: 14px 14px; opacity: 0; transition: opacity .3s ease; white-space: nowrap; }
-    .hero:hover .agent { opacity: 1; }
-    @media (hover: none) { .agent { display: none; } }
+    .chain3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .rail { position: fixed; left: 18px; top: 14vh; bottom: 14vh; width: 2px; z-index: 9; pointer-events: none;
+      background: rgba(160,155,145,.2); border-radius: 2px; }
+    .rail .fill { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(var(--gold), var(--orange));
+      transform-origin: 50% 0; scale: 1 var(--p, 0); }
+    .rail .tick { position: absolute; left: -3px; top: calc(var(--at, 0) * 100% - 4px); width: 8px; height: 8px; rotate: 45deg;
+      border: 1px solid rgba(200,173,127,.7); background: var(--bg); transition: background .4s ease; }
+    .rail .tick.done { background: var(--gold); }
+    .rail .pkt { position: absolute; left: -6px; top: calc(var(--p, 0) * 100% - 7px); width: 14px; height: 14px; rotate: 45deg; border-radius: 3px;
+      background: var(--orange); box-shadow: 0 0 0 4px rgba(233,162,124,.18), 0 0 18px rgba(233,162,124,.55); }
+    .rail .txl { position: absolute; left: 20px; top: calc(var(--p, 0) * 100% - 18px); display: flex; flex-direction: column;
+      font-family: var(--mono); font-size: .66rem; line-height: 1.4; color: var(--muted); white-space: nowrap;
+      background: var(--card); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; }
+    .rail .txs.ok { color: #6f9e7a; }
+    @media (max-width: 1320px) { .rail .txl { display: none; } }
+    @media (max-width: 700px) { .rail { left: auto; right: 5px; } .rail .tick { display: none; }
+      .rail .pkt { width: 9px; height: 9px; left: -3.5px; top: calc(var(--p, 0) * 100% - 4.5px); } }
   </style>
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
 
   <header class="hero">
     <canvas class="hexfield" aria-hidden="true"></canvas>
@@ -538,31 +545,14 @@
 </script>
 
 <script>
-// Round 3 motion: fly-in headings and words, the work timeline as a chain of mined blocks,
-// AI-style token streaming, and a node network with an "agent" cursor in the hero.
+// Motion: words that hop into place, the work timeline as a chain of mined blocks, AI-style token
+// streaming, and two signature pieces: a 3D block chain in the hero and a transaction that rides down the page.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const ease = (x) => 1 - Math.pow(1 - x, 3);
   const small = matchMedia('(max-width: 620px)').matches;
-
-  // 1. Headings: each letter flies in from a random spot as the heading scrolls into view.
-  const heads = [...document.querySelectorAll('main h2')];
-  heads.forEach(h => {
-    const label = h.textContent.replace(/\s+/g, ' ').trim();
-    h.setAttribute('aria-label', label);
-    [...h.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => {
-      const chars = [...n.textContent], frag = document.createDocumentFragment();
-      chars.forEach((c, i) => {
-        if (c === ' ') { frag.append(' '); return; }
-        const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
-        s.style.cssText = `--dx:${rand(-70, 70).toFixed(0)}px;--dy:${rand(-50, 30).toFixed(0)}px;--r:${rand(-120, 120).toFixed(0)}deg;--d:${(i / chars.length * .6).toFixed(3)}`;
-        frag.append(s);
-      });
-      n.replaceWith(frag);
-    });
-  });
 
   // 2. About: words hop up into place one after another while you scroll.
   const paras = [...document.querySelectorAll('#about p')];
@@ -617,7 +607,6 @@
   let queued = false;
   const update = () => {
     queued = false; const vh = innerHeight;
-    heads.forEach(h => h.style.setProperty('--e', ease(clamp((vh * .95 - h.getBoundingClientRect().top) / (vh * .35))).toFixed(3)));
     paras.forEach(p => p.style.setProperty('--e', ease(clamp((vh * .95 - p.getBoundingClientRect().top) / (vh * .45))).toFixed(3)));
     blocks.forEach(b => { if (!b.done && b.job.classList.contains('lit')) mine(b); });
   };
@@ -651,55 +640,145 @@
   }), { threshold: .6 });
   document.querySelectorAll('.card p').forEach(p => { prep(p); cardIo.observe(p); });
 
-  // 5. Node network in the hero: points drift and link up, packets run along the links,
-  // and the cursor acts as an "agent" node that connects to whatever is near it.
+  // 5. Signature one: a chain of 3D blocks in the hero. The blocks fly together from scattered
+  // vertices on load (mined one after another), link up, turn toward the cursor, and break apart
+  // again as you scroll past the hero.
   const hero = document.querySelector('.hero');
-  const cv = document.createElement('canvas'); cv.className = 'net'; cv.setAttribute('aria-hidden', 'true');
+  const cv = document.createElement('canvas'); cv.className = 'chain3d'; cv.setAttribute('aria-hidden', 'true');
   hero.prepend(cv);
-  const agent = document.createElement('span'); agent.className = 'agent'; agent.setAttribute('aria-hidden', 'true'); agent.textContent = 'agent · thinking';
-  hero.append(agent);
   const ctx = cv.getContext('2d');
-  let W = 0, H = 0, nodes = [], packets = [], mx = -999, my = -999, on = true, raf = 0;
-  const LINK = small ? 90 : 120;
-  const size = () => {
+  const CUBE = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const EDGES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const FACES = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]];
+  const N = 5, T0 = performance.now();
+  const chain = Array.from({ length: N }, (_, i) => ({
+    scatter: CUBE.map(() => [rand(-9, 9), rand(-7, 7), rand(-9, 9)]),
+    born: .35 + i * .42, flash: -1, label: '#' + String(i).padStart(3, '0') + ' ' + hashOf('block' + i).slice(0, 6)
+  }));
+  let W = 0, H = 0, u = 20, cx = 0, cy = 0, tx = 0, ty = 0, tgx = 0, tgy = 0, live = true, raf3 = 0;
+  const size3 = () => {
     const dpr = Math.min(devicePixelRatio || 1, 1.5); W = hero.clientWidth; H = hero.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(small ? 26 : 48, Math.round(W * H / 16000));
-    nodes = Array.from({ length: n }, () => ({ x: rand(0, W), y: rand(0, H), vx: rand(-.18, .18), vy: rand(-.18, .18), b: Math.random() < .25 }));
-    packets = [];
+    if (W > 820) { u = Math.min(24, W / 52); cx = W * .78; cy = H * .4; }
+    else if (W > 620) { u = 17; cx = W * .74; cy = H * .3; }
+    else { u = 12; cx = W * .66; cy = 92; }
   };
-  const frame = () => {
-    raf = 0; if (!on) return;
+  const F = 760;
+  const frame3 = (now) => {
+    raf3 = 0; if (!live) return;
+    const t = (now - T0) / 1000, hp = clamp(scrollY / hero.offsetHeight);
+    tx += (tgx - tx) * .06; ty += (tgy - ty) * .06;
+    const yaw = t * .16 + tx * .7 + hp * 1.4, pitch = -.38 + ty * .45 + hp * .3;
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const spread = 3.3 + hp * 2.2;
+    const proj = ([x, y, z]) => {
+      const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+      const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const k = F / (F + z2); return [cx + x1 * k, cy + y1 * k, z2];
+    };
     ctx.clearRect(0, 0, W, H);
-    nodes.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
-    const links = [];
-    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < LINK) { links.push([a, b]); ctx.strokeStyle = `rgba(200,173,127,${(.16 * (1 - d / LINK)).toFixed(3)})`;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-    }
-    nodes.forEach(p => {
-      const d = Math.hypot(p.x - mx, p.y - my);
-      if (d < 170) { ctx.strokeStyle = `rgba(147,174,224,${(.45 * (1 - d / 170)).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-      ctx.fillStyle = p.b ? 'rgba(147,174,224,.55)' : 'rgba(200,173,127,.45)';
-      if (p.b) ctx.fillRect(p.x - 2, p.y - 2, 4, 4); else { ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283); ctx.fill(); }
+    const drawn = chain.map((b, i) => {
+      const a = ease(clamp((t - b.born) / 1.1));
+      if (a >= 1 && b.flash < 0) b.flash = t;
+      const c = [(i - (N - 1) / 2) * spread * u, Math.sin(i * 1.3 + t * .9) * .7 * u, Math.cos(i * .9 + t * .6) * .9 * u];
+      const spin = t * .5 + i * .8, cs = Math.cos(spin), ss = Math.sin(spin);
+      const pts = CUBE.map((v, j) => {
+        const sc = b.scatter[j], blow = hp * 2.4;
+        const lx = v[0] * cs + v[2] * ss, lz = -v[0] * ss + v[2] * cs;
+        const px = (lx + (sc[0] - lx) * (1 - a) + sc[0] * blow * .3) * u;
+        const py = (v[1] + (sc[1] - v[1]) * (1 - a) + sc[1] * blow * .3) * u;
+        const pz = (lz + (sc[2] - lz) * (1 - a) + sc[2] * blow * .3) * u;
+        return proj([c[0] + px, c[1] + py, c[2] + pz]);
+      });
+      return { b, i, a, pts, mid: proj(c) };
     });
-    if (links.length && packets.length < (small ? 3 : 6) && Math.random() < .05) { const [a, b] = links[Math.floor(Math.random() * links.length)]; packets.push({ a, b, t: 0 }); }
-    packets = packets.filter(k => (k.t += .02) < 1);
-    packets.forEach(k => { const x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
-      ctx.fillStyle = 'rgba(233,162,124,.85)'; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); });
-    raf = requestAnimationFrame(frame);
+    const fade = 1 - hp * .85;
+    // links between neighbouring blocks, with a packet running along each
+    for (let i = 0; i < N - 1; i++) {
+      const A = drawn[i], B = drawn[i + 1]; if (A.a < .95 || B.a < .95) continue;
+      ctx.strokeStyle = `rgba(147,174,224,${(.38 * fade).toFixed(3)})`; ctx.setLineDash([4, 5]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(A.mid[0], A.mid[1]); ctx.lineTo(B.mid[0], B.mid[1]); ctx.stroke(); ctx.setLineDash([]);
+      const k = (t * .55 + i * .27) % 1;
+      ctx.fillStyle = `rgba(233,162,124,${(.9 * fade).toFixed(3)})`;
+      ctx.fillRect(A.mid[0] + (B.mid[0] - A.mid[0]) * k - 2, A.mid[1] + (B.mid[1] - A.mid[1]) * k - 2, 4, 4);
+    }
+    drawn.slice().sort((p, q) => q.mid[2] - p.mid[2]).forEach(({ b, i, a, pts, mid }) => {
+      const head = i === N - 1, al = (.25 + a * .75) * fade;
+      const rgb = head ? '147,174,224' : '200,173,127';
+      ctx.fillStyle = `rgba(${rgb},${(.05 * al).toFixed(3)})`;
+      FACES.forEach(f => { ctx.beginPath(); f.forEach((v, n) => n ? ctx.lineTo(pts[v][0], pts[v][1]) : ctx.moveTo(pts[v][0], pts[v][1])); ctx.closePath(); ctx.fill(); });
+      ctx.strokeStyle = `rgba(${rgb},${(.62 * al).toFixed(3)})`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); EDGES.forEach(([p, q]) => { ctx.moveTo(pts[p][0], pts[p][1]); ctx.lineTo(pts[q][0], pts[q][1]); }); ctx.stroke();
+      if (b.flash >= 0) {
+        const f = clamp(1 - (t - b.flash) / .7);
+        if (f > 0) { ctx.strokeStyle = `rgba(243,237,226,${(.8 * f).toFixed(3)})`; ctx.lineWidth = 2.2; ctx.beginPath();
+          EDGES.forEach(([p, q]) => { ctx.moveTo(pts[p][0], pts[p][1]); ctx.lineTo(pts[q][0], pts[q][1]); }); ctx.stroke(); }
+        if (!small) { ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+          ctx.fillStyle = `rgba(${rgb},${(.75 * fade * clamp((t - b.flash) / .5)).toFixed(3)})`;
+          ctx.fillText(b.label, mid[0], mid[1] - u * 2.1); }
+      }
+    });
+    raf3 = requestAnimationFrame(frame3);
   };
-  const start = () => { if (on && !raf) raf = requestAnimationFrame(frame); };
-  new IntersectionObserver(([en]) => { on = en.isIntersecting && !document.hidden; start(); }).observe(hero);
-  document.addEventListener('visibilitychange', () => { on = !document.hidden; start(); });
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-    agent.style.left = mx + 'px'; agent.style.top = my + 'px';
+  const go3 = () => { if (live && !raf3) raf3 = requestAnimationFrame(frame3); };
+  new IntersectionObserver(([en]) => { live = en.isIntersecting && !document.hidden; go3(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { live = !document.hidden; go3(); });
+  hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect();
+    tgx = (e.clientX - r.left) / r.width - .5; tgy = (e.clientY - r.top) / r.height - .5; });
+  hero.addEventListener('pointerleave', () => { tgx = tgy = 0; });
+  addEventListener('resize', size3); size3(); go3();
+
+  // 6. Signature two: a transaction that travels down the page as you scroll. Each section is a block
+  // on its rail; when the packet reaches one, the block confirms and that section's heading decodes.
+  const HEXS = '0123456789abcdef';
+  const decode = (h) => {
+    if (h._busy) return; h._busy = true;
+    const spans = h._parts, start = performance.now();
+    const total = spans.reduce((n, s) => n + s.full.length, 0);
+    const tick = (now) => {
+      let done = Math.floor((now - start) / 45), left = done;
+      spans.forEach(s => { const keep = Math.max(0, Math.min(s.full.length, left)); left -= s.full.length;
+        s.el.textContent = s.full.slice(0, keep) + [...s.full.slice(keep)].map(c => c === ' ' ? ' ' : HEXS[Math.floor(Math.random() * 16)]).join(''); });
+      if (done < total) requestAnimationFrame(tick); else h._busy = false;
+    };
+    requestAnimationFrame(tick);
+  };
+  document.querySelectorAll('main h2').forEach(h => {
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    h._parts = [...h.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => {
+      const s = document.createElement('span'); s.className = 'dec'; s.setAttribute('aria-hidden', 'true'); s.textContent = n.textContent;
+      n.replaceWith(s); return { el: s, full: s.textContent };
+    });
   });
-  hero.addEventListener('pointerleave', () => { mx = my = -999; });
-  addEventListener('resize', size);
-  size(); start();
+  const secs = [['.hero', 'genesis'], ['#about', 'about'], ['#work', 'work'], ['#geckon', 'geckon'], ['#projects', 'open source']]
+    .map(([q, name]) => ({ el: document.querySelector(q), name })).filter(s => s.el);
+  const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = '<i class="fill"></i>' + secs.map(() => '<em class="tick"></em>').join('') +
+    '<b class="pkt"></b><span class="txl"><span class="txh"></span><span class="txs"></span></span>';
+  document.body.append(rail);
+  const ticks = [...rail.querySelectorAll('.tick')], txh = rail.querySelector('.txh'), txs = rail.querySelector('.txs');
+  const txHash = '0x' + hashOf(String(Date.now())).slice(0, 4) + '…' + hashOf('endale').slice(0, 4);
+  const place = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    secs.forEach((s, i) => { s.at = clamp((s.el.getBoundingClientRect().top + scrollY - innerHeight * .35) / max); ticks[i].style.setProperty('--at', s.at.toFixed(4)); });
+  };
+  let cur = -1, confirmTimer = 0;
+  const track = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = clamp(scrollY / max);
+    let idx = 0; secs.forEach((s, i) => { if (s.at <= p + .002) idx = i; });
+    if (idx === cur) return; cur = idx;
+    ticks.forEach((tk, i) => tk.classList.toggle('done', i <= idx));
+    txh.textContent = 'tx ' + txHash + ' → ' + secs[idx].name;
+    txs.textContent = 'pending…'; txs.classList.remove('ok');
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(() => { txs.textContent = '✓ block #' + String(idx).padStart(3, '0') + ' confirmed'; txs.classList.add('ok'); }, 650);
+    const h = secs[idx].el.querySelector('h2'); if (h) decode(h);
+  };
+  let q6 = false;
+  addEventListener('scroll', () => { if (!q6) { q6 = true; requestAnimationFrame(() => { q6 = false; track(); }); } }, { passive: true });
+  addEventListener('resize', () => { place(); cur = -1; track(); });
+  addEventListener('load', () => { place(); cur = -1; track(); });
+  place(); track();
 })();
 </script>
 
