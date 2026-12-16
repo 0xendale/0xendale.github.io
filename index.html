@@ -233,6 +233,26 @@
       border: 2px solid var(--gold); opacity: 0; }
     .job.mined::after { animation: ping .9s ease-out 1; }
     @keyframes ping { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.6; } }
+    /* Audits: one card per public report, one square per finding */
+    .audits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .audit { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px 16px; display: flex; flex-direction: column; }
+    .audit .meta { margin: 2px 0 12px; font-size: .86rem; }
+    .finds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .finds i, .legend i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--s); background: transparent; display: inline-block; }
+    .finds i.fixed, .legend i.fixed { background: var(--s); }
+    .s-c { --s: #cf7f72; } .s-h { --s: #e9a27c; } .s-m { --s: #c8ad7f; } .s-l { --s: #93aee0; } .s-i { --s: #b2aca1; }
+    .tally { font-size: .9rem; margin: 0 0 10px; flex: 1; }
+    .report { font-family: var(--mono); font-size: .78rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 14px 0 0; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 10px; height: 10px; border-radius: 2px; }
+    .blk.static .ok { opacity: 1; translate: 0 0; }
+    /* with the motion script: the card rises in, squares pop in one by one as findings, then the fixed ones fill */
+    .audit.armed { translate: 0 calc((1 - var(--e, 1)) * 40px); opacity: var(--e, 1); }
+    .audit.armed .finds i { --k: clamp(0, calc(var(--e, 1) * 2.2 - var(--d, 0) * 2), 1); scale: var(--k); opacity: var(--k); }
+    .audit.armed .finds i.fixed { transition: background .35s ease calc(var(--d, 0) * 1.6s); }
+    .audit.armed:not(.mined) .finds i.fixed { background: transparent; }
+    .audit.armed .blk.static:not(.mined) .ok { opacity: 0; translate: -6px 0; }
     .pagechain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     .chain3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .rail { position: fixed; left: 18px; top: 14vh; bottom: 14vh; width: 2px; z-index: 9; pointer-events: none;
@@ -314,6 +334,38 @@
           <ul><li>Smart contracts and backend services, including SDKs and APIs for contract interaction.</li></ul>
         </div>
       </div>
+    </section>
+
+    <section class="wrap blockframe" id="audits">
+      <h2>Audits</h2>
+      <p>Protocols I worked on went through independent security audits by <a href="https://github.com/cybring-xyz/audit-reports">Cybring</a>. Each square is one finding from the final public report: filled means fixed, outlined means acknowledged.</p>
+      <div class="audits">
+        <article class="audit">
+          <p class="blk static"><span><b>audit</b></span><span class="hash">commit bf65a36</span><span class="ok">✓ final report</span></p>
+          <div class="job-head"><h3>Saros DLMM rewards</h3><span class="when">Oct 2025</span></div>
+          <p class="meta">Rust · Anchor · Solana · LP reward distribution</p>
+          <div class="finds" role="img" aria-label="5 findings: 1 critical, 1 high, 2 medium, 1 informational. 3 fixed, 2 acknowledged."><i class="s-c fixed" style="--d:0.00"></i><i class="s-h fixed" style="--d:0.09"></i><i class="s-m fixed" style="--d:0.18"></i><i class="s-m" style="--d:0.27"></i><i class="s-i" style="--d:0.36"></i></div>
+          <p class="tally">Critical and high fixed. 3 of 5 findings fixed, 2 acknowledged.</p>
+          <a class="report" href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf">Read the report →</a>
+        </article>
+        <article class="audit">
+          <p class="blk static"><span><b>audit</b></span><span class="hash">commit 05d3349</span><span class="ok">✓ final report</span></p>
+          <div class="job-head"><h3>Saros Liquidity Book</h3><span class="when">Jun 2025</span></div>
+          <p class="meta">Rust · Anchor · Solana · DLMM AMM core</p>
+          <div class="finds" role="img" aria-label="10 findings: 2 critical, 3 medium, 5 low. 8 fixed, 2 acknowledged."><i class="s-c fixed" style="--d:0.00"></i><i class="s-c fixed" style="--d:0.09"></i><i class="s-m fixed" style="--d:0.18"></i><i class="s-m fixed" style="--d:0.27"></i><i class="s-m fixed" style="--d:0.36"></i><i class="s-l fixed" style="--d:0.45"></i><i class="s-l fixed" style="--d:0.54"></i><i class="s-l fixed" style="--d:0.63"></i><i class="s-l" style="--d:0.72"></i><i class="s-l" style="--d:0.81"></i></div>
+          <p class="tally">Both criticals fixed. 8 of 10 findings fixed, 2 low acknowledged.</p>
+          <a class="report" href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf">Read the report →</a>
+        </article>
+        <article class="audit">
+          <p class="blk static"><span><b>audit</b></span><span class="hash">commit 5dfe6b9</span><span class="ok">✓ final report</span></p>
+          <div class="job-head"><h3>Starship</h3><span class="when">Feb 2025</span></div>
+          <p class="meta">Solidity · Hardhat · Viction · launchpad contracts</p>
+          <div class="finds" role="img" aria-label="7 findings: 1 medium, 2 low, 4 informational. 2 fixed, 5 acknowledged."><i class="s-m fixed" style="--d:0.00"></i><i class="s-l fixed" style="--d:0.09"></i><i class="s-l" style="--d:0.18"></i><i class="s-i" style="--d:0.27"></i><i class="s-i" style="--d:0.36"></i><i class="s-i" style="--d:0.45"></i><i class="s-i" style="--d:0.54"></i></div>
+          <p class="tally">The medium fixed. 2 of 7 findings fixed, 5 acknowledged (4 informational).</p>
+          <a class="report" href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf">Read the report →</a>
+        </article>
+      </div>
+      <p class="legend" aria-hidden="true"><span><i class="s-c fixed"></i>critical</span><span><i class="s-h fixed"></i>high</span><span><i class="s-m fixed"></i>medium</span><span><i class="s-l fixed"></i>low</span><span><i class="s-i fixed"></i>info</span><span><i class="s-i"></i>acknowledged</span></p>
     </section>
 
     <section class="wrap blockframe geckon" id="geckon">
@@ -611,16 +663,23 @@
     job.prepend(r);
     blocks.push({ host: job, row: r, final: short(hashOf('tx' + text(job))), sec: false });
   });
-  blocks.forEach(b => { b.el = b.row.querySelector('.hash'); b.el.textContent = 'hash ' + short('0'.repeat(32)); b.done = false; });
+  blocks.forEach(b => { b.el = b.row.querySelector('.hash'); b.el.textContent = 'hash ' + short('0'.repeat(32)); b.done = false; b.pre = 'hash '; b.keep = 2; });
+  // Audit cards keep their real commit from the report; only the animation is added.
+  const audits = [...document.querySelectorAll('.audit')];
+  audits.forEach(card => {
+    const r = card.querySelector('.blk'), el = r.querySelector('.hash'), commit = el.textContent.replace('commit ', '');
+    card.classList.add('armed'); el.textContent = 'commit ' + '0'.repeat(commit.length);
+    blocks.push({ host: card, row: r, el, final: commit, pre: 'commit ', keep: 0, sec: true, done: false });
+  });
   const HEX = '0123456789abcdef';
   const mine = (b) => {
     b.done = true; b.row.classList.add('mining'); b.host.classList.add('mining');
     const start = performance.now(), dur = b.sec ? 1100 : 900;
     const tick = (now) => {
       const t = (now - start) / dur, fixed = Math.floor(clamp(t) * b.final.length);
-      b.el.textContent = 'hash ' + [...b.final].map((c, i) => i < fixed || c === '…' || i < 2 ? c : HEX[Math.floor(Math.random() * 16)]).join('');
+      b.el.textContent = b.pre + [...b.final].map((c, i) => i < fixed || c === '…' || i < b.keep ? c : HEX[Math.floor(Math.random() * 16)]).join('');
       if (t < 1) requestAnimationFrame(tick);
-      else { b.el.textContent = 'hash ' + b.final; [b.row, b.host].forEach(el => { el.classList.remove('mining'); el.classList.add('mined'); }); }
+      else { b.el.textContent = b.pre + b.final; [b.row, b.host].forEach(el => { el.classList.remove('mining'); el.classList.add('mined'); }); }
     };
     requestAnimationFrame(tick);
   };
@@ -630,6 +689,7 @@
   const update = () => {
     queued = false; const vh = innerHeight;
     paras.forEach(p => p.style.setProperty('--e', ease(clamp((vh * .95 - p.getBoundingClientRect().top) / (vh * .45))).toFixed(3)));
+    audits.forEach(a => { a._e = ease(clamp((vh * .92 - a.getBoundingClientRect().top) / (vh * .35))); a.style.setProperty('--e', a._e.toFixed(3)); });
     frames.forEach(f => { f._e = ease(clamp((vh * .95 - f.getBoundingClientRect().top) / (vh * .4))); f.style.setProperty('--e', f._e.toFixed(3)); });
     blocks.forEach(b => { if (!b.done && (b.sec ? b.host._e > .97 : b.host.classList.contains('lit'))) mine(b); });
   };
@@ -773,7 +833,7 @@
       n.replaceWith(s); return { el: s, full: s.textContent };
     });
   });
-  const secs = [['.hero', 'genesis'], ['#about', 'about'], ['#work', 'work'], ['#geckon', 'geckon'], ['#projects', 'open source']]
+  const secs = [['.hero', 'genesis'], ['#about', 'about'], ['#work', 'work'], ['#audits', 'audits'], ['#geckon', 'geckon'], ['#projects', 'open source']]
     .map(([q, name]) => ({ el: document.querySelector(q), name })).filter(s => s.el);
   const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');
   rail.innerHTML = '<i class="fill"></i>' + secs.map(() => '<em class="tick"></em>').join('') +
