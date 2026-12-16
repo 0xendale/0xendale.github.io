@@ -1,1679 +1,974 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Endale — Senior Protocol Engineer // Multichain Infrastructure</title>
-  <meta name="description" content="Endale — Senior Protocol Engineer. Transmuting complex logic into resilient multichain infrastructure across EVM, Solana, TON, Aptos and Move." />
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Endale (Dinh An Dai) · Protocol Engineer</title>
+  <meta name="description" content="Dinh An Dai (Endale), Senior Protocol Engineer at Ninety Eight in Ho Chi Minh City. Blockchain infrastructure, smart contracts, Rust tooling, and Geckon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            onyx:   { DEFAULT: '#080808', 900: '#050505', 800: '#0d0d0d', 700: '#141414', 600: '#1a1a1a' },
-            gold:   { DEFAULT: '#C5A059', 400: '#d9b876', 300: '#e6cf9b', 600: '#a3823f', 700: '#7a6230', muted: '#8a7140' },
-            bone:   '#e6e1d7',
-            ash:    '#8a857a'
-          },
-          fontFamily: { mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'] }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #C5A059;
-      --gold-faint: rgba(197, 160, 89, 0.14);
-      --gold-soft:  rgba(197, 160, 89, 0.35);
-      --onyx: #080808;
+      color-scheme: light dark;
+      --night: #1c1f26;
+      --gold: #c8ad7f;
+      --gold-ink: light-dark(#86693b, #d6bf95);
+      --bg: light-dark(#f7f4ee, #16171b);
+      --card: light-dark(#fffdf9, #1e2026);
+      --ink: light-dark(#2a2926, #e4e1da);
+      --muted: light-dark(#706c64, #9d9a93);
+      --line: light-dark(#e7e1d6, #2c2e35);
+      --cobalt: #2f3d5c;
+      --cobalt-deep: #222c44;
+      --orange: #e9a27c;
+      --frame: light-dark(#d9d1c1, #353843);
+      --frame-bg: light-dark(#fbf8f2, #1b1c21);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
+    a { color: var(--gold-ink); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero { background: var(--night); color: #e8e3d8; padding: 64px 0 56px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 85% 20%, rgba(200,173,127,.14), transparent 45%);
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+    .avatar { width: 148px; height: 148px; border-radius: 50%; border: 2px solid var(--gold); display: block; box-shadow: 0 0 0 6px rgba(200,173,127,.10); object-fit: cover; }
+    .hello { font-family: var(--mono); color: var(--gold); font-size: .9rem; margin: 0 0 6px; }
+    h1 { font-family: var(--mono); font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.08; margin: 0 0 10px; font-weight: 700; }
+    .tagline { margin: 0 0 6px; font-size: 1.05rem; }
+    .tagline b { color: var(--gold); font-weight: 600; }
+    .where { color: #a8a399; margin: 0 0 20px; font-size: .95rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pills a {
+      font-family: var(--mono); font-size: .82rem; color: #e8e3d8; border: 1px solid rgba(200,173,127,.4);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .pills a:hover { background: var(--gold); color: var(--night); text-decoration: none; }
+    .stack { margin-top: 36px; font-family: var(--mono); font-size: .8rem; color: #9a958a; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .stack span::before { content: "◆ "; color: var(--gold); }
+    @media (max-width: 620px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .avatar, .avatar-wrap { width: 112px; height: 112px; }
     }
 
-    html, body { background: var(--onyx); color: #e6e1d7; }
-    html { scroll-behavior: smooth; }
-    section[id] { scroll-margin-top: 76px; }
-    body {
-      font-family: 'JetBrains Mono', monospace;
-      font-feature-settings: "ss01", "ss02";
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+    /* Sections */
+    section { padding: 48px 0 8px; }
+    h2 { font-family: var(--mono); font-size: 1.05rem; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: ""; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); }
+    h3 { font-size: 1.05rem; margin: 0; }
+    p { margin: 0 0 12px; }
 
-    /* Subtle film grain over everything */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      opacity: 0.035;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    }
+    /* Every section is drawn as a block: a solid front face, a dashed back face offset up and right,
+       and the three visible edges joining them. The motion script slides the back face out as it scrolls in. */
+    .blockframe { --depth: 12px; --o: calc(var(--e, 1) * var(--depth)); position: relative; max-width: 820px; margin: 44px auto 0;
+      padding: 26px 28px 22px; border: 1px solid var(--frame); border-radius: 3px; background: var(--frame-bg); }
+    .blockframe::before { content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none; border: 1px dashed var(--frame);
+      border-radius: 3px; translate: var(--o) calc(var(--o) * -1); opacity: var(--e, 1); }
+    .blockframe::after { content: ""; position: absolute; top: calc(-1px - var(--depth)); right: calc(-1px - var(--depth)); bottom: -1px; left: -1px;
+      pointer-events: none; --diag: linear-gradient(to top left, transparent calc(50% - .7px), var(--frame) 50%, transparent calc(50% + .7px));
+      background: var(--diag) left 0 top calc(var(--depth) - var(--o)) / var(--o) var(--o) no-repeat,
+                  var(--diag) right calc(var(--depth) - var(--o)) top calc(var(--depth) - var(--o)) / var(--o) var(--o) no-repeat,
+                  var(--diag) right calc(var(--depth) - var(--o)) bottom 0 / var(--o) var(--o) no-repeat; }
+    .blockframe.mined { animation: confirm 1.1s ease-out 1; }
+    @keyframes confirm { from { box-shadow: 0 0 0 0 rgba(200,173,127,.45); } to { box-shadow: 0 0 0 14px rgba(200,173,127,0); } }
+    h2 + .blk { margin: -12px 0 18px; }
+    @media (max-width: 700px) { .blockframe { --depth: 7px; margin: 34px 18px 0 14px; padding: 20px 16px 16px; } }
+    ul { margin: 6px 0 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
 
-    /* Hairline frame */
-    .hair { border-color: rgba(197,160,89,0.18); }
-    .hair-strong { border-color: rgba(197,160,89,0.35); }
+    /* Work timeline */
+    .timeline { border-left: 2px solid var(--line); margin-left: 5px; }
+    .job { position: relative; padding: 0 0 28px 24px; }
+    .job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+    .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    .meta { color: var(--muted); font-size: .92rem; margin: 2px 0 6px; }
+    .award { display: inline-block; font-family: var(--mono); font-size: .75rem; background: rgba(200,173,127,.16); color: var(--gold-ink); padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
 
-    /* Glassmorphic card */
-    .glass {
-      background: linear-gradient(180deg, rgba(20,20,20,0.55) 0%, rgba(10,10,10,0.65) 100%);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(197, 160, 89, 0.18);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 240, 200, 0.04),
-        0 30px 60px -30px rgba(0,0,0,0.9),
-        0 0 0 1px rgba(0,0,0,0.4);
+    /* Geckon: a side project, framed like every other block */
+    .geckon-top { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+    .geckon ul { padding-left: 18px; }
+    .geckon strong { color: var(--ink); font-weight: 600; }
+    .leds { display: grid; grid-template-columns: repeat(4, 30px); gap: 7px; padding: 12px; background: var(--night); border-radius: 6px;
+      outline: 1px solid var(--frame); outline-offset: 5px; }
+    .leds i { width: 30px; height: 30px; border-radius: 6px; background: #fff; animation: glow 4s ease-in-out infinite; }
+    @keyframes glow {
+      0%, 100% { background: var(--orange); box-shadow: 0 0 10px rgba(233,162,124,.45); }
+      33% { background: #f3ede2; box-shadow: 0 0 10px rgba(243,237,226,.4); }
+      66% { background: #93aee0; box-shadow: 0 0 10px rgba(147,174,224,.45); }
     }
-    .glass-strong {
-      background: linear-gradient(180deg, rgba(26,22,14,0.7) 0%, rgba(10,10,10,0.78) 100%);
-      backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(197, 160, 89, 0.28);
-    }
-    .glass, .bg-onyx.lab-card {
-      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass:hover {
-      transform: translateY(-3px);
-      border-color: rgba(197, 160, 89, 0.4);
-    }
-    .lab-card:hover { box-shadow: inset 0 0 0 1px rgba(197,160,89,0.35); }
+    @media (prefers-reduced-motion: reduce) { .leds i { animation: none; } }
+    @media (max-width: 620px) { .geckon-top { grid-template-columns: 1fr; } }
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 28px 0 0; align-items: start; }
+    @media (max-width: 720px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .gallery figure { margin: 0; }
+    .gallery img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--night); }
+    .shot { aspect-ratio: 9 / 19.5; border: 2px dashed rgba(255,255,255,.45); border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .8rem; color: rgba(255,255,255,.75); padding: 8px; }
+    .gallery figcaption { font-family: var(--mono); font-size: .74rem; margin-top: 8px; text-align: center; color: var(--muted); }
 
-    /* Gold leaf gradient text */
-    .gold-leaf {
-      background: linear-gradient(180deg, #e9d49a 0%, #C5A059 45%, #8a6f34 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
+    /* Projects */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--gold)); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .card h3 a { color: var(--ink); }
+    .card p { margin: 0; font-size: .93rem; color: var(--muted); flex: 1; }
+    .tag { font-family: var(--mono); font-size: .72rem; color: var(--c, var(--gold-ink)); }
+    .rust { --c: #b8705c; } .ts { --c: #5b82ad; }
+    .more { margin-top: 16px; font-size: .95rem; }
 
-    /* Vignette around hero */
-    .vignette::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at center, transparent 40%, rgba(8,8,8,0.45) 75%, rgba(8,8,8,0.95) 100%);
-    }
+    footer { margin-top: 56px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    blockquote { margin: 0 0 12px; font-style: italic; }
+    blockquote .who { font-style: normal; color: var(--gold-ink); }
 
-    /* Mouse spotlight (large, very soft) */
-    #spotlight {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle 320px at var(--mx,50%) var(--my,40%),
-        rgba(197,160,89,0.22) 0%,
-        rgba(197,160,89,0.08) 35%,
-        transparent 70%);
-      mix-blend-mode: screen;
-      transition: background 120ms linear;
+    /* Motion */
+    .avatar-wrap { position: relative; width: 148px; height: 148px; }
+    .avatar-wrap::before {
+      content: ""; position: absolute; inset: -8px; border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0 55%, rgba(200,173,127,.75) 75%, transparent 90%);
+      -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%);
+      animation: spin 9s linear infinite;
     }
-
-    /* Section labels */
-    .eyebrow {
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      font-size: 11px;
-      color: var(--gold);
-    }
-    .eyebrow .num {
-      color: rgba(230, 225, 215, 0.45);
-      margin-right: 0.75rem;
-    }
-
-    /* Big serif-feeling display via mono weight */
-    .display {
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      line-height: 0.95;
-    }
-
-    /* Sigil glow */
-    .sigil-glow {
-      filter: drop-shadow(0 0 14px rgba(197,160,89,0.55))
-              drop-shadow(0 0 28px rgba(197,160,89,0.18));
-    }
-
-    /* Marquee */
-    @keyframes drift {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-    .marquee-track { animation: drift 40s linear infinite; }
-
-    /* Terminal */
-    .term {
-      background: #060606;
-      border: 1px solid rgba(197,160,89,0.22);
-      box-shadow:
-        inset 0 0 0 1px rgba(0,0,0,0.6),
-        0 30px 80px -30px rgba(0,0,0,0.9);
-    }
-    .term-bar {
-      background: linear-gradient(180deg, #0e0e0e 0%, #060606 100%);
-      border-bottom: 1px solid rgba(197,160,89,0.18);
-    }
-    .term-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
-    .term pre, .term code { font-family: 'JetBrains Mono', monospace; }
-
-    .caret::after {
-      content: "▍";
-      color: var(--gold);
-      margin-left: 4px;
-      animation: blink 1.1s steps(1) infinite;
-    }
+    .avatar-wrap .avatar { position: relative; width: 100%; height: 100%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero::before { animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-8%, 6%); } }
+    .hello::after { content: "▍"; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-
-    /* Scroll hint */
-    @keyframes drop {
-      0% { transform: translateY(-6px); opacity: 0.2; }
-      50% { opacity: 1; }
-      100% { transform: translateY(10px); opacity: 0.2; }
-    }
-    .scroll-tick { animation: drop 1.8s ease-in-out infinite; }
-
-    /* Section number ticks */
-    .ticks {
-      background-image: repeating-linear-gradient(
-        to right,
-        rgba(197,160,89,0.35) 0 1px,
-        transparent 1px 24px
-      );
-      height: 8px;
-    }
-
-    /* Hide scrollbar but allow scroll */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { scrollbar-width: none; }
-
-    /* Stat dot */
-    .live-dot {
-      width: 8px; height: 8px; border-radius: 99px;
-      background: #C5A059;
-      box-shadow: 0 0 10px rgba(197,160,89,0.9), 0 0 18px rgba(197,160,89,0.4);
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.55; transform: scale(0.85); }
-    }
-
-    /* Subtle moving stars background */
-    .starfield {
-      background-image:
-        radial-gradient(1px 1px at 25% 12%, rgba(230,207,155,0.5), transparent 60%),
-        radial-gradient(1px 1px at 70% 30%, rgba(230,207,155,0.35), transparent 60%),
-        radial-gradient(1px 1px at 40% 70%, rgba(230,207,155,0.25), transparent 60%),
-        radial-gradient(1px 1px at 85% 80%, rgba(230,207,155,0.4), transparent 60%),
-        radial-gradient(1.5px 1.5px at 10% 50%, rgba(230,207,155,0.3), transparent 60%);
-      background-size: 600px 600px;
-    }
-
-    /* Crosshair corner brackets */
-    .corner::before,
-    .corner::after {
-      content: "";
-      position: absolute;
-      width: 14px; height: 14px;
-      border: 1px solid rgba(197,160,89,0.6);
-    }
-    .corner::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-    .corner::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
-
-    /* Hide focus rings only on mouse */
-    :focus:not(:focus-visible) { outline: none; }
-
-    /* Sigil overlays scale with the portrait instead of staying fixed-size */
-    #sigil svg { width: clamp(84px, 26vw, 170px); height: auto; }
-    #alch-sigil svg { width: clamp(76px, 23vw, 150px); height: auto; }
-
-    /* Mobile: drop the film grain (clarity + GPU cost) and soften huge blurs */
-    @media (max-width: 640px) {
-      body::before { display: none; }
-      .glass, .glass-strong {
-        backdrop-filter: blur(8px) saturate(130%);
-        -webkit-backdrop-filter: blur(8px) saturate(130%);
-      }
-    }
-
-    /* Reduced motion */
+    .hero h1, .hero .tagline, .hero .where, .hero .pills, .hero .stack { animation: rise .7s ease-out both; }
+    .hero .tagline { animation-delay: .1s; } .hero .where { animation-delay: .2s; }
+    .hero .pills { animation-delay: .3s; } .hero .stack { animation-delay: .45s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .job::before { transition: background .4s ease, box-shadow .4s ease; }
+    .job.lit::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(200,173,127,.16); }
+    .card { transition: transform .3s ease, box-shadow .25s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -14px rgba(0,0,0,.35); }
+    .pills a { transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .pills a:hover { transform: translateY(-2px); }
+    .gallery figure { transition: transform .3s ease; }
+    .gallery figure:hover { transform: translateY(-6px); }
+    .side { font-family: var(--mono); font-size: .72rem; font-weight: 400; color: var(--gold-ink); border: 1px solid rgba(200,173,127,.5); padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        transition-duration: 0.001ms !important;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* Scroll-driven motion. A small script below writes scroll positions into CSS
+       variables; with no script, or with reduced motion, every value falls back to
+       its resting state, so the page is simply static. Scroll uses the separate
+       translate / rotate / scale properties so hover effects (transform) still work. */
+    .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10; pointer-events: none;
+      background: linear-gradient(90deg, var(--gold), var(--orange)); transform-origin: 0 50%; scale: var(--p, 0) 1; }
+    .hero::before { translate: 0 calc(var(--hp, 0) * 140px); }
+    .avatar-wrap { translate: 0 calc(var(--hp, 0) * 70px); scale: calc(1 - var(--hp, 0) * .18); }
+    .intro { translate: 0 calc(var(--hp, 0) * -40px); opacity: calc(1 - var(--hp, 0) * 1.1); }
+    .stack { translate: calc(var(--hp, 0) * -60px) 0; opacity: calc(1 - var(--hp, 0) * 1.3); }
+    h2::before { rotate: calc(var(--sy, 0) * .3deg); }
+    .sc { translate: 0 calc((1 - var(--e, 1)) * 34px); opacity: var(--e, 1); }
+    .job.sc { translate: calc((1 - var(--e, 1)) * -36px) 0; }
+    .timeline { position: relative; }
+    .timeline::after { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%;
+      background: linear-gradient(var(--gold), var(--orange)); transform-origin: 50% 0; scale: 1 var(--draw, 1); }
+    .card { --tilt: -3deg; translate: 0 calc((1 - var(--e, 1)) * 52px); rotate: calc((1 - var(--e, 1)) * var(--tilt));
+      scale: calc(.92 + var(--e, 1) * .08); opacity: var(--e, 1); }
+    .card:nth-child(even) { --tilt: 3deg; }
+    .leds.live i { animation: none; }
+    .leds { rotate: calc((var(--v, .5) - .5) * -16deg); scale: calc(.88 + var(--e, 1) * .14); }
+    .gallery { translate: 0 calc((1 - var(--e, 1)) * 30px); opacity: var(--e, 1); }
+    .gallery img { height: auto; cursor: zoom-in; }
+    .demo { margin: 40px auto 0; max-width: 300px; text-align: center; }
+    .demo video { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); background: var(--night);
+      box-shadow: 0 18px 40px -22px rgba(0,0,0,.45); }
+    .demo figcaption { font-family: var(--mono); font-size: .74rem; margin-top: 10px; color: var(--muted); }
+    .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 420px); }
+    .lightbox::backdrop { background: rgba(20,22,30,.82); }
+    .lightbox img { width: 100%; height: auto; max-height: 90vh; object-fit: contain; display: block; border-radius: 18px; }
+
+    /* Extra flavour: hex field and cursor glow in the hero, decoding name,
+       blocks on the timeline, tilt cards, magnetic pills, counters, and an easter egg. */
+    .hexfield { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--glow, 0); transition: opacity .4s ease;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(200,173,127,.12), transparent 70%); }
+    h1 { cursor: default; font-variant-numeric: tabular-nums; }
+    h1 .scr { color: var(--gold); opacity: .8; }
+    .job::before { border-radius: 3px; rotate: 45deg; transition: background .4s ease, box-shadow .4s ease, rotate .5s cubic-bezier(.3,1.6,.5,1); }
+    .job.lit::before { rotate: 0deg; }
+    .card { position: relative; transform-style: preserve-3d; }
+    .card.tilting { transition: transform .08s linear, box-shadow .25s ease; }
+    .card::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+      background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 50%), rgba(200,173,127,.14), transparent 65%); }
+    .card.tilting::after { opacity: 1; }
+    .pills a { display: inline-block; }
+    .num { font-variant-numeric: tabular-nums; }
+    .leds i { transition: scale .2s ease; }
+    .leds i:hover { scale: 1.25; }
+    .spark { position: fixed; z-index: 20; pointer-events: none; color: var(--gold); font-size: 14px; }
+    .toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; z-index: 20; font-family: var(--mono); font-size: .9rem;
+      background: var(--night); color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 999px;
+      animation: toast 2.6s ease both; }
+    @keyframes toast { 0% { opacity: 0; translate: -50% 16px; } 12%, 80% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% -8px; } }
+    .hint { font-family: var(--mono); font-size: .75rem; opacity: .55; }
+    @media (prefers-reduced-motion: reduce) { .hexfield, .hint { display: none; } .job::before { rotate: 0deg; } }
+
+    /* Blockchain and AI motion: hopping words, mined timeline blocks, token streaming, a 3D block chain in the hero
+       and a transaction rail. All of it is added by the motion script; without it the page is static. */
+    .w { display: inline-block; --k: clamp(0, calc(var(--e, 1) * 1.7 - var(--d, 0)), 1);
+      translate: 0 calc((1 - var(--k)) * 26px); rotate: calc((1 - var(--k)) * var(--r, 0deg)); opacity: calc(var(--k) * 1); }
+    .sc.split { translate: none; opacity: 1; }
+    .tok { opacity: 0; transition: opacity .25s ease, filter .25s ease; filter: blur(3px); }
+    .tok.on { opacity: 1; filter: none; }
+    .caret { display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--gold); opacity: .8;
+      animation: blink 1s steps(1) infinite; }
+    .blk { display: flex; flex-wrap: wrap; gap: 2px 14px; font-family: var(--mono); font-size: .7rem; color: var(--muted); margin: 0 0 6px; }
+    .blk b { color: var(--gold-ink); font-weight: 500; }
+    .blk .hash { font-variant-numeric: tabular-nums; }
+    .blk .ok { color: #6f9e7a; opacity: 0; translate: -6px 0; transition: opacity .4s ease, translate .4s ease; }
+    .blk.mined .ok { opacity: 1; translate: 0 0; }
+    .blk.mining .hash { color: var(--gold-ink); }
+    .job::after { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 3px; pointer-events: none;
+      border: 2px solid var(--gold); opacity: 0; }
+    .job.mined::after { animation: ping .9s ease-out 1; }
+    @keyframes ping { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.6; } }
+    /* Audits: one card per public report, one square per finding */
+    .audits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .audit { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px 16px; display: flex; flex-direction: column; }
+    .audit .meta { margin: 2px 0 12px; font-size: .86rem; }
+    .finds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .finds i, .legend i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--s); background: transparent; display: inline-block; }
+    .finds i.fixed, .legend i.fixed { background: var(--s); }
+    .s-c { --s: #cf7f72; } .s-h { --s: #e9a27c; } .s-m { --s: #c8ad7f; } .s-l { --s: #93aee0; } .s-i { --s: #b2aca1; }
+    .tally { font-size: .9rem; margin: 0 0 10px; flex: 1; }
+    .report { font-family: var(--mono); font-size: .78rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 14px 0 0; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 10px; height: 10px; border-radius: 2px; }
+    .blk.static .ok { opacity: 1; translate: 0 0; }
+    /* with the motion script: the card rises in, squares pop in one by one as findings, then the fixed ones fill */
+    .audit.armed { translate: 0 calc((1 - var(--e, 1)) * 40px); opacity: var(--e, 1); }
+    .audit.armed .finds i { --k: clamp(0, calc(var(--e, 1) * 2.2 - var(--d, 0) * 2), 1); scale: var(--k); opacity: var(--k); }
+    .audit.armed .finds i.fixed { transition: background .35s ease calc(var(--d, 0) * 1.6s); }
+    .audit.armed:not(.mined) .finds i.fixed { background: transparent; }
+    .audit.armed .blk.static:not(.mined) .ok { opacity: 0; translate: -6px 0; }
+    .pagechain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .chain3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .rail { position: fixed; left: 18px; top: 14vh; bottom: 14vh; width: 2px; z-index: 9; pointer-events: none;
+      background: rgba(160,155,145,.2); border-radius: 2px; }
+    .rail .fill { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(var(--gold), var(--orange));
+      transform-origin: 50% 0; scale: 1 var(--p, 0); }
+    .rail .tick { position: absolute; left: -3px; top: calc(var(--at, 0) * 100% - 4px); width: 8px; height: 8px; rotate: 45deg;
+      border: 1px solid rgba(200,173,127,.7); background: var(--bg); transition: background .4s ease; }
+    .rail .tick.done { background: var(--gold); }
+    .rail .pkt { position: absolute; left: -6px; top: calc(var(--p, 0) * 100% - 7px); width: 14px; height: 14px; rotate: 45deg; border-radius: 3px;
+      background: var(--orange); box-shadow: 0 0 0 4px rgba(233,162,124,.18), 0 0 18px rgba(233,162,124,.55); }
+    .rail .txl { position: absolute; left: 20px; top: calc(var(--p, 0) * 100% - 18px); display: flex; flex-direction: column;
+      font-family: var(--mono); font-size: .66rem; line-height: 1.4; color: var(--muted); white-space: nowrap;
+      background: var(--card); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; }
+    .rail .txs.ok { color: #6f9e7a; }
+    @media (max-width: 1320px) { .rail .txl { display: none; } }
+    @media (max-width: 700px) { .rail { left: auto; right: 5px; } .rail .tick { display: none; }
+      .rail .pkt { width: 9px; height: 9px; left: -3.5px; top: calc(var(--p, 0) * 100% - 4.5px); } }
   </style>
 </head>
-<body class="bg-onyx text-bone min-h-screen">
+<body>
 
-  <!-- ==================== TOP NAV ==================== -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-onyx/85" style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <!-- Mark: hexagram inside circle -->
-        <svg width="28" height="28" viewBox="0 0 40 40" class="text-gold">
-          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.6"/>
-          <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.4"/>
-          <polygon points="20,7 31.5,26.5 8.5,26.5" fill="none" stroke="currentColor" stroke-width="0.7"/>
-          <polygon points="20,33 8.5,13.5 31.5,13.5" fill="none" stroke="currentColor" stroke-width="0.7"/>
-        </svg>
-        <div class="leading-tight">
-          <div class="text-[11px] tracking-[0.32em] text-gold uppercase">Endale</div>
-          <div class="text-[10px] tracking-[0.22em] text-bone/50 uppercase">Senior&nbsp;Protocol&nbsp;Engineer</div>
-        </div>
-      </a>
-      <nav class="hidden md:flex items-center gap-8 text-[11px] tracking-[0.28em] uppercase text-bone/75">
-        <a href="#alchemy"       class="hover:text-gold transition">I · Alchemy</a>
-        <a href="#transmutation" class="hover:text-gold transition">II · Logs</a>
-        <a href="#archive"       class="hover:text-gold transition">III · Blueprint</a>
-        <a href="#scribe"        class="hover:text-gold transition">IV · Footnote</a>
-      </nav>
-      <a href="https://github.com/0xendale" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase text-onyx bg-gold/90 hover:bg-gold px-4 py-2 rounded-sm transition">
-        <span class="live-dot"></span>
-        github
-      </a>
-      <button id="menu-btn" class="md:hidden text-gold text-xs tracking-[0.3em] px-2 py-2 -mr-2" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+  <header class="hero">
+    <canvas class="hexfield" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="avatar-wrap"><img class="avatar" src="assets/avatar.webp" alt="Endale's avatar: a raven in sunglasses and a hoodie holding a Works on My Machine mug" width="148" height="148" /></div>
+      <div class="intro">
+        <p class="hello">gm, I'm</p>
+        <h1 aria-label="Endale">Endale</h1>
+        <p class="tagline"><b>Builder. Thinker. Tinkerer. Learner.</b></p>
+        <p class="where">Dinh An Dai · Senior Protocol Engineer at Ninety Eight (Coin98) · Ho Chi Minh City</p>
+        <nav class="pills">
+          <a href="https://github.com/0xendale">github</a>
+          <a href="https://github.com/endale98">github · work</a>
+          <a href="https://www.linkedin.com/in/endadinh/">linkedin</a>
+          <a href="mailto:endadinh@gmail.com">email</a>
+          <!-- TODO(Endale): CV link once the new version is published -->
+        </nav>
+      </div>
     </div>
-    <div class="h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
-    <div id="mobile-menu" class="md:hidden hidden bg-onyx/95 border-b hair" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-      <nav class="px-6 py-6 flex flex-col gap-5 text-[12px] tracking-[0.28em] uppercase text-bone/75">
-        <a href="#alchemy"       class="hover:text-gold transition">I · Alchemy</a>
-        <a href="#transmutation" class="hover:text-gold transition">II · Logs</a>
-        <a href="#archive"       class="hover:text-gold transition">III · Blueprint</a>
-        <a href="#scribe"        class="hover:text-gold transition">IV · Footnote</a>
-        <a href="https://github.com/0xendale" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-gold">
-          <span class="live-dot"></span> GitHub · 0xendale
-        </a>
-      </nav>
+    <div class="wrap stack">
+      <span>Rust</span><span>Go</span><span>TypeScript</span><span>Smart contracts · EVM, Solana, TON</span>
     </div>
   </header>
 
-  <!-- ==================== HERO ==================== -->
-  <section id="top" class="relative min-h-screen w-full overflow-hidden vignette starfield">
-    <!-- Mouse spotlight overlay on the hero -->
-    <div id="spotlight"></div>
+  <main>
+    <section class="wrap blockframe" id="about">
+      <h2>About</h2>
+      <p>I build blockchain infrastructure and production smart contracts. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
+      <p>Outside work I write small open-source Rust and TypeScript tools for data pipelines and AI coding agents, and tinker with Geckon, a hobby LED display for collectibles.</p>
+    </section>
 
-    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pt-24 sm:pt-32 pb-24 min-h-screen grid lg:grid-cols-12 gap-10 items-center">
-
-      <!-- LEFT: Identity -->
-      <div class="lg:col-span-5 relative">
-        <div class="flex items-center gap-3 text-[11px] tracking-[0.34em] uppercase text-gold mb-8">
-          <span class="inline-block w-8 h-px bg-gold/60"></span>
-          <span>Codex · 001</span>
-          <span class="text-bone/30">·</span>
-          <span class="text-bone/50">0xendale</span>
+    <section class="wrap blockframe" id="work">
+      <h2>Work</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-head"><h3>Ninety Eight (Coin98)</h3><span class="when">Sep 2022 → now</span></div>
+          <p class="meta">Senior Protocol Engineer since Dec 2025 · <a href="https://ne.xyz/">ne.xyz</a> <span class="award">Best Performance 2024</span></p>
+          <ul>
+            <li><a href="https://viction.xyz/">Viction</a>: core migration components from the legacy client to vic-geth (Go), shipped in the initial mainnet release; a Rust and PostgreSQL data backend in development.</li>
+            <li>Starship: the sale-round and sale-pool contract suite across EVM, Solana, Aptos and CosmWasm; <span class="num" data-to="10">10</span>+ launches raising $<span class="num" data-to="4">4</span>M+. <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf">Audit report</a></li>
+            <li><a href="https://www.eternals.game/">Eternals</a>: the on-chain game contract suite on Viction; NFT and PFP collections traded $<span class="num" data-to="600">600</span>K+.</li>
+            <li><a href="https://www.defusion.xyz/">Defusion</a>: the VIC staking protocol; <span class="num" data-to="22">22</span>M VIC staked, <span class="num" data-to="94">94</span> masternodes and <span class="num" data-to="9000">9,000</span>+ stakers as of Sep 2026.</li>
+            <li>TON: ported aggregator logic to FunC for SuperLink and Coin98 Vault.</li>
+          </ul>
         </div>
-
-        <div class="text-[11px] tracking-[0.32em] uppercase text-bone/50 mb-3">
-          Endale&nbsp;·&nbsp;Senior Protocol Engineer&nbsp;<span class="text-gold/60">//</span>&nbsp;Multichain Infrastructure
+        <div class="job">
+          <div class="job-head"><h3>Saros Finance</h3><span class="when">Sep 2024 → Sep 2025</span></div>
+          <p class="meta">Protocol Engineer · <a href="https://saros.xyz/">saros.xyz</a></p>
+          <ul>
+            <li>Reward-distribution contracts for the DLMM protocol.</li>
+            <li>A Rust SDK for quotes and swaps, integrated by MEXC, Jupiter and Raydium.</li>
+            <li>$<span class="num" data-to="100">100</span>M+ peak TVL and $<span class="num" data-to="900">900</span>M+ all-time volume. Audits: <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf">core</a>, <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf">rewards</a>.</li>
+          </ul>
         </div>
-
-        <h1 class="display text-[clamp(2.2rem,5.4vw,4.4rem)] text-bone">
-          Transmuting complex logic into
-          <span class="gold-leaf italic font-light">resilient multichain infrastructure.</span>
-        </h1>
-
-        <div class="mt-6 max-w-md text-bone/75 text-[13.5px] leading-relaxed">
-          Core protocol upgrades, liquidity infrastructure, and cross-chain interoperability —
-          built across EVM, Solana, TON, Aptos and Move.
-        </div>
-
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a href="#transmutation" class="group inline-flex items-center gap-3 text-[11px] tracking-[0.3em] uppercase text-onyx bg-gold hover:bg-gold-300 px-5 py-3 rounded-sm transition">
-            Read the Logs
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.2"/></svg>
-          </a>
-          <a href="https://github.com/0xendale" target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-[11px] tracking-[0.3em] uppercase text-gold border border-gold/40 hover:border-gold/80 px-5 py-3 rounded-sm transition">
-            github · 0xendale
-          </a>
-        </div>
-
-        <!-- Vital signs grid -->
-        <div class="mt-12 grid grid-cols-3 gap-px bg-gold/15 hair text-[11px] max-w-md">
-          <div class="bg-onyx p-4">
-            <div class="text-bone/40 tracking-[0.22em] uppercase text-[10px]">Substrate</div>
-            <div class="mt-1 text-gold">Rust · Solidity</div>
-          </div>
-          <div class="bg-onyx p-4">
-            <div class="text-bone/40 tracking-[0.22em] uppercase text-[10px]">Surface</div>
-            <div class="mt-1 text-gold">FunC · Move</div>
-          </div>
-          <div class="bg-onyx p-4">
-            <div class="text-bone/40 tracking-[0.22em] uppercase text-[10px]">Recognition</div>
-            <div class="mt-1 text-gold">Best Performance '24</div>
-          </div>
+        <div class="job">
+          <div class="job-head"><h3>Uniontek Training Technology JSC</h3><span class="when">Nov 2021 → 2022</span></div>
+          <p class="meta">Backend / Blockchain Developer</p>
+          <ul><li>Smart contracts and backend services, including SDKs and APIs for contract interaction.</li></ul>
         </div>
       </div>
+    </section>
 
-      <!-- RIGHT: Thoth artwork w/ parallax & sigil overlay -->
-      <div class="lg:col-span-7 relative">
-        <div id="thoth-stage" class="relative aspect-square w-full max-w-[640px] mx-auto">
-          <!-- Outer concentric rings -->
-          <svg viewBox="0 0 600 600" class="absolute inset-0 w-full h-full text-gold/30 pointer-events-none" data-parallax="0.05">
-            <circle cx="300" cy="300" r="290" fill="none" stroke="currentColor" stroke-width="0.5"/>
-            <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" stroke-width="0.3" stroke-dasharray="2 6"/>
-            <!-- Tick marks -->
-            <g id="ticks-ring" stroke="currentColor" stroke-width="0.5"></g>
-          </svg>
-
-          <!-- The artwork -->
-          <div id="thoth-img-wrap" class="absolute inset-[6%] rounded-full overflow-hidden hair-strong border" data-parallax="0.10">
-            <img src="assets/thoth.png" alt="Thoth, the Digital Alchemist" class="w-full h-full object-cover select-none" draggable="false" />
-            <!-- color cast / texture warm -->
-            <div class="absolute inset-0 mix-blend-overlay" style="background: radial-gradient(circle at 50% 18%, rgba(197,160,89,0.35), transparent 45%);"></div>
-            <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(8,8,8,0.55) 100%);"></div>
-          </div>
-
-          <!-- Sigil overlay aligned to Thoth's forehead.
-               Image is roughly 1535x1535; sigil center ≈ (760, 220) px → 49.5% / 14.3%.
-               The image lives inside inset 6%; so within stage: x ≈ 6% + 0.495*88% ≈ 49.6%, y ≈ 6% + 0.143*88% ≈ 18.6%. -->
-          <div id="sigil" class="absolute pointer-events-none sigil-glow"
-               style="left:49.5%; top:18.5%; transform: translate(-50%, -50%);">
-            <svg id="sigil-svg" width="170" height="170" viewBox="0 0 200 200" class="text-gold">
-              <g id="sigil-rot" style="transform-origin:100px 100px;">
-                <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.55"/>
-                <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>
-                <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                <!-- hexagram -->
-                <polygon points="100,28 162,134 38,134" fill="none" stroke="currentColor" stroke-width="0.9"/>
-                <polygon points="100,172 38,66 162,66" fill="none" stroke="currentColor" stroke-width="0.9"/>
-                <!-- inner triangle motif -->
-                <polygon points="100,60 134,118 66,118" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                <polygon points="100,140 66,82 134,82"   fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                <!-- corner runes -->
-                <g stroke="currentColor" stroke-width="0.6" fill="none" opacity="0.85">
-                  <circle cx="100" cy="14" r="3"/>
-                  <circle cx="186" cy="100" r="3"/>
-                  <circle cx="100" cy="186" r="3"/>
-                  <circle cx="14"  cy="100" r="3"/>
-                </g>
-              </g>
-              <!-- core dot -->
-              <circle id="sigil-core" cx="100" cy="100" r="3.5" fill="#e9d49a"/>
-            </svg>
-          </div>
-
-          <!-- HUD labels around portrait -->
-          <div class="hidden sm:block absolute left-0 top-[30%] text-[10px] tracking-[0.32em] uppercase text-gold/70">
-            <div class="flex items-center gap-3">
-              <span class="inline-block w-6 h-px bg-gold/60"></span>
-              <span>Sigil · Active</span>
-            </div>
-          </div>
-          <div class="hidden sm:block absolute right-0 top-[18%] text-[10px] tracking-[0.32em] uppercase text-gold/70">
-            <div class="flex items-center gap-3">
-              <span>Lat&nbsp;21.0285° N</span>
-              <span class="inline-block w-6 h-px bg-gold/60"></span>
-            </div>
-          </div>
-          <div class="hidden sm:block absolute right-[8%] bottom-[14%] text-[10px] tracking-[0.32em] uppercase text-gold/70">
-            <div class="flex items-center gap-3">
-              <span>Crescent · II</span>
-              <span class="inline-block w-6 h-px bg-gold/60"></span>
-            </div>
-          </div>
-          <div class="hidden sm:block absolute left-[6%] bottom-[10%] text-[10px] tracking-[0.32em] uppercase text-bone/40">
-            Plate&nbsp;I · Codex&nbsp;Thōth
-          </div>
-        </div>
+    <section class="wrap blockframe" id="audits">
+      <h2>Audits</h2>
+      <p>Code I shipped on these protocols was independently audited by <a href="https://github.com/cybring-xyz/audit-reports">Cybring</a>. Each square is one finding from the final public report: filled means fixed, outlined means acknowledged.</p>
+      <div class="audits">
+        <article class="audit">
+          <p class="blk static"><span><b>audit</b></span><span class="hash">commit bf65a36</span><span class="ok">✓ final report</span></p>
+          <div class="job-head"><h3>Saros DLMM rewards</h3><span class="when">Oct 2025</span></div>
+          <p class="meta">Rust · Anchor · Solana · LP reward distribution</p>
+          <div class="finds" role="img" aria-label="5 findings: 1 critical, 1 high, 2 medium, 1 informational. 3 fixed, 2 acknowledged."><i class="s-c fixed" style="--d:0.00"></i><i class="s-h fixed" style="--d:0.09"></i><i class="s-m fixed" style="--d:0.18"></i><i class="s-m" style="--d:0.27"></i><i class="s-i" style="--d:0.36"></i></div>
+          <p class="tally">Critical and high fixed. 3 of 5 findings fixed, 2 acknowledged.</p>
+          <a class="report" href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf">Read the report →</a>
+        </article>
+        <article class="audit">
+          <p class="blk static"><span><b>audit</b></span><span class="hash">commit 05d3349</span><span class="ok">✓ final report</span></p>
+          <div class="job-head"><h3>Saros Liquidity Book</h3><span class="when">Jun 2025</span></div>
+          <p class="meta">Rust · Anchor · Solana · DLMM AMM core</p>
+          <div class="finds" role="img" aria-label="10 findings: 2 critical, 3 medium, 5 low. 8 fixed, 2 acknowledged."><i class="s-c fixed" style="--d:0.00"></i><i class="s-c fixed" style="--d:0.09"></i><i class="s-m fixed" style="--d:0.18"></i><i class="s-m fixed" style="--d:0.27"></i><i class="s-m fixed" style="--d:0.36"></i><i class="s-l fixed" style="--d:0.45"></i><i class="s-l fixed" style="--d:0.54"></i><i class="s-l fixed" style="--d:0.63"></i><i class="s-l" style="--d:0.72"></i><i class="s-l" style="--d:0.81"></i></div>
+          <p class="tally">Both criticals fixed. 8 of 10 findings fixed, 2 low acknowledged.</p>
+          <a class="report" href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf">Read the report →</a>
+        </article>
+        <article class="audit">
+          <p class="blk static"><span><b>audit</b></span><span class="hash">commit 5dfe6b9</span><span class="ok">✓ final report</span></p>
+          <div class="job-head"><h3>Starship</h3><span class="when">Feb 2025</span></div>
+          <p class="meta">Solidity · Hardhat · Viction · launchpad contracts</p>
+          <div class="finds" role="img" aria-label="7 findings: 1 medium, 2 low, 4 informational. 2 fixed, 5 acknowledged."><i class="s-m fixed" style="--d:0.00"></i><i class="s-l fixed" style="--d:0.09"></i><i class="s-l" style="--d:0.18"></i><i class="s-i" style="--d:0.27"></i><i class="s-i" style="--d:0.36"></i><i class="s-i" style="--d:0.45"></i><i class="s-i" style="--d:0.54"></i></div>
+          <p class="tally">The medium fixed. 2 of 7 findings fixed, 5 acknowledged (4 informational).</p>
+          <a class="report" href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf">Read the report →</a>
+        </article>
       </div>
+      <p class="legend" aria-hidden="true"><span><i class="s-c fixed"></i>critical</span><span><i class="s-h fixed"></i>high</span><span><i class="s-m fixed"></i>medium</span><span><i class="s-l fixed"></i>low</span><span><i class="s-i fixed"></i>info</span><span><i class="s-i"></i>acknowledged</span></p>
+    </section>
 
-    </div>
-
-    <!-- bottom marquee -->
-    <div class="absolute bottom-0 inset-x-0 z-10 border-t border-b hair overflow-hidden bg-onyx/60 backdrop-blur-sm">
-      <div class="flex marquee-track whitespace-nowrap py-3 text-[11px] tracking-[0.4em] uppercase text-gold/70">
-        <div class="flex shrink-0 gap-10 px-10">
-          <span>◆ Rust</span><span>◇ Solidity</span><span>◆ TypeScript</span><span>◇ Go</span>
-          <span>◆ FunC · TON</span><span>◇ Move · Aptos</span><span>◆ EVM</span><span>◇ Solana</span>
-          <span>◆ Viction Core</span><span>◇ Saros DLMM</span><span>◆ Starship</span><span>◇ Defusion</span>
-          <span>◆ Eternals</span><span>◇ Multichain</span><span>◆ Interoperability</span><span>◇ SDKs</span><span>◆ MCP · AI Agents</span>
-        </div>
-        <div class="flex shrink-0 gap-10 px-10" aria-hidden="true">
-          <span>◆ Rust</span><span>◇ Solidity</span><span>◆ TypeScript</span><span>◇ Go</span>
-          <span>◆ FunC · TON</span><span>◇ Move · Aptos</span><span>◆ EVM</span><span>◇ Solana</span>
-          <span>◆ Viction Core</span><span>◇ Saros DLMM</span><span>◆ Starship</span><span>◇ Defusion</span>
-          <span>◆ Eternals</span><span>◇ Multichain</span><span>◆ Interoperability</span><span>◇ SDKs</span><span>◆ MCP · AI Agents</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== I · THE ALCHEMICAL REVEAL (pinned) ==================== -->
-  <section id="alchemy" class="relative">
-
-    <div class="mx-auto max-w-7xl px-6 lg:px-10 pt-28">
-      <div class="flex items-center justify-between gap-6 mb-10">
-        <div class="eyebrow"><span class="num">I.</span>The Alchemical Reveal</div>
-        <div class="hidden md:flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-bone/40">
-          <span>Scroll to transmute</span>
-          <svg class="scroll-tick" width="10" height="14" viewBox="0 0 10 14"><path d="M5 1v11M1 8l4 4 4-4" stroke="#C5A059" stroke-width="1"/></svg>
-        </div>
-      </div>
-      <div class="ticks mb-12"></div>
-    </div>
-
-    <!-- Pinned canvas: portrait left-pin, content right -->
-    <div id="alch-pin" class="relative">
-      <div class="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14">
-
-        <!-- Sticky portrait -->
-        <div class="lg:col-span-5 relative">
-          <div class="lg:sticky lg:top-24">
-            <div class="relative aspect-square w-full max-w-[520px]">
-              <!-- big rotating outer ring with text -->
-              <svg viewBox="0 0 600 600" class="absolute inset-0 w-full h-full text-gold/40" id="alch-outer-ring">
-                <defs>
-                  <path id="circ" d="M300,300 m-285,0 a285,285 0 1,1 570,0 a285,285 0 1,1 -570,0"/>
-                </defs>
-                <circle cx="300" cy="300" r="285" fill="none" stroke="currentColor" stroke-width="0.4"/>
-                <text font-family="JetBrains Mono" font-size="11" letter-spacing="6" fill="#C5A059" opacity="0.65">
-                  <textPath href="#circ">
-                    ◆ MULTICHAIN · RUST · SOLIDITY · FUNC · MOVE · ◆ EVM · SOLANA · TON · APTOS · INTEROPERABILITY ·
-                  </textPath>
-                </text>
-              </svg>
-
-              <div class="absolute inset-[8%] rounded-full overflow-hidden border hair-strong">
-                <img src="assets/thoth.png" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(8,8,8,0.7) 100%);"></div>
-              </div>
-
-              <!-- inner sigil tied to scroll -->
-              <div id="alch-sigil" class="absolute pointer-events-none sigil-glow"
-                   style="left:49.5%; top:20.5%; transform: translate(-50%, -50%);">
-                <svg width="150" height="150" viewBox="0 0 200 200" class="text-gold">
-                  <g id="alch-sigil-rot" style="transform-origin:100px 100px;">
-                    <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.55"/>
-                    <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>
-                    <polygon points="100,28 162,134 38,134" fill="none" stroke="currentColor" stroke-width="0.9"/>
-                    <polygon points="100,172 38,66 162,66" fill="none" stroke="currentColor" stroke-width="0.9"/>
-                    <polygon points="100,60 134,118 66,118" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                    <polygon points="100,140 66,82 134,82"   fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                  </g>
-                  <circle cx="100" cy="100" r="3.5" fill="#e9d49a"/>
-                </svg>
-              </div>
-            </div>
-
-            <!-- progress indicator -->
-            <div class="mt-8 max-w-[520px] flex items-center gap-3">
-              <div class="flex-1 h-px bg-gold/15 relative overflow-hidden">
-                <div id="alch-progress" class="absolute inset-y-0 left-0 bg-gold/70" style="width:0%"></div>
-              </div>
-              <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 w-12 text-right" id="alch-pct">000</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lore cards revealed on scroll -->
-        <div class="lg:col-span-7 space-y-8 lg:space-y-14 py-4 lg:py-10">
-
-          <article class="alch-card glass rounded-sm p-7 lg:p-9 relative corner">
-            <div class="flex items-center justify-between mb-5">
-              <div class="eyebrow"><span class="num">001 ·</span>Mandate</div>
-              <div class="text-[10px] tracking-[0.28em] uppercase text-bone/40">Protocol · Engineer</div>
-            </div>
-            <h3 class="display text-3xl lg:text-4xl gold-leaf mb-4">Transmute, don't translate.</h3>
-            <p class="text-bone/70 text-[13.5px] leading-relaxed max-w-xl">
-              I am Endale. I build protocol-grade infrastructure that survives adversaries,
-              not surface-grade glue that survives demos. The work is to turn complex logic
-              into systems that hold their shape across chains, runtimes, and load.
-            </p>
-          </article>
-
-          <article class="alch-card glass rounded-sm p-7 lg:p-9 relative corner">
-            <div class="flex items-center justify-between mb-5">
-              <div class="eyebrow"><span class="num">010 ·</span>Method</div>
-              <div class="text-[10px] tracking-[0.28em] uppercase text-bone/40">Infrastructure · SDKs</div>
-            </div>
-            <h3 class="display text-3xl lg:text-4xl gold-leaf mb-4">Core, liquidity, and the bridges between.</h3>
-            <p class="text-bone/70 text-[13.5px] leading-relaxed max-w-xl mb-6">
-              My focus sits at three layers: core protocol upgrades, liquidity infrastructure,
-              and cross-chain interoperability — plus the developer-centric SDKs that make
-              all three usable by the people who ship on top.
-            </p>
-            <div class="grid grid-cols-3 gap-px bg-gold/15 text-[11px]">
-              <div class="bg-onyx p-3 text-center"><div class="text-gold">Core</div><div class="text-bone/40 text-[10px] mt-1">Consensus · Upgrades</div></div>
-              <div class="bg-onyx p-3 text-center"><div class="text-gold">Liquidity</div><div class="text-bone/40 text-[10px] mt-1">DLMM · SDK</div></div>
-              <div class="bg-onyx p-3 text-center"><div class="text-gold">Interop</div><div class="text-bone/40 text-[10px] mt-1">EVM · SOL · APT</div></div>
-            </div>
-          </article>
-
-          <article class="alch-card glass rounded-sm p-7 lg:p-9 relative corner">
-            <div class="flex items-center justify-between mb-5">
-              <div class="eyebrow"><span class="num">011 ·</span>Spread</div>
-              <div class="text-[10px] tracking-[0.28em] uppercase text-bone/40">Five · Ecosystems</div>
-            </div>
-            <h3 class="display text-3xl lg:text-4xl gold-leaf mb-4">One scribe, many runtimes.</h3>
-            <p class="text-bone/70 text-[13.5px] leading-relaxed max-w-xl mb-6">
-              EVM at the foundation. Solana for high-throughput liquidity. TON for its
-              actor-model asynchrony. Aptos and the Move world for resource-typed safety.
-              Each runtime gets a working dialect — not a port.
-            </p>
-            <ul class="grid grid-cols-2 gap-2 text-[12px] text-bone/75">
-              <li class="flex items-center gap-2"><span class="text-gold">◆</span> EVM · Solidity</li>
-              <li class="flex items-center gap-2"><span class="text-gold">◆</span> Solana · Rust</li>
-              <li class="flex items-center gap-2"><span class="text-gold">◇</span> TON · FunC</li>
-              <li class="flex items-center gap-2"><span class="text-gold">◇</span> Aptos · Move</li>
-              <li class="flex items-center gap-2"><span class="text-gold">◆</span> Viction Chain Core</li>
-              <li class="flex items-center gap-2"><span class="text-gold">◆</span> TypeScript · Go SDKs</li>
+    <section class="wrap blockframe geckon" id="geckon">
+        <div class="geckon-top">
+          <div>
+            <h2>Geckon <span class="side">side project</span></h2>
+            <p>A side project of mine: a display system for collectibles, a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
+            <ul>
+              <li><strong>Firmware:</strong> a hobby build on a Pro Micro nRF52840 that drives a 144-LED WS2812B strip as 36 cells, takes commands from the app over Bluetooth LE, runs nine light effects and updates over the air. <a href="https://github.com/geckon-labs/geckon-firmware-c">Source on GitHub</a> (MIT).</li>
+              <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects, layouts for several units and a feed of collector posts.</li>
+              <li><strong>Backend:</strong> Firebase, with a Cloud Functions pipeline that verifies and moderates posted photos.</li>
             </ul>
-          </article>
-
-          <article class="alch-card glass rounded-sm p-7 lg:p-9 relative corner">
-            <div class="flex items-center justify-between mb-5">
-              <div class="eyebrow"><span class="num">100 ·</span>Mantra</div>
-              <div class="text-[10px] tracking-[0.28em] uppercase text-bone/40">Codex · Endale</div>
-            </div>
-            <blockquote class="display text-2xl lg:text-3xl text-bone/90 italic font-light leading-snug max-w-xl">
-              “Complex logic is raw ore.
-              <span class="gold-leaf">Resilient infrastructure is what comes out of the furnace.</span>”
-            </blockquote>
-          </article>
-
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ==================== II · TRANSMUTATION LOGS ==================== -->
-  <section id="transmutation" class="relative pt-32 pb-24">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <div class="eyebrow mb-5"><span class="num">II.</span>Transmutation Logs · Paradigms</div>
-          <h2 class="display text-[clamp(2.2rem,5vw,3.6rem)] gold-leaf">Four paradigms. Four runtimes.</h2>
-        </div>
-        <p class="text-bone/70 text-[13.5px] max-w-md leading-relaxed">
-          A scribe's ledger of mastery — each paradigm weighted against shipped
-          evidence and the open research front it leads into.
-        </p>
-      </div>
-      <div class="ticks mb-12"></div>
-
-      <!-- ===== Vital metrics · from the CV ===== -->
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-px bg-gold/15 mb-14">
-        <div class="bg-onyx p-5">
-          <div class="display text-2xl lg:text-3xl gold-leaf"><span class="count" data-count="100" data-prefix="$" data-suffix="M+">$100M+</span></div>
-          <div class="mt-2 text-[10px] tracking-[0.22em] uppercase text-bone/50">Peak TVL · Saros DLMM</div>
-        </div>
-        <div class="bg-onyx p-5">
-          <div class="display text-2xl lg:text-3xl gold-leaf"><span class="count" data-count="900" data-prefix="$" data-suffix="M+">$900M+</span></div>
-          <div class="mt-2 text-[10px] tracking-[0.22em] uppercase text-bone/50">All-time volume · DLMM</div>
-        </div>
-        <div class="bg-onyx p-5">
-          <div class="display text-2xl lg:text-3xl gold-leaf"><span class="count" data-count="4" data-prefix="$" data-suffix="M+">$4M+</span></div>
-          <div class="mt-2 text-[10px] tracking-[0.22em] uppercase text-bone/50">Raised · 10+ Starship launches</div>
-        </div>
-        <div class="bg-onyx p-5">
-          <div class="display text-2xl lg:text-3xl gold-leaf"><span class="count" data-count="2.6" data-prefix="$" data-suffix="M+">$2.6M+</span></div>
-          <div class="mt-2 text-[10px] tracking-[0.22em] uppercase text-bone/50">NFT sales volume shipped</div>
-        </div>
-        <div class="bg-onyx p-5 col-span-2 md:col-span-1">
-          <div class="display text-2xl lg:text-3xl gold-leaf"><span class="count" data-count="2" data-prefix="" data-suffix="+">2+</span></div>
-          <div class="mt-2 text-[10px] tracking-[0.22em] uppercase text-bone/50">Independent audits passed</div>
-        </div>
-      </div>
-
-      <!-- ===== II.A · SHIPPED PARADIGMS ===== -->
-      <div class="space-y-5">
-
-        <!-- LOG · 001 — SYSTEM INTEGRITY & CONSENSUS -->
-        <article class="project glass rounded-sm relative corner overflow-hidden group">
-          <div class="grid lg:grid-cols-12 gap-0">
-            <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r hair p-6 flex flex-col justify-between">
-              <div>
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Log · 001</div>
-                <div class="mt-3 text-[10px] tracking-[0.28em] uppercase text-gold/80">Integrity</div>
-              </div>
-              <svg viewBox="0 0 80 80" class="w-16 h-16 text-gold/80 mt-6 self-end">
-                <g fill="none" stroke="currentColor" stroke-width="0.7">
-                  <circle cx="40" cy="40" r="30" opacity="0.5"/>
-                  <circle cx="40" cy="40" r="22"/>
-                  <polygon points="40,18 60,52 20,52"/>
-                  <polygon points="40,62 20,28 60,28" opacity="0.6"/>
-                </g>
-                <circle cx="40" cy="40" r="2" fill="#C5A059"/>
-              </svg>
-            </div>
-            <div class="lg:col-span-7 p-7">
-              <div class="flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-gold/70 mb-3">
-                <span>Mastery</span>
-                <span class="text-bone/30">·</span>
-                <span class="text-bone/50">L1 Core · State-Machine Engineering</span>
-              </div>
-              <h3 class="display text-2xl lg:text-3xl text-bone group-hover:text-gold transition">System Integrity &amp; Consensus</h3>
-              <p class="mt-3 text-bone/75 text-[13.5px] leading-relaxed max-w-2xl">
-                Hardening protocol-level integrity at the state-machine layer. Block
-                synchronization, seal verification, and the slow arithmetic of consensus
-                stability — work that lives beyond execution, in the mechanics of agreement
-                itself.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Go</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">EVM</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Consensus</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">P2P</span>
-              </div>
-            </div>
-            <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l hair p-6 flex lg:flex-col items-start lg:items-end justify-between gap-4">
-              <div class="text-right">
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Evidence</div>
-                <div class="mt-1 text-gold text-[14px]">Viction Chain Core</div>
-                <div class="mt-1 text-bone/50 text-[11px]">Stability · Performance</div>
-              </div>
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Active
-              </div>
-            </div>
           </div>
-        </article>
-
-        <!-- LOG · 010 — LIQUIDITY INFRASTRUCTURE -->
-        <article class="project glass rounded-sm relative corner overflow-hidden group">
-          <div class="grid lg:grid-cols-12 gap-0">
-            <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r hair p-6 flex flex-col justify-between">
-              <div>
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Log · 010</div>
-                <div class="mt-3 text-[10px] tracking-[0.28em] uppercase text-gold/80">Liquidity</div>
-              </div>
-              <svg viewBox="0 0 80 80" class="w-16 h-16 text-gold/80 mt-6 self-end">
-                <g fill="none" stroke="currentColor" stroke-width="0.7">
-                  <path d="M10 60 Q 25 20, 40 40 T 70 30"/>
-                  <path d="M10 50 Q 25 28, 40 50 T 70 42" opacity="0.5" stroke-dasharray="2 3"/>
-                  <line x1="10" y1="68" x2="70" y2="68" opacity="0.4"/>
-                  <line x1="10" y1="12" x2="10" y2="68" opacity="0.4"/>
-                </g>
-                <g fill="#C5A059">
-                  <circle cx="25" cy="32" r="1.5"/>
-                  <circle cx="40" cy="40" r="1.5"/>
-                  <circle cx="55" cy="36" r="1.5"/>
-                  <circle cx="70" cy="30" r="1.8"/>
-                </g>
-              </svg>
-            </div>
-            <div class="lg:col-span-7 p-7">
-              <div class="flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-gold/70 mb-3">
-                <span>Mastery</span>
-                <span class="text-bone/30">·</span>
-                <span class="text-bone/50">High-Performance On-chain Finance</span>
-              </div>
-              <h3 class="display text-2xl lg:text-3xl text-bone group-hover:text-gold transition">Liquidity Infrastructure</h3>
-              <p class="mt-3 text-bone/75 text-[13.5px] leading-relaxed max-w-2xl">
-                Designing liquidity engines where every microsecond and every lock contention
-                is a line item on the bill. Industrial-grade SDKs that abstract the math
-                without hiding it — a developer surface engineered for the next wave of
-                builders.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Rust</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Solana</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Mathematical Modeling</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">SDK Design</span>
-              </div>
-            </div>
-            <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l hair p-6 flex lg:flex-col items-start lg:items-end justify-between gap-4">
-              <div class="text-right">
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Evidence</div>
-                <div class="mt-1 text-gold text-[14px]">Saros DLMM</div>
-                <div class="mt-1 gold-leaf text-2xl display">$100M+</div>
-                <div class="text-[10px] tracking-[0.22em] uppercase text-bone/40">Peak TVL</div>
-              </div>
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Shipped
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- LOG · 011 — CROSS-CHAIN ORCHESTRATION -->
-        <article class="project glass rounded-sm relative corner overflow-hidden group">
-          <div class="grid lg:grid-cols-12 gap-0">
-            <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r hair p-6 flex flex-col justify-between">
-              <div>
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Log · 011</div>
-                <div class="mt-3 text-[10px] tracking-[0.28em] uppercase text-gold/80">Orchestration</div>
-              </div>
-              <svg viewBox="0 0 80 80" class="w-16 h-16 text-gold/80 mt-6 self-end">
-                <g fill="none" stroke="currentColor" stroke-width="0.7">
-                  <circle cx="40" cy="40" r="6"/>
-                  <circle cx="14" cy="22" r="4"/>
-                  <circle cx="66" cy="22" r="4"/>
-                  <circle cx="40" cy="68" r="4"/>
-                  <line x1="14" y1="22" x2="40" y2="40"/>
-                  <line x1="66" y1="22" x2="40" y2="40"/>
-                  <line x1="40" y1="68" x2="40" y2="40"/>
-                </g>
-                <g fill="#C5A059">
-                  <circle cx="40" cy="40" r="2"/>
-                </g>
-              </svg>
-            </div>
-            <div class="lg:col-span-7 p-7">
-              <div class="flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-gold/70 mb-3">
-                <span>Mastery</span>
-                <span class="text-bone/30">·</span>
-                <span class="text-bone/50">Interoperability Fabrics</span>
-              </div>
-              <h3 class="display text-2xl lg:text-3xl text-bone group-hover:text-gold transition">Cross-chain Orchestration</h3>
-              <p class="mt-3 text-bone/75 text-[13.5px] leading-relaxed max-w-2xl">
-                Architecting communication layers between fundamentally different VMs.
-                Solving for atomicity and data integrity across EVM, Solana, and Move
-                runtimes — one semantic surface over execution models that disagree about
-                what "state" even means.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Solidity</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Move</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Cross-chain</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Messaging Security</span>
-              </div>
-            </div>
-            <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l hair p-6 flex lg:flex-col items-start lg:items-end justify-between gap-4">
-              <div class="text-right">
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Evidence</div>
-                <div class="mt-1 text-gold text-[14px]">Starship</div>
-                <div class="mt-1 text-bone/50 text-[11px]">EVM · Solana · Move</div>
-              </div>
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Connected
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- LOG · 100 — ASYNC SCALING & RESEARCH -->
-        <article class="project glass rounded-sm relative corner overflow-hidden group">
-          <div class="grid lg:grid-cols-12 gap-0">
-            <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r hair p-6 flex flex-col justify-between">
-              <div>
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Log · 100</div>
-                <div class="mt-3 text-[10px] tracking-[0.28em] uppercase text-gold/80">Async</div>
-              </div>
-              <svg viewBox="0 0 80 80" class="w-16 h-16 text-gold/80 mt-6 self-end">
-                <g fill="none" stroke="currentColor" stroke-width="0.7">
-                  <rect x="10" y="12" width="14" height="14"/>
-                  <rect x="33" y="12" width="14" height="14"/>
-                  <rect x="56" y="12" width="14" height="14"/>
-                  <rect x="21" y="36" width="14" height="14"/>
-                  <rect x="45" y="36" width="14" height="14"/>
-                  <rect x="33" y="60" width="14" height="14"/>
-                  <line x1="17" y1="26" x2="28" y2="36" opacity="0.6"/>
-                  <line x1="40" y1="26" x2="40" y2="36" opacity="0.6"/>
-                  <line x1="63" y1="26" x2="52" y2="36" opacity="0.6"/>
-                  <line x1="28" y1="50" x2="40" y2="60" opacity="0.6"/>
-                  <line x1="52" y1="50" x2="40" y2="60" opacity="0.6"/>
-                </g>
-              </svg>
-            </div>
-            <div class="lg:col-span-7 p-7">
-              <div class="flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-gold/70 mb-3">
-                <span>Mastery</span>
-                <span class="text-bone/30">·</span>
-                <span class="text-bone/50">Non-linear Architectures · Actor Model</span>
-              </div>
-              <h3 class="display text-2xl lg:text-3xl text-bone group-hover:text-gold transition">Async Scaling &amp; Research</h3>
-              <p class="mt-3 text-bone/75 text-[13.5px] leading-relaxed max-w-2xl">
-                Mastering the shift from synchronous EVM determinism to asynchronous
-                message-passing. Researching cell-based serialization (BOC), TL-B schemas,
-                and actor-model invariants — the scaling bottlenecks that emerge when every
-                contract is its own asynchronous agent.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">FunC</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">TL-B</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Actor-Model</span>
-                <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Message Orchestration</span>
-              </div>
-            </div>
-            <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l hair p-6 flex lg:flex-col items-start lg:items-end justify-between gap-4">
-              <div class="text-right">
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Evidence</div>
-                <div class="mt-1 text-gold text-[14px]">TON Aggregator</div>
-                <div class="mt-1 text-bone/50 text-[11px]">+ Protocol Research</div>
-              </div>
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Ongoing
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- ===== Divider · Shipped → Active Research ===== -->
-      <div class="mt-24 mb-10">
-        <div class="flex items-center gap-4">
-          <span class="inline-block w-8 h-px bg-gold/60"></span>
-          <span class="text-[10px] tracking-[0.34em] uppercase text-gold/80">Beyond Shipped</span>
-          <span class="flex-1 h-px bg-gradient-to-r from-gold/30 via-gold/10 to-transparent"></span>
-        </div>
-      </div>
-
-      <!-- ===== II.B · CODEX LAB · ACTIVE RESEARCH ===== -->
-      <div>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
-            <div class="eyebrow mb-4"><span class="num">II.B</span>Codex Lab · Active Research</div>
-            <h3 class="display text-[clamp(1.8rem,3.6vw,2.6rem)] text-bone leading-[1.05]">
-              From shipped <span class="gold-leaf italic">to speculative.</span>
-            </h3>
-          </div>
-          <p class="text-bone/70 text-[13.5px] max-w-md leading-relaxed">
-            The furnace doesn't cool. The same ledger as the CV — every thread has a
-            public repo, from untested privacy research to a shipped MCP server.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-gold/15">
-
-          <article class="bg-onyx p-6 relative group lab-card">
-            <div class="flex items-center justify-between mb-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Lab · α</div>
-              <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80">
-                <g fill="none" stroke="currentColor" stroke-width="0.9">
-                  <circle cx="12" cy="12" r="9" opacity="0.45"/>
-                  <path d="M4 12 L12 4 L20 12 L12 20 Z"/>
-                </g>
-                <circle cx="12" cy="12" r="2" fill="#C5A059"/>
-              </svg>
-            </div>
-            <div class="display text-xl text-bone group-hover:text-gold transition">Stealth Payments on Solana</div>
-            <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Privacy Primitives</div>
-            <p class="mt-4 text-bone/70 text-[13px] leading-relaxed">
-              Exploring privacy-preserving payment primitives — stealth addresses and
-              unlinkable transfers on a chain built for radical transparency.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Rust</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Solana</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Privacy</span>
-            </div>
-            <div class="mt-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Research · Untested
-              </div>
-              <a href="https://github.com/umbra-research/umbra-rs" target="_blank" rel="noopener" class="text-[10px] tracking-[0.22em] uppercase text-gold/80 hover:text-gold transition">umbra-rs ↗</a>
-            </div>
-          </article>
-
-          <article class="bg-onyx p-6 relative group lab-card">
-            <div class="flex items-center justify-between mb-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Lab · β</div>
-              <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80">
-                <g fill="none" stroke="currentColor" stroke-width="0.9">
-                  <rect x="3" y="3" width="8" height="8"/>
-                  <rect x="13" y="3" width="8" height="8"/>
-                  <rect x="3" y="13" width="8" height="8"/>
-                  <rect x="13" y="13" width="8" height="8"/>
-                  <line x1="11" y1="7" x2="13" y2="7" opacity="0.6"/>
-                  <line x1="7" y1="11" x2="7" y2="13" opacity="0.6"/>
-                  <line x1="17" y1="11" x2="17" y2="13" opacity="0.6"/>
-                  <line x1="11" y1="17" x2="13" y2="17" opacity="0.6"/>
-                </g>
-              </svg>
-            </div>
-            <div class="display text-xl text-bone group-hover:text-gold transition">Modular ZK Toolkit</div>
-            <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Agentic RWA Economy</div>
-            <p class="mt-4 text-bone/70 text-[13px] leading-relaxed">
-              A zero-knowledge toolkit for on-chain real-world-asset use cases —
-              modular circuits for the agentic RWA economy.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">ZK</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">RWA</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Circuits</span>
-            </div>
-            <div class="mt-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Research · Untested
-              </div>
-              <a href="https://github.com/umbra-research/umbra-zk" target="_blank" rel="noopener" class="text-[10px] tracking-[0.22em] uppercase text-gold/80 hover:text-gold transition">umbra-zk ↗</a>
-            </div>
-          </article>
-
-          <article class="bg-onyx p-6 relative group lab-card">
-            <div class="flex items-center justify-between mb-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Lab · γ</div>
-              <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80">
-                <g fill="none" stroke="currentColor" stroke-width="0.9">
-                  <circle cx="6" cy="6" r="2"/>
-                  <circle cx="18" cy="6" r="2"/>
-                  <circle cx="6" cy="18" r="2"/>
-                  <circle cx="18" cy="18" r="2"/>
-                  <circle cx="12" cy="12" r="2.5"/>
-                  <line x1="7.5" y1="7.5" x2="10.5" y2="10.5" opacity="0.6"/>
-                  <line x1="16.5" y1="7.5" x2="13.5" y2="10.5" opacity="0.6"/>
-                  <line x1="7.5" y1="16.5" x2="10.5" y2="13.5" opacity="0.6"/>
-                  <line x1="16.5" y1="16.5" x2="13.5" y2="13.5" opacity="0.6"/>
-                </g>
-              </svg>
-            </div>
-            <div class="display text-xl text-bone group-hover:text-gold transition">Elliptic Curve VRF</div>
-            <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">On-chain Randomness</div>
-            <p class="mt-4 text-bone/70 text-[13px] leading-relaxed">
-              A working implementation of a verifiable random function — provable,
-              tamper-evident randomness for on-chain consumers.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">ECVRF</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Cryptography</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Randomness</span>
-            </div>
-            <div class="mt-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Working
-              </div>
-              <a href="https://github.com/0xendale/ecvrf" target="_blank" rel="noopener" class="text-[10px] tracking-[0.22em] uppercase text-gold/80 hover:text-gold transition">ecvrf ↗</a>
-            </div>
-          </article>
-
-          <article class="bg-onyx p-6 relative group lab-card">
-            <div class="flex items-center justify-between mb-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Lab · δ</div>
-              <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80">
-                <g fill="none" stroke="currentColor" stroke-width="0.9">
-                  <circle cx="12" cy="10" r="6"/>
-                  <circle cx="12" cy="10" r="2.5" opacity="0.7"/>
-                  <path d="M4 21 Q 12 15, 20 21" opacity="0.6"/>
-                </g>
-                <circle cx="12" cy="10" r="1" fill="#C5A059"/>
-              </svg>
-            </div>
-            <div class="display text-xl text-bone group-hover:text-gold transition">Godz Eyes Bot</div>
-            <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Whale Watch · Viction</div>
-            <p class="mt-4 text-bone/70 text-[13px] leading-relaxed">
-              A live Telegram bot monitoring on-chain whale trades on Viction —
-              real-time surveillance of the deep water.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Telegram</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">On-chain Data</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Viction</span>
-            </div>
-            <div class="mt-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Live
-              </div>
-              <a href="https://github.com/Godz-Eyes/godz-eyes-bot" target="_blank" rel="noopener" class="text-[10px] tracking-[0.22em] uppercase text-gold/80 hover:text-gold transition">godz-eyes-bot ↗</a>
-            </div>
-          </article>
-
-          <article class="bg-onyx p-6 relative group lab-card">
-            <div class="flex items-center justify-between mb-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Lab · ε</div>
-              <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80">
-                <g fill="none" stroke="currentColor" stroke-width="0.9">
-                  <rect x="3" y="9" width="6" height="6"/>
-                  <rect x="15" y="3" width="6" height="6"/>
-                  <rect x="15" y="15" width="6" height="6"/>
-                  <line x1="9" y1="12" x2="15" y2="6" opacity="0.6"/>
-                  <line x1="9" y1="12" x2="15" y2="18" opacity="0.6"/>
-                </g>
-                <circle cx="6" cy="12" r="1.5" fill="#C5A059"/>
-              </svg>
-            </div>
-            <div class="display text-xl text-bone group-hover:text-gold transition">EVM Agent Toolkit</div>
-            <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">MCP Server · AI Agents</div>
-            <p class="mt-4 text-bone/70 text-[13px] leading-relaxed">
-              An MCP server handing AI coding agents deterministic, schema-validated EVM
-              tools — security scanning, gas profiling, compiler diagnostics, transaction
-              simulation. Evolved from the EVM Skills Hub library.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-1.5 text-[10px] tracking-[0.18em] uppercase">
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">MCP</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">TypeScript</span>
-              <span class="px-2 py-1 bg-gold/10 text-gold/90 border border-gold/20 rounded-sm">Slither · Foundry</span>
-            </div>
-            <div class="mt-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-bone/45">
-                <span class="live-dot"></span> Shipped
-              </div>
-              <a href="https://github.com/0xendale/evm-agent-toolkit" target="_blank" rel="noopener" class="text-[10px] tracking-[0.22em] uppercase text-gold/80 hover:text-gold transition">github ↗</a>
-            </div>
-          </article>
-
-          <a href="https://github.com/0xendale?tab=repositories" target="_blank" rel="noopener" class="bg-onyx p-6 relative group lab-card flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Lab · ∞</div>
-              <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80">
-                <g fill="none" stroke="currentColor" stroke-width="0.9">
-                  <circle cx="12" cy="12" r="9" opacity="0.45"/>
-                  <path d="M7 12 C 7 9, 11 9, 12 12 C 13 15, 17 15, 17 12 C 17 9, 13 9, 12 12 C 11 15, 7 15, 7 12 Z"/>
-                </g>
-              </svg>
-            </div>
-            <div>
-              <div class="display text-xl text-bone group-hover:text-gold transition">More in the furnace</div>
-              <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Full Repository Ledger</div>
-              <p class="mt-4 text-bone/70 text-[13px] leading-relaxed">
-                Everything else lives in the open — browse the full ledger of public
-                repositories on GitHub.
-              </p>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-gold/80 group-hover:text-gold transition">
-              github.com/0xendale ↗
-            </div>
-          </a>
-
-        </div>
-      </div>
-
-      <!-- ===== II.C · SERVICE RECORDS · CAREER LEDGER ===== -->
-      <div class="mt-24">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
-            <div class="eyebrow mb-4"><span class="num">II.C</span>Service Records · Career Ledger</div>
-            <h3 class="display text-[clamp(1.8rem,3.6vw,2.6rem)] text-bone leading-[1.05]">
-              Where the work <span class="gold-leaf italic">was shipped.</span>
-            </h3>
-          </div>
-          <p class="text-bone/70 text-[13.5px] max-w-md leading-relaxed">
-            The dated record behind the paradigms — roles, protocols, and the numbers
-            they left behind. Audited where it counts.
-          </p>
-        </div>
-        <div class="ticks mb-10"></div>
-
-        <div class="space-y-5">
-
-          <!-- ENTRY · 001 — NINETY EIGHT -->
-          <article class="project glass rounded-sm relative corner overflow-hidden">
-            <div class="grid lg:grid-cols-12 gap-0">
-              <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r hair p-6 flex flex-col justify-between gap-6">
-                <div>
-                  <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Entry · 001</div>
-                  <div class="mt-3 text-gold text-[13px]">Sep 2022 — Present</div>
-                  <div class="mt-1 text-bone/50 text-[11px]">Protocol Engineer → Senior · Dec 2025</div>
-                </div>
-                <div class="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-gold border border-gold/30 bg-gold/10 rounded-sm px-3 py-2 self-start">
-                  🏆 Best Performance of the Year · 2024
-                </div>
-              </div>
-              <div class="lg:col-span-9 p-7">
-                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h4 class="display text-2xl text-bone">Senior Protocol Engineer</h4>
-                  <span class="text-gold text-[13px]">· Ninety Eight (Coin98)</span>
-                  <a href="https://ne.xyz/" target="_blank" rel="noopener" class="text-[11px] text-bone/45 hover:text-gold transition">ne.xyz ↗</a>
-                </div>
-                <ul class="mt-5 space-y-3 text-[13.5px] text-bone/75 leading-relaxed">
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◆</span><span><b class="text-bone font-medium">Viction Chain Core</b> — diagnosed consensus-level bugs and ported hard-fork EVM logic during the migration to vic-geth, targeting network stability under load. <a href="https://viction.xyz/" target="_blank" rel="noopener" class="text-gold/70 hover:text-gold transition">viction.xyz ↗</a></span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◆</span><span><b class="text-bone font-medium">Starship</b> — cross-chain launchpad contracts across EVM, Solana, and Aptos; <span class="text-gold">10+</span> launches raising <span class="text-gold">$4M+</span>, with <span class="text-gold">$2M+</span> secondary volume. <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf" target="_blank" rel="noopener" class="text-gold/70 hover:text-gold transition">audit report ↗</a></span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◇</span><span><b class="text-bone font-medium">Defusion</b> — liquid staking and derivative contracts for capital efficiency on Viction. <a href="https://www.defusion.xyz/" target="_blank" rel="noopener" class="text-gold/70 hover:text-gold transition">defusion.xyz ↗</a></span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◇</span><span><b class="text-bone font-medium">Eternals</b> — on-chain item management and minting for a Web3 game; collections traded <span class="text-gold">$600K+</span>. <a href="https://www.eternals.game/" target="_blank" rel="noopener" class="text-gold/70 hover:text-gold transition">eternals.game ↗</a></span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◇</span><span><b class="text-bone font-medium">TON Network</b> — ported aggregator logic to FunC for SuperLink and Coin98 Vault, managing the asynchronous actor model.</span></li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- ENTRY · 010 — SAROS FINANCE -->
-          <article class="project glass rounded-sm relative corner overflow-hidden">
-            <div class="grid lg:grid-cols-12 gap-0">
-              <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r hair p-6">
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Entry · 010</div>
-                <div class="mt-3 text-gold text-[13px]">Sep 2024 — Sep 2025</div>
-                <div class="mt-1 text-bone/50 text-[11px]">Parallel engagement · Solana</div>
-              </div>
-              <div class="lg:col-span-9 p-7">
-                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h4 class="display text-2xl text-bone">Protocol Engineer</h4>
-                  <span class="text-gold text-[13px]">· Saros Finance</span>
-                  <a href="https://saros.xyz/pools" target="_blank" rel="noopener" class="text-[11px] text-bone/45 hover:text-gold transition">saros.xyz ↗</a>
-                </div>
-                <ul class="mt-5 space-y-3 text-[13.5px] text-bone/75 leading-relaxed">
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◆</span><span><b class="text-bone font-medium">Saros DLMM</b> — core protocol upgrades for the liquidity book engine. Independently audited: <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf" target="_blank" rel="noopener" class="text-gold/70 hover:text-gold transition">core ↗</a> · <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf" target="_blank" rel="noopener" class="text-gold/70 hover:text-gold transition">rewards ↗</a></span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◆</span><span><b class="text-bone font-medium">Rust SDK</b> — built and maintained the SDK third-party teams use to integrate with the protocol.</span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◇</span><span>Protocol reached <span class="text-gold">$100M+</span> peak TVL and <span class="text-gold">$900M+</span> all-time trading volume.</span></li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- ENTRY · 011 — UNIONTEK -->
-          <article class="project glass rounded-sm relative corner overflow-hidden">
-            <div class="grid lg:grid-cols-12 gap-0">
-              <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r hair p-6">
-                <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Entry · 011</div>
-                <div class="mt-3 text-gold text-[13px]">Nov 2021 — 2022</div>
-                <div class="mt-1 text-bone/50 text-[11px]">First transmutation</div>
-              </div>
-              <div class="lg:col-span-9 p-7">
-                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h4 class="display text-2xl text-bone">Backend / Blockchain Developer</h4>
-                  <span class="text-gold text-[13px]">· Uniontek Training Technology JSC</span>
-                </div>
-                <ul class="mt-5 space-y-3 text-[13.5px] text-bone/75 leading-relaxed">
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◆</span><span><b class="text-bone font-medium">DApp Architecture</b> — designed and shipped end-to-end Web3 solutions for GameFi and NFT platforms, including a custom marketplace and minting engine.</span></li>
-                  <li class="flex gap-3"><span class="text-gold shrink-0">◇</span><span><b class="text-bone font-medium">Smart Contract Engineering</b> — Solidity contracts for tokens and staking protocols; optimized the distribution system's logic.</span></li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== III · THE ENGINEERING BLUEPRINT ==================== -->
-  <section id="archive" class="relative py-24">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="max-w-3xl">
-          <div class="eyebrow mb-5"><span class="num">III.</span>The Engineering Blueprint</div>
-          <h2 class="display text-[clamp(2rem,4.6vw,3.4rem)] text-bone leading-[1.04]">
-            Architectural mastery <span class="gold-leaf italic">over language syntax.</span>
-          </h2>
-        </div>
-        <p class="text-bone/70 text-[13.5px] max-w-md leading-relaxed">
-          Languages are tools. The real surface is the runtime — its execution model,
-          its consensus, its memory and account semantics. The blueprint lives one layer down.
-        </p>
-      </div>
-      <div class="ticks mb-10"></div>
-
-      <!-- Runtime systems grid -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gold/15 mb-10">
-
-        <div class="bg-onyx p-6 group">
-          <div class="flex items-center justify-between">
-            <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Runtime · 01</div>
-            <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80"><g fill="none" stroke="currentColor" stroke-width="0.9"><rect x="3" y="5"  width="18" height="3"/><rect x="3" y="10.5" width="18" height="3"/><rect x="3" y="16" width="18" height="3"/></g></svg>
-          </div>
-          <div class="mt-5 display text-2xl text-bone group-hover:text-gold transition">Sealevel</div>
-          <div class="text-[11px] tracking-[0.22em] uppercase text-gold/70 mt-1">Solana · Parallel</div>
-          <p class="mt-4 text-bone/70 text-[12px] leading-relaxed">
-            Account-isolated parallel execution. Liquidity-grade infra where lock contention
-            is the cost — Saros DLMM was built against this model.
-          </p>
-        </div>
-
-        <div class="bg-onyx p-6 group">
-          <div class="flex items-center justify-between">
-            <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Runtime · 02</div>
-            <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80"><g fill="none" stroke="currentColor" stroke-width="0.9"><polygon points="12,3 20,12 12,21 4,12"/><line x1="12" y1="3" x2="12" y2="21" opacity="0.5"/></g></svg>
-          </div>
-          <div class="mt-5 display text-2xl text-bone group-hover:text-gold transition">EVM</div>
-          <div class="text-[11px] tracking-[0.22em] uppercase text-gold/70 mt-1">Viction · Ethereum</div>
-          <p class="mt-4 text-bone/70 text-[12px] leading-relaxed">
-            Sequential, world-state execution. Block synchronization, seal verification,
-            and consensus internals — the substrate of Viction Chain Core.
-          </p>
-        </div>
-
-        <div class="bg-onyx p-6 group">
-          <div class="flex items-center justify-between">
-            <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Runtime · 03</div>
-            <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80"><g fill="none" stroke="currentColor" stroke-width="0.9"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="8" y1="6" x2="16" y2="6" opacity="0.5"/><line x1="6" y1="8" x2="6" y2="16" opacity="0.5"/><line x1="18" y1="8" x2="18" y2="16" opacity="0.5"/><line x1="8" y1="18" x2="16" y2="18" opacity="0.5"/></g></svg>
-          </div>
-          <div class="mt-5 display text-2xl text-bone group-hover:text-gold transition">TON Actor Model</div>
-          <div class="text-[11px] tracking-[0.22em] uppercase text-gold/70 mt-1">Async · Message-passing</div>
-          <p class="mt-4 text-bone/70 text-[12px] leading-relaxed">
-            Every contract is an actor with its own mailbox. Designing aggregator logic
-            here means treating message ordering as a first-class invariant.
-          </p>
-        </div>
-
-        <div class="bg-onyx p-6 group">
-          <div class="flex items-center justify-between">
-            <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Runtime · 04</div>
-            <svg width="22" height="22" viewBox="0 0 24 24" class="text-gold/80"><g fill="none" stroke="currentColor" stroke-width="0.9"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8"  height="8"/><line x1="4" y1="4"  x2="8"  y2="8"  opacity="0.5"/><line x1="20" y1="4"  x2="16" y2="8"  opacity="0.5"/><line x1="4" y1="20" x2="8"  y2="16" opacity="0.5"/><line x1="20" y1="20" x2="16" y2="16" opacity="0.5"/></g></svg>
-          </div>
-          <div class="mt-5 display text-2xl text-bone group-hover:text-gold transition">Move VM</div>
-          <div class="text-[11px] tracking-[0.22em] uppercase text-gold/70 mt-1">Aptos · Resource-typed</div>
-          <p class="mt-4 text-bone/70 text-[12px] leading-relaxed">
-            Resources are linear; assets can't be copied or implicitly dropped. The type system
-            is the audit — a different shape of safety than EVM contracts.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8">
-
-        <!-- Terminal: blueprint manifest -->
-        <div class="lg:col-span-7 min-w-0">
-          <div class="term rounded-sm overflow-hidden">
-            <div class="term-bar px-4 py-3 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="term-dot" style="background:#5a4a22;border:1px solid rgba(197,160,89,0.5)"></span>
-                <span class="term-dot" style="background:#7a6230"></span>
-                <span class="term-dot" style="background:#C5A059"></span>
-              </div>
-              <div class="text-[10px] tracking-[0.3em] uppercase text-gold/70">
-                ~/endale/blueprint · manifest.toml
-              </div>
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/35">utf-8 · ro</div>
-            </div>
-
-            <div class="px-4 sm:px-6 py-6 text-[11px] sm:text-[13px] leading-[1.7] text-bone/85 overflow-x-auto no-scrollbar">
-<pre class="whitespace-pre sm:whitespace-pre-wrap"><span class="text-gold">endale@thoth</span><span class="text-bone/50">:~/blueprint$</span> cat manifest.toml
-
-<span class="text-bone/40">[meta]</span>
-  scribe   = <span class="text-gold/80">"Endale"</span>
-  role     = <span class="text-gold/80">"Senior Protocol Engineer // Multichain Infrastructure"</span>
-  thesis   = <span class="text-gold/80">"Architectural mastery over language syntax."</span>
-  award    = <span class="text-gold/80">"Best Performance of the Year · Ninety Eight · 2024"</span>
-
-<span class="text-gold">[runtimes]</span>
-  sealevel = <span class="text-gold/80">"Solana · parallel, account-isolated execution"</span>
-  evm      = <span class="text-gold/80">"Viction · Ethereum · sequential world-state"</span>
-  ton      = <span class="text-gold/80">"TON · actor model · async message-passing"</span>
-  move_vm  = <span class="text-gold/80">"Aptos · linear resources, type-system safety"</span>
-
-<span class="text-gold">[disciplines]</span>
-  system_integrity        = <span class="text-gold/80">"consensus research, block sync, seal verification"</span>
-  infrastructure_scaling  = <span class="text-gold/80">"Rust SDKs for high-TVL liquidity protocols"</span>
-  interoperability        = <span class="text-gold/80">"cross-chain contracts across heterogeneous VMs"</span>
-
-<span class="text-gold">[evidence]</span>
-  viction_chain_core      = <span class="text-gold/80">"core protocol upgrades — stability &amp; performance"</span>
-  saros_dlmm              = <span class="text-gold/80">"Rust SDK + core upgrades — peak TVL $100M+"</span>
-  starship                = <span class="text-gold/80">"smart contracts bridging EVM · Solana · Aptos"</span>
-  ton_aggregator          = <span class="text-gold/80">"FunC port — actor-model message orchestration"</span>
-  evm_agent_toolkit       = <span class="text-gold/80">"MCP server — deterministic EVM tooling for AI agents"</span>
-
-<span class="text-gold">endale@thoth</span><span class="text-bone/50">:~/blueprint$</span> <span class="caret"></span>
-</pre>
-            </div>
+          <div class="leds" aria-hidden="true">
+            <i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-1.75s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-1.75s"></i><i style="animation-delay:-2.10s"></i>
           </div>
         </div>
-
-        <!-- Core disciplines -->
-        <aside class="lg:col-span-5 space-y-4 self-start min-w-0">
-
-          <div class="eyebrow mb-2"><span class="num">III.A</span>Core Disciplines</div>
-
-          <article class="glass rounded-sm p-6 relative corner">
-            <div class="flex items-start gap-4">
-              <div class="text-gold/80 text-[11px] tracking-[0.3em] mt-1">01</div>
-              <div class="flex-1">
-                <div class="display text-xl text-bone">System Integrity</div>
-                <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Consensus · Sync · Seal Verification</div>
-                <p class="mt-3 text-bone/70 text-[13px] leading-relaxed">
-                  Consensus research, block synchronization, and seal verification logic —
-                  the layer Viction Chain Core demands. The work where every bit of state
-                  has to be earned, not assumed.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass rounded-sm p-6 relative corner">
-            <div class="flex items-start gap-4">
-              <div class="text-gold/80 text-[11px] tracking-[0.3em] mt-1">02</div>
-              <div class="flex-1">
-                <div class="display text-xl text-bone">Infrastructure Scaling</div>
-                <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Liquidity · SDKs · High TVL</div>
-                <p class="mt-3 text-bone/70 text-[13px] leading-relaxed">
-                  Building Rust SDKs for high-TVL environments — the developer surface for
-                  Saros DLMM and adjacent liquidity protocols. Where ergonomics meet
-                  hot-path performance.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass rounded-sm p-6 relative corner">
-            <div class="flex items-start gap-4">
-              <div class="text-gold/80 text-[11px] tracking-[0.3em] mt-1">03</div>
-              <div class="flex-1">
-                <div class="display text-xl text-bone">Interoperability</div>
-                <div class="text-[10px] tracking-[0.28em] uppercase text-gold/70 mt-1">Cross-chain · Heterogeneous VMs</div>
-                <p class="mt-3 text-bone/70 text-[13px] leading-relaxed">
-                  Designing cross-chain smart contracts that bridge heterogeneous
-                  ecosystems — Starship across EVM, Solana, and Aptos. One semantic surface
-                  over four execution models.
-                </p>
-              </div>
-            </div>
-          </article>
-
-        </aside>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== IV · SCRIBE / FOOTNOTE ==================== -->
-  <section id="scribe" class="relative py-28">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="ticks mb-10"></div>
-      <div class="eyebrow mb-6"><span class="num">IV.</span>The Scribe's Footnote</div>
-
-      <div class="grid lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-7">
-          <h2 class="display text-[clamp(2.4rem,6vw,4.6rem)] text-bone leading-[0.95]">
-            If your protocol needs <span class="gold-leaf italic">transmuting —</span><br/>
-            the furnace is open.
-          </h2>
-          <p class="mt-8 text-bone/70 text-[13.5px] max-w-xl leading-relaxed">
-            Reach out for protocol-level engagements: core upgrades, liquidity infrastructure,
-            cross-chain interoperability, or developer-centric SDKs across Rust, Solidity,
-            FunC and Move.
-          </p>
-
-          <!-- Recognition card -->
-          <div class="mt-10 glass rounded-sm p-6 max-w-2xl relative corner">
-            <div class="flex items-start gap-5">
-              <svg width="42" height="42" viewBox="0 0 60 60" class="text-gold shrink-0">
-                <g fill="none" stroke="currentColor" stroke-width="0.8">
-                  <circle cx="30" cy="24" r="14"/>
-                  <circle cx="30" cy="24" r="10" opacity="0.5"/>
-                  <path d="M20 36 L16 56 L30 48 L44 56 L40 36"/>
-                </g>
-                <text x="30" y="28" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="1" fill="#C5A059">98</text>
-              </svg>
-              <div class="flex-1">
-                <div class="eyebrow mb-2">Recognition · 2024</div>
-                <div class="text-bone text-[14px] leading-snug">
-                  <span class="gold-leaf font-medium">Best Performance of the Year</span> —
-                  awarded at <span class="gold-leaf font-medium">Ninety Eight</span>.
-                </div>
-                <div class="text-bone/45 text-[11px] mt-2">For shipped protocol work across the Ninety Eight portfolio — Viction, Starship, Defusion, Eternals.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gold/15 max-w-2xl">
-            <a href="mailto:endadinh@gmail.com" class="bg-onyx p-5 hover:bg-onyx-700 transition group block">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Email</div>
-              <div class="mt-2 text-gold group-hover:text-gold-300 text-[13px] break-all">endadinh@gmail.com</div>
-            </a>
-            <a href="https://www.linkedin.com/in/endadinh/" target="_blank" rel="noopener" class="bg-onyx p-5 hover:bg-onyx-700 transition group block">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">LinkedIn</div>
-              <div class="mt-2 text-gold group-hover:text-gold-300 text-[13px]">in/endadinh</div>
-            </a>
-            <a href="https://github.com/0xendale" target="_blank" rel="noopener" class="bg-onyx p-5 hover:bg-onyx-700 transition group block">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">GitHub · Personal</div>
-              <div class="mt-2 text-gold group-hover:text-gold-300 text-[13px]">0xendale</div>
-            </a>
-            <a href="https://github.com/endale98" target="_blank" rel="noopener" class="bg-onyx p-5 hover:bg-onyx-700 transition group block">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">GitHub · Work</div>
-              <div class="mt-2 text-gold group-hover:text-gold-300 text-[13px]">endale98</div>
-            </a>
-            <div class="bg-onyx p-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Location</div>
-              <div class="mt-2 text-gold text-[13px]">HCMC · Vietnam</div>
-            </div>
-            <div class="bg-onyx p-5">
-              <div class="text-[10px] tracking-[0.3em] uppercase text-bone/40">Role</div>
-              <div class="mt-2 text-gold text-[13px]">Senior Protocol Engineer</div>
-            </div>
-          </div>
+        <div class="gallery">
+          <figure><img src="assets/geckon/boot.webp" alt="Geckon Studio start screen running its system calibration checks" width="600" height="1301" loading="lazy" /><figcaption>Boot</figcaption></figure>
+          <figure><img src="assets/geckon/radar.webp" alt="Radar scan screen finding a Geckon Display over Bluetooth" width="600" height="1301" loading="lazy" /><figcaption>Radar scan</figcaption></figure>
+          <figure><img src="assets/geckon/studio.webp" alt="Studio screen with a grid of coloured cells and effect buttons" width="600" height="1301" loading="lazy" /><figcaption>Studio</figcaption></figure>
+          <figure><img src="assets/geckon/colour.webp" alt="Colour wheel and swatches for painting a cell" width="600" height="1301" loading="lazy" /><figcaption>Colour</figcaption></figure>
+          <figure><img src="assets/geckon/effects.webp" alt="Effect list: static, breathing, rainbow, sweep, fade-in, comet, twinkle, fire and aurora" width="600" height="1301" loading="lazy" /><figcaption>Effects</figcaption></figure>
+          <figure><img src="assets/geckon/cluster.webp" alt="Smart cluster sheet for arranging several units as a row, grid or L-shape" width="600" height="1301" loading="lazy" /><figcaption>Smart cluster</figcaption></figure>
         </div>
+        <figure class="demo">
+          <video src="assets/geckon/demo.mp4" poster="assets/geckon/demo-poster.webp" width="480" height="854" muted loop playsinline controls preload="none"
+                 aria-label="Demo video: changing colours and effects on an LED strip from the Geckon app"></video>
+          <figcaption>Demo: changing colours and effects on an LED strip from the app</figcaption>
+        </figure>
+    </section>
 
-        <div class="lg:col-span-5">
-          <div class="glass-strong rounded-sm p-8 relative corner">
-            <div class="eyebrow mb-6">Sigil · Sealed</div>
-            <div class="aspect-square relative">
-              <svg viewBox="0 0 200 200" class="w-full h-full text-gold sigil-glow">
-                <g style="transform-origin:100px 100px; animation: spin 80s linear infinite;">
-                  <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.45"/>
-                  <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
-                  <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.55"/>
-                  <polygon points="100,20 169,138 31,138" fill="none" stroke="currentColor" stroke-width="0.8"/>
-                  <polygon points="100,180 31,62 169,62" fill="none" stroke="currentColor" stroke-width="0.8"/>
-                  <polygon points="100,52 144,128 56,128" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-                  <polygon points="100,148 56,72 144,72"  fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-                </g>
-                <text x="100" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="3" fill="#e9d49a">THŌTH</text>
-              </svg>
-            </div>
-            <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
-            <div class="mt-6 grid grid-cols-3 text-center text-[10px] tracking-[0.3em] uppercase">
-              <div class="border-r hair pr-3"><div class="text-gold">VI</div><div class="text-bone/40 mt-1">Langs</div></div>
-              <div class="border-r hair px-3"><div class="text-gold">IV</div><div class="text-bone/40 mt-1">Chains</div></div>
-              <div class="pl-3"><div class="text-gold">∞</div><div class="text-bone/40 mt-1">Codex</div></div>
-            </div>
-          </div>
-        </div>
+    <section class="wrap blockframe" id="projects">
+      <h2>Open source</h2>
+      <div class="cards">
+        <div class="card ts"><span class="tag">TypeScript · pre-release</span><h3><a href="https://github.com/0xendale/dyl">Draw Your Life</a></h3><p>A local film studio for scripts, shot plans, animation preview and video export.</p></div>
+        <div class="card rust"><span class="tag">Rust</span><h3><a href="https://github.com/0xendale/snapjudge">snapjudge</a></h3><p>Finds LLM call sites that make bounded decisions and measures whether a judge model can answer them.</p></div>
+        <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/game-theory-mcp">game-theory-mcp</a></h3><p>An MCP server that computes game-theory answers exactly instead of letting the model guess.</p></div>
+        <div class="card ts"><span class="tag">TypeScript · MCP</span><h3><a href="https://github.com/0xendale/evm-agent-toolkit">EVM Agent Toolkit</a></h3><p>Gives coding agents clean Slither, Foundry and simulation output.</p></div>
+        <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/pipeline-viz">pipeline-viz</a></h3><p>Shows where and why items stall in a Rust data pipeline, at zero cost when switched off.</p></div>
+        <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/tokio-cancel-guard">tokio-cancel-guard</a></h3><p>Cancellation-safety primitives for Tokio.</p></div>
       </div>
-    </div>
-  </section>
+      <p class="more">More, including <a href="https://github.com/0xendale/ecvrf">ecvrf</a> and <a href="https://github.com/Godz-Eyes/godz-eyes-bot">Godz Eyes Bot</a>, on <a href="https://github.com/0xendale?tab=repositories">GitHub</a> →</p>
+    </section>
+  </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="relative border-t hair">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-10 grid md:grid-cols-3 gap-6 items-center">
-      <div class="text-center md:text-left text-[11px] tracking-[0.32em] uppercase text-bone/45">
-        © Endale · Codex Thōth
-      </div>
-      <div class="text-center text-[11px] tracking-[0.32em] uppercase text-gold/70">
-        Transmuting · Multichain
-      </div>
-      <div class="text-center md:text-right text-[11px] tracking-[0.32em] uppercase text-bone/45">
-        Hand-scribed in JetBrains Mono
-      </div>
+  <dialog class="lightbox" aria-label="Screenshot"><img alt="" /></dialog>
+
+  <footer>
+    <div class="wrap">
+      <blockquote class="quote" hidden><span class="q"></span> <span class="who"></span></blockquote>
+      <p>© 2026 Dinh An Dai · Ho Chi Minh City <span class="hint">· psst, type gm</span></p>
     </div>
   </footer>
 
-  <!-- ==================== SCRIPTS ==================== -->
-  <script>
-    // -------- Mobile menu --------
-    (function () {
-      const btn = document.getElementById('menu-btn');
-      const menu = document.getElementById('mobile-menu');
-      if (!btn || !menu) return;
-      function setOpen(open) {
-        menu.classList.toggle('hidden', !open);
-        btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? 'CLOSE' : 'MENU';
-      }
-      btn.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
-      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    })();
+<script>
+// Scroll-driven motion: writes scroll positions into CSS variables, once per frame.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  const hero = document.querySelector('.hero');
+  const timeline = document.querySelector('.timeline');
+  const jobs = [...document.querySelectorAll('.job')];
+  const cards = [...document.querySelectorAll('.card')];
+  const enter = [...document.querySelectorAll('#about p, .job, .geckon-top > div:first-child, .more')];
+  enter.forEach(el => el.classList.add('sc'));
+  const geckon = document.querySelector('.geckon');
+  const leds = document.querySelector('.leds');
+  const cells = [...leds.children];
+  const gallery = document.querySelector('.gallery');
+  leds.classList.add('live');
 
-    // -------- Ticks ring (decorative) --------
-    (function () {
-      const ring = document.getElementById('ticks-ring');
-      if (!ring) return;
-      const N = 60;
-      const cx = 300, cy = 300, rOuter = 282, rInner = 274;
-      const svgNS = 'http://www.w3.org/2000/svg';
-      for (let i = 0; i < N; i++) {
-        const a = (i / N) * Math.PI * 2 - Math.PI / 2;
-        const long = i % 5 === 0;
-        const x1 = cx + Math.cos(a) * (long ? rInner - 6 : rInner);
-        const y1 = cy + Math.sin(a) * (long ? rInner - 6 : rInner);
-        const x2 = cx + Math.cos(a) * rOuter;
-        const y2 = cy + Math.sin(a) * rOuter;
-        const line = document.createElementNS(svgNS, 'line');
-        line.setAttribute('x1', x1);
-        line.setAttribute('y1', y1);
-        line.setAttribute('x2', x2);
-        line.setAttribute('y2', y2);
-        line.setAttribute('stroke', 'currentColor');
-        line.setAttribute('stroke-width', long ? '0.9' : '0.4');
-        line.setAttribute('opacity', long ? '0.8' : '0.45');
-        ring.appendChild(line);
-      }
-    })();
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  // 0 while the element is below the screen, 1 once its top reaches 60% of the screen.
+  const entered = (el, vh) => ease(clamp((vh - el.getBoundingClientRect().top) / (vh * 0.4)));
+  // 0 as the element starts to show at the bottom, 1 as it leaves at the top.
+  const through = (el, vh) => { const r = el.getBoundingClientRect(); return clamp((vh - r.top) / (vh + r.height)); };
 
-    // -------- Mouse spotlight on hero --------
-    (function () {
-      const stage = document.querySelector('#top');
-      const spot  = document.getElementById('spotlight');
-      if (!stage || !spot) return;
-      let raf = 0, tx = 50, ty = 40, cx = 50, cy = 40;
-      function loop() {
-        cx += (tx - cx) * 0.12;
-        cy += (ty - cy) * 0.12;
-        spot.style.setProperty('--mx', cx + '%');
-        spot.style.setProperty('--my', cy + '%');
-        raf = requestAnimationFrame(loop);
-      }
-      stage.addEventListener('mousemove', (e) => {
-        const r = stage.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width)  * 100;
-        ty = ((e.clientY - r.top)  / r.height) * 100;
-      });
-      stage.addEventListener('mouseleave', () => { tx = 50; ty = 40; });
-      loop();
-    })();
+  // LED colours cycle peach -> cream -> soft blue as you scroll, in a diagonal wave.
+  const palette = [[233,162,124],[243,237,226],[147,174,224]];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const ledColour = (phase) => {
+    const x = ((phase % 3) + 3) % 3, i = Math.floor(x), t = x - i;
+    return mix(palette[i], palette[(i + 1) % 3], t * t * (3 - 2 * t));
+  };
 
-    // -------- Hero parallax (image + rings) + sigil pulse --------
-    (function () {
-      const stage = document.getElementById('thoth-stage');
-      if (!stage) return;
-      const parallaxEls = stage.querySelectorAll('[data-parallax]');
-      const sigil = document.getElementById('sigil');
-      let mx = 0, my = 0, cmx = 0, cmy = 0;
-      stage.addEventListener('mousemove', (e) => {
-        const r = stage.getBoundingClientRect();
-        mx = ((e.clientX - r.left) / r.width  - 0.5) * 2;
-        my = ((e.clientY - r.top)  / r.height - 0.5) * 2;
-      });
-      stage.addEventListener('mouseleave', () => { mx = 0; my = 0; });
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = innerHeight, sy = scrollY;
+    const max = root.scrollHeight - vh;
+    root.style.setProperty('--p', max > 0 ? (sy / max).toFixed(4) : 0);
+    root.style.setProperty('--sy', sy.toFixed(0));
+    hero.style.setProperty('--hp', clamp(sy / hero.offsetHeight).toFixed(4));
 
-      function loop() {
-        cmx += (mx - cmx) * 0.08;
-        cmy += (my - cmy) * 0.08;
-        parallaxEls.forEach((el) => {
-          const k = parseFloat(el.dataset.parallax) || 0.05;
-          const tx = cmx * 20 * k * 10;
-          const ty = cmy * 20 * k * 10;
-          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-        });
-        if (sigil) {
-          const tx = cmx * 8;
-          const ty = cmy * 8;
-          sigil.style.transform = `translate(-50%, -50%) translate3d(${tx}px, ${ty}px, 0)`;
-        }
-        requestAnimationFrame(loop);
-      }
-      loop();
-    })();
+    enter.forEach(el => el.style.setProperty('--e', entered(el, vh).toFixed(3)));
+    cards.forEach(el => el.style.setProperty('--e', entered(el, vh).toFixed(3)));
 
-    // -------- GSAP: scroll-tied sigil rotation + card reveals --------
-    if (window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
+    // The timeline line draws down to 60% of the screen; each dot lights as the line reaches it.
+    const tr = timeline.getBoundingClientRect();
+    const drawn = clamp((vh * 0.6 - tr.top) / tr.height);
+    timeline.style.setProperty('--draw', drawn.toFixed(4));
+    jobs.forEach(j => j.classList.toggle('lit', j.offsetTop + 12 <= drawn * tr.height));
 
-      // Hero sigil slow idle spin
-      gsap.to('#sigil-rot', { rotate: 360, duration: 90, repeat: -1, ease: 'none', transformOrigin: '100px 100px' });
+    const gv = through(geckon, vh);
+    leds.style.setProperty('--v', gv.toFixed(4));
+    leds.style.setProperty('--e', entered(leds, vh).toFixed(3));
+    gallery.style.setProperty('--e', entered(gallery, vh).toFixed(3));
+    cells.forEach((c, n) => {
+      const [r, g, b] = ledColour((Math.floor(n / 4) + n % 4) * 0.35 + sy / 110);
+      c.style.background = `rgb(${r},${g},${b})`;
+      c.style.boxShadow = `0 0 10px rgba(${r},${g},${b},.45)`;
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+<script>
+// Flavour: hex field, cursor glow, decoding name, tilt cards, magnetic pills, counters, "gm" easter egg.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const HEX = '0123456789abcdef';
+  const rnd = (n) => Math.floor(Math.random() * n);
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hero = document.querySelector('.hero');
 
-      // Alchemical reveal: sigil rotates with scroll across the section
-      const alchSection = document.getElementById('alchemy');
-      if (alchSection) {
-        ScrollTrigger.create({
-          trigger: alchSection,
-          start: 'top top+=80',
-          end: 'bottom bottom',
-          onUpdate: (self) => {
-            const p = self.progress;
-            const deg = p * 540; // 1.5 full rotations
-            const ring = document.getElementById('alch-sigil-rot');
-            if (ring) ring.style.transform = `rotate(${deg}deg)`;
-            const outer = document.getElementById('alch-outer-ring');
-            if (outer) outer.style.transform = `rotate(${-deg * 0.4}deg)`;
-            // pulse
-            const sigil = document.getElementById('alch-sigil');
-            if (sigil) {
-              const pulse = 1 + Math.sin(p * Math.PI * 4) * 0.04;
-              sigil.style.filter = `drop-shadow(0 0 ${10 + p * 30}px rgba(197,160,89,${0.4 + p * 0.5}))`;
-              sigil.style.scale = pulse;
-            }
-            // progress bar
-            const bar = document.getElementById('alch-progress');
-            const pct = document.getElementById('alch-pct');
-            if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
-            if (pct) pct.textContent = String(Math.round(p * 100)).padStart(3, '0');
-          }
-        });
-      }
+  // Name decodes from hex characters, on load and when hovered.
+  const h1 = hero.querySelector('h1'), name = h1.textContent;
+  let decoding = false;
+  const decode = () => {
+    if (decoding) return; decoding = true;
+    const start = performance.now(), per = 90;
+    const tick = (now) => {
+      const done = Math.floor((now - start) / per);
+      h1.innerHTML = [...name].map((ch, i) => i < done ? ch : `<span class="scr">${HEX[rnd(16)]}</span>`).join('');
+      if (done < name.length) requestAnimationFrame(tick); else { h1.textContent = name; decoding = false; }
+    };
+    requestAnimationFrame(tick);
+  };
+  setTimeout(decode, 250);
+  h1.addEventListener('pointerenter', decode);
 
-      // Reveal alchemy cards
-      gsap.utils.toArray('.alch-card').forEach((card, i) => {
-        gsap.from(card, {
-          y: 40,
-          opacity: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 82%',
-            toggleActions: 'play none none reverse'
-          }
-        });
-      });
-
-      // Reveal project cards
-      gsap.utils.toArray('.project').forEach((card, i) => {
-        gsap.from(card, {
-          y: 50,
-          opacity: 0,
-          duration: 0.9,
-          delay: i * 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          }
-        });
-      });
-
-      // Reveal lab cards
-      gsap.utils.toArray('.lab-card').forEach((card, i) => {
-        gsap.from(card, {
-          y: 30,
-          opacity: 0,
-          duration: 0.8,
-          delay: (i % 3) * 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
-            toggleActions: 'play none none reverse'
-          }
-        });
-      });
-
-      // Count-up metrics
-      gsap.utils.toArray('.count').forEach((el) => {
-        const target = parseFloat(el.dataset.count);
-        const prefix = el.dataset.prefix || '';
-        const suffix = el.dataset.suffix || '';
-        const decimals = el.dataset.count.includes('.') ? 1 : 0;
-        const state = { v: 0 };
-        gsap.to(state, {
-          v: target,
-          duration: 1.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          onUpdate: () => { el.textContent = prefix + state.v.toFixed(decimals) + suffix; }
-        });
-      });
-
-      // Hero subtle parallax on the right-column rings
-      gsap.to('#thoth-stage [data-parallax="0.05"]', {
-        yPercent: -8,
-        ease: 'none',
-        scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
-      });
-      gsap.to('#thoth-stage [data-parallax="0.10"]', {
-        yPercent: -3,
-        ease: 'none',
-        scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
-      });
+  // Faint field of hex characters that lights up and reshuffles near the cursor.
+  const cv = hero.querySelector('.hexfield'), ctx = cv.getContext('2d');
+  const CELL = 24; let cols = 0, rows = 0, grid = [], mx = -999, my = -999, heat = 0, running = false;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = hero.clientWidth, h = hero.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
+    grid = Array.from({ length: cols * rows }, () => HEX[rnd(16)]);
+    draw();
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.font = '12px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * CELL + CELL / 2, y = r * CELL + CELL / 2;
+      const d = Math.hypot(x - mx, y - my), near = Math.max(0, 1 - d / 150) * heat;
+      if (near > .2 && Math.random() < .08) grid[r * cols + c] = HEX[rnd(16)];
+      ctx.fillStyle = `rgba(200,173,127,${(.04 + near * .45).toFixed(3)})`;
+      ctx.fillText(grid[r * cols + c], x, y);
     }
-  </script>
+  };
+  const loop = () => {
+    heat = Math.max(0, heat - .02); draw();
+    if (heat > 0) requestAnimationFrame(loop); else running = false;
+  };
+  const wake = () => { heat = 1; if (!running) { running = true; requestAnimationFrame(loop); } };
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    hero.style.setProperty('--mx', mx + 'px'); hero.style.setProperty('--my', my + 'px'); hero.style.setProperty('--glow', 1);
+    wake();
+  });
+  hero.addEventListener('pointerleave', () => hero.style.setProperty('--glow', 0));
+  addEventListener('resize', size);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(size);
+
+  // Project cards tilt toward the cursor, with a soft gold glare.
+  if (fine) document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.classList.add('tilting');
+      card.style.transform = `perspective(700px) rotateX(${((.5 - y) * 10).toFixed(2)}deg) rotateY(${((x - .5) * 12).toFixed(2)}deg) translateY(-4px)`;
+      card.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+  });
+
+  // Link pills lean toward the cursor.
+  if (fine) document.querySelectorAll('.pills a').forEach(a => {
+    a.addEventListener('pointermove', (e) => {
+      const r = a.getBoundingClientRect();
+      a.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .3).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .4 - 2).toFixed(1)}px)`;
+    });
+    a.addEventListener('pointerleave', () => { a.style.transform = ''; });
+  });
+
+  // Numbers in the work section count up the first time they come into view.
+  const io = new IntersectionObserver((entries) => entries.forEach(en => {
+    if (!en.isIntersecting) return; io.unobserve(en.target);
+    const el = en.target, to = +el.dataset.to, start = performance.now(), dur = 1200;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur), v = Math.round(to * (1 - Math.pow(1 - t, 3)));
+      el.textContent = v.toLocaleString('en-US');
+      if (t < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0'; requestAnimationFrame(step);
+  }), { threshold: 1 });
+  document.querySelectorAll('.num').forEach(n => io.observe(n));
+
+  // Easter egg: type "gm" anywhere.
+  let buf = '';
+  addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    buf = (buf + e.key.toLowerCase()).slice(-2);
+    if (buf !== 'gm') return;
+    buf = '';
+    const r = h1.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span'); s.className = 'spark'; s.textContent = '◆';
+      s.style.left = cx + 'px'; s.style.top = cy + 'px'; document.body.appendChild(s);
+      const a = (i / 24) * Math.PI * 2 + Math.random() * .3, d = 90 + Math.random() * 140;
+      s.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+                 { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) rotate(${rnd(360)}deg) scale(.3)`, opacity: 0 }],
+                { duration: 900 + rnd(400), easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+    }
+    document.querySelectorAll('.toast').forEach(t => t.remove());
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = 'gm to you too ◆';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2700);
+    decode();
+  });
+
+  // Demo video plays only while it is on screen.
+  const vid = document.querySelector('.demo video');
+  if (vid) new IntersectionObserver(([en]) => { if (en.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }, { threshold: .5 }).observe(vid);
+
+  console.log('%cgm, curious one. Source: https://github.com/0xendale/0xendale.github.io', 'color:#c8ad7f;font-family:monospace');
+})();
+</script>
+
+<script>
+// Motion: words that hop into place, the work timeline as a chain of mined blocks, AI-style token
+// streaming, and two signature pieces: a 3D block chain in the hero and a transaction that rides down the page.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const small = matchMedia('(max-width: 620px)').matches;
+
+  // 2. About: words hop up into place one after another while you scroll.
+  const paras = [...document.querySelectorAll('#about p')];
+  paras.forEach(p => {
+    p.classList.add('split');
+    const walk = (node) => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const parts = n.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+        parts.forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(p);
+    const words = [...p.querySelectorAll('.w')];
+    words.forEach((w, i) => w.style.cssText = `--d:${(i / words.length * .7).toFixed(3)};--r:${rand(-8, 8).toFixed(1)}deg`);
+  });
+
+  // 3. The page as a chain: the hero is the genesis block, each framed section after it is a block whose
+  // hash covers its text and the block before it, and each job in Work is a transaction inside its block.
+  const fnv = (str, seed) => { let h = seed >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const hex = (n) => n.toString(16).padStart(8, '0');
+  const hashOf = (str) => hex(fnv(str, 2166136261)) + hex(fnv(str, 0x9e3779b9)) + hex(fnv(str, 0x85ebca6b)) + hex(fnv(str, 0xc2b2ae35));
+  const short = (h) => '0x' + h.slice(0, 6) + '…' + h.slice(-4);
+  const text = (el) => el.textContent.replace(/\s+/g, ' ');
+  const row = (html) => { const r = document.createElement('p'); r.className = 'blk'; r.setAttribute('aria-hidden', 'true'); r.innerHTML = html; return r; };
+  const frames = [...document.querySelectorAll('.blockframe')];
+  const chainHashes = [hashOf('genesis')];
+  const blocks = [];
+  frames.forEach((f, i) => {
+    const prev = chainHashes[i], h = hashOf(prev + text(f));
+    chainHashes.push(h);
+    const r = row(`<span><b>block #${String(i + 1).padStart(3, '0')}</b></span><span class="hash"></span><span>prev ${short(prev)}</span><span class="ok">✓ confirmed</span>`);
+    const h2 = f.querySelector('h2'); if (h2) h2.after(r); else f.prepend(r);
+    blocks.push({ host: f, row: r, final: short(h), sec: true });
+  });
+  document.querySelectorAll('.job').forEach((job, i) => {
+    const r = row(`<span><b>tx #${String(i + 1).padStart(2, '0')}</b></span><span class="hash"></span><span class="ok">✓ included</span>`);
+    job.prepend(r);
+    blocks.push({ host: job, row: r, final: short(hashOf('tx' + text(job))), sec: false });
+  });
+  blocks.forEach(b => { b.el = b.row.querySelector('.hash'); b.el.textContent = 'hash ' + short('0'.repeat(32)); b.done = false; b.pre = 'hash '; b.keep = 2; });
+  // Audit cards keep their real commit from the report; only the animation is added.
+  const audits = [...document.querySelectorAll('.audit')];
+  audits.forEach(card => {
+    const r = card.querySelector('.blk'), el = r.querySelector('.hash'), commit = el.textContent.replace('commit ', '');
+    card.classList.add('armed'); el.textContent = 'commit ' + '0'.repeat(commit.length);
+    blocks.push({ host: card, row: r, el, final: commit, pre: 'commit ', keep: 0, sec: true, done: false });
+  });
+  const HEX = '0123456789abcdef';
+  const mine = (b) => {
+    b.done = true; b.row.classList.add('mining'); b.host.classList.add('mining');
+    const start = performance.now(), dur = b.sec ? 1100 : 900;
+    const tick = (now) => {
+      const t = (now - start) / dur, fixed = Math.floor(clamp(t) * b.final.length);
+      b.el.textContent = b.pre + [...b.final].map((c, i) => i < fixed || c === '…' || i < b.keep ? c : HEX[Math.floor(Math.random() * 16)]).join('');
+      if (t < 1) requestAnimationFrame(tick);
+      else { b.el.textContent = b.pre + b.final; [b.row, b.host].forEach(el => { el.classList.remove('mining'); el.classList.add('mined'); }); }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // Scroll loop for the parts above.
+  let queued = false;
+  const update = () => {
+    queued = false; const vh = innerHeight;
+    paras.forEach(p => p.style.setProperty('--e', ease(clamp((vh * .95 - p.getBoundingClientRect().top) / (vh * .45))).toFixed(3)));
+    audits.forEach(a => { a._e = ease(clamp((vh * .92 - a.getBoundingClientRect().top) / (vh * .35))); a.style.setProperty('--e', a._e.toFixed(3)); });
+    frames.forEach(f => { f._e = ease(clamp((vh * .95 - f.getBoundingClientRect().top) / (vh * .4))); f.style.setProperty('--e', f._e.toFixed(3)); });
+    blocks.forEach(b => { if (!b.done && (b.sec ? b.host._e > .97 : b.host.classList.contains('lit'))) mine(b); });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); update();
+
+  // 4. Token streaming, like a model writing: the tagline on load, each project card's line when it shows up.
+  const tokenize = (el) => {
+    const words = el.textContent.split(/(\s+)/); el.textContent = '';
+    const toks = [];
+    words.forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { el.append(t); return; }
+      const s = document.createElement('span'); s.className = 'tok'; s.textContent = t; el.append(s); toks.push(s); });
+    return toks;
+  };
+  const prep = (el) => { const label = el.textContent; el._toks = tokenize(el); el.setAttribute('aria-label', label); };
+  const stream = (el, delay, gap) => {
+    if (!el._toks) prep(el);
+    const toks = el._toks;
+    const caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+    let i = 0;
+    const next = () => {
+      if (i < toks.length) { toks[i].classList.add('on'); toks[i].after(caret); i++; setTimeout(next, gap + Math.random() * gap); }
+      else setTimeout(() => caret.remove(), 900);
+    };
+    setTimeout(next, delay);
+  };
+  const tag = document.querySelector('.tagline b');
+  if (tag) stream(tag, 900, 110);
+  const cardIo = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; cardIo.unobserve(en.target); stream(en.target, 150, 28);
+  }), { threshold: .6 });
+  document.querySelectorAll('.card p').forEach(p => { prep(p); cardIo.observe(p); });
+
+  // 5. Signature one: a chain of 3D blocks in the hero. The blocks fly together from scattered
+  // vertices on load (mined one after another), link up, turn toward the cursor, and break apart
+  // again as you scroll past the hero.
+  const hero = document.querySelector('.hero');
+  const cv = document.createElement('canvas'); cv.className = 'chain3d'; cv.setAttribute('aria-hidden', 'true');
+  hero.prepend(cv);
+  const ctx = cv.getContext('2d');
+  const CUBE = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const EDGES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const FACES = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]];
+  const N = 5, T0 = performance.now();
+  const chain = Array.from({ length: N }, (_, i) => ({
+    scatter: CUBE.map(() => [rand(-9, 9), rand(-7, 7), rand(-9, 9)]),
+    born: .35 + i * .42, flash: -1, label: '#' + String(i).padStart(3, '0') + ' ' + (chainHashes[i] || hashOf('block' + i)).slice(0, 6)
+  }));
+  let W = 0, H = 0, u = 20, cx = 0, cy = 0, tx = 0, ty = 0, tgx = 0, tgy = 0, live = true, raf3 = 0;
+  const size3 = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5); W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (W > 820) { u = Math.min(24, W / 52); cx = W * .78; cy = H * .4; }
+    else if (W > 620) { u = 17; cx = W * .74; cy = H * .3; }
+    else { u = 12; cx = W * .66; cy = 92; }
+  };
+  const F = 760;
+  const frame3 = (now) => {
+    raf3 = 0; if (!live) return;
+    const t = (now - T0) / 1000, hp = clamp(scrollY / hero.offsetHeight);
+    tx += (tgx - tx) * .06; ty += (tgy - ty) * .06;
+    const yaw = t * .16 + tx * .7 + hp * 1.4, pitch = -.38 + ty * .45 + hp * .3;
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const spread = 3.3 + hp * 2.2;
+    const proj = ([x, y, z]) => {
+      const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+      const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const k = F / (F + z2); return [cx + x1 * k, cy + y1 * k, z2];
+    };
+    ctx.clearRect(0, 0, W, H);
+    const drawn = chain.map((b, i) => {
+      const a = ease(clamp((t - b.born) / 1.1));
+      if (a >= 1 && b.flash < 0) b.flash = t;
+      const c = [(i - (N - 1) / 2) * spread * u, Math.sin(i * 1.3 + t * .9) * .7 * u, Math.cos(i * .9 + t * .6) * .9 * u];
+      const spin = t * .5 + i * .8, cs = Math.cos(spin), ss = Math.sin(spin);
+      const pts = CUBE.map((v, j) => {
+        const sc = b.scatter[j], blow = hp * 2.4;
+        const lx = v[0] * cs + v[2] * ss, lz = -v[0] * ss + v[2] * cs;
+        const px = (lx + (sc[0] - lx) * (1 - a) + sc[0] * blow * .3) * u;
+        const py = (v[1] + (sc[1] - v[1]) * (1 - a) + sc[1] * blow * .3) * u;
+        const pz = (lz + (sc[2] - lz) * (1 - a) + sc[2] * blow * .3) * u;
+        return proj([c[0] + px, c[1] + py, c[2] + pz]);
+      });
+      return { b, i, a, pts, mid: proj(c) };
+    });
+    const fade = 1 - hp * .85;
+    // links between neighbouring blocks, with a packet running along each
+    for (let i = 0; i < N - 1; i++) {
+      const A = drawn[i], B = drawn[i + 1]; if (A.a < .95 || B.a < .95) continue;
+      ctx.strokeStyle = `rgba(147,174,224,${(.38 * fade).toFixed(3)})`; ctx.setLineDash([4, 5]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(A.mid[0], A.mid[1]); ctx.lineTo(B.mid[0], B.mid[1]); ctx.stroke(); ctx.setLineDash([]);
+      const k = (t * .55 + i * .27) % 1;
+      ctx.fillStyle = `rgba(233,162,124,${(.9 * fade).toFixed(3)})`;
+      ctx.fillRect(A.mid[0] + (B.mid[0] - A.mid[0]) * k - 2, A.mid[1] + (B.mid[1] - A.mid[1]) * k - 2, 4, 4);
+    }
+    drawn.slice().sort((p, q) => q.mid[2] - p.mid[2]).forEach(({ b, i, a, pts, mid }) => {
+      const head = i === N - 1, al = (.25 + a * .75) * fade;
+      const rgb = head ? '147,174,224' : '200,173,127';
+      ctx.fillStyle = `rgba(${rgb},${(.05 * al).toFixed(3)})`;
+      FACES.forEach(f => { ctx.beginPath(); f.forEach((v, n) => n ? ctx.lineTo(pts[v][0], pts[v][1]) : ctx.moveTo(pts[v][0], pts[v][1])); ctx.closePath(); ctx.fill(); });
+      ctx.strokeStyle = `rgba(${rgb},${(.62 * al).toFixed(3)})`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); EDGES.forEach(([p, q]) => { ctx.moveTo(pts[p][0], pts[p][1]); ctx.lineTo(pts[q][0], pts[q][1]); }); ctx.stroke();
+      if (b.flash >= 0) {
+        const f = clamp(1 - (t - b.flash) / .7);
+        if (f > 0) { ctx.strokeStyle = `rgba(243,237,226,${(.8 * f).toFixed(3)})`; ctx.lineWidth = 2.2; ctx.beginPath();
+          EDGES.forEach(([p, q]) => { ctx.moveTo(pts[p][0], pts[p][1]); ctx.lineTo(pts[q][0], pts[q][1]); }); ctx.stroke(); }
+        if (!small) { ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+          ctx.fillStyle = `rgba(${rgb},${(.75 * fade * clamp((t - b.flash) / .5)).toFixed(3)})`;
+          ctx.fillText(b.label, mid[0], mid[1] - u * 2.1); }
+      }
+    });
+    raf3 = requestAnimationFrame(frame3);
+  };
+  const go3 = () => { if (live && !raf3) raf3 = requestAnimationFrame(frame3); };
+  new IntersectionObserver(([en]) => { live = en.isIntersecting && !document.hidden; go3(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { live = !document.hidden; go3(); });
+  hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect();
+    tgx = (e.clientX - r.left) / r.width - .5; tgy = (e.clientY - r.top) / r.height - .5; });
+  hero.addEventListener('pointerleave', () => { tgx = tgy = 0; });
+  addEventListener('resize', size3); size3(); go3();
+
+  // 6. Signature two: a transaction that travels down the page as you scroll. Each section is a block
+  // on its rail; when the packet reaches one, the block confirms and that section's heading decodes.
+  const HEXS = '0123456789abcdef';
+  const decode = (h) => {
+    if (h._busy) return; h._busy = true;
+    const spans = h._parts, start = performance.now();
+    const total = spans.reduce((n, s) => n + s.full.length, 0);
+    const tick = (now) => {
+      let done = Math.floor((now - start) / 45), left = done;
+      spans.forEach(s => { const keep = Math.max(0, Math.min(s.full.length, left)); left -= s.full.length;
+        s.el.textContent = s.full.slice(0, keep) + [...s.full.slice(keep)].map(c => c === ' ' ? ' ' : HEXS[Math.floor(Math.random() * 16)]).join(''); });
+      if (done < total) requestAnimationFrame(tick); else h._busy = false;
+    };
+    requestAnimationFrame(tick);
+  };
+  document.querySelectorAll('main h2').forEach(h => {
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    h._parts = [...h.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => {
+      const s = document.createElement('span'); s.className = 'dec'; s.setAttribute('aria-hidden', 'true'); s.textContent = n.textContent;
+      n.replaceWith(s); return { el: s, full: s.textContent };
+    });
+  });
+  const secs = [['.hero', 'genesis'], ['#about', 'about'], ['#work', 'work'], ['#audits', 'audits'], ['#geckon', 'geckon'], ['#projects', 'open source']]
+    .map(([q, name]) => ({ el: document.querySelector(q), name })).filter(s => s.el);
+  const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = '<i class="fill"></i>' + secs.map(() => '<em class="tick"></em>').join('') +
+    '<b class="pkt"></b><span class="txl"><span class="txh"></span><span class="txs"></span></span>';
+  document.body.append(rail);
+  const ticks = [...rail.querySelectorAll('.tick')], txh = rail.querySelector('.txh'), txs = rail.querySelector('.txs');
+  const txHash = '0x' + hashOf(String(Date.now())).slice(0, 4) + '…' + hashOf('endale').slice(0, 4);
+  const place = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    secs.forEach((s, i) => { s.at = clamp((s.el.getBoundingClientRect().top + scrollY - innerHeight * .35) / max); ticks[i].style.setProperty('--at', s.at.toFixed(4)); });
+  };
+  let cur = -1, confirmTimer = 0;
+  const track = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = clamp(scrollY / max);
+    let idx = 0; secs.forEach((s, i) => { if (s.at <= p + .002) idx = i; });
+    if (idx === cur) return; cur = idx;
+    ticks.forEach((tk, i) => tk.classList.toggle('done', i <= idx));
+    txh.textContent = 'tx ' + txHash + ' → ' + secs[idx].name;
+    txs.textContent = 'pending…'; txs.classList.remove('ok');
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(() => { txs.textContent = '✓ block #' + String(idx).padStart(3, '0') + ' confirmed'; txs.classList.add('ok'); }, 650);
+    const h = secs[idx].el.querySelector('h2'); if (h) decode(h);
+  };
+  let q6 = false;
+  addEventListener('scroll', () => { if (!q6) { q6 = true; requestAnimationFrame(() => { q6 = false; track(); }); } }, { passive: true });
+  addEventListener('resize', () => { place(); cur = -1; track(); });
+  addEventListener('load', () => { place(); cur = -1; track(); });
+  place(); track();
+
+  // 7. The chain carries on down the page. On wide screens each section's block also turns in the right
+  // margin as a 3D cube: it flies together as its section scrolls in, confirms with a flash and its hash,
+  // and links to the block before it, with packets running down the links.
+  const pc = document.createElement('canvas'); pc.className = 'pagechain'; pc.setAttribute('aria-hidden', 'true');
+  document.body.append(pc);
+  const pg = pc.getContext('2d');
+  const pcubes = frames.map((f, i) => ({ f, scatter: CUBE.map(() => [rand(-6, 6), rand(-7, 7), rand(-6, 6)]), flash: -1,
+    label: '#' + String(i + 1).padStart(3, '0') + ' ' + chainHashes[i + 1].slice(0, 6), head: i === frames.length - 1 }));
+  let PW = 0, PH = 0, pOn = false, praf = 0, pLive = !document.hidden, mx = 0, my = 0, smx = 0, smy = 0;
+  const psize = () => {
+    PW = document.documentElement.clientWidth; PH = innerHeight; pOn = PW >= 1150; pc.hidden = !pOn;
+    if (!pOn) return;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    pc.width = PW * dpr; pc.height = PH * dpr; pg.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const cubeAt = (ox, oy, u, yaw, pitch, a, sc) => {
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return CUBE.map((v, j) => {
+      const x0 = (v[0] + (sc[j][0] - v[0]) * (1 - a)) * u, y0 = (v[1] + (sc[j][1] - v[1]) * (1 - a)) * u, z0 = (v[2] + (sc[j][2] - v[2]) * (1 - a)) * u;
+      const x1 = x0 * cyw + z0 * syw, z1 = -x0 * syw + z0 * cyw, y1 = y0 * cp - z1 * sp, z2 = y0 * sp + z1 * cp;
+      const k = 600 / (600 + z2); return [ox + x1 * k, oy + y1 * k];
+    });
+  };
+  const pframe = (now) => {
+    praf = 0; if (!pOn || !pLive) return;
+    const t = now / 1000;
+    smx += (mx - smx) * .05; smy += (my - smy) * .05;
+    pg.clearRect(0, 0, PW, PH);
+    const gut = (PW - 860) / 2, x = PW - gut / 2, u = Math.min(17, gut / 10);
+    const ps = pcubes.map(b => { const top = b.f.getBoundingClientRect().top; return { b, y: top + 58, a: ease(clamp((PH * .92 - top) / (PH * .42))) }; });
+    const link = (y0, y1, grow, alpha) => {
+      if (grow <= 0 || (y0 < -40 && y1 < -40) || (y0 > PH + 40 && y1 > PH + 40)) return;
+      pg.strokeStyle = `rgba(147,174,224,${alpha})`; pg.setLineDash([4, 6]); pg.lineWidth = 1;
+      pg.beginPath(); pg.moveTo(x, y0); pg.lineTo(x, y0 + (y1 - y0) * grow); pg.stroke(); pg.setLineDash([]);
+    };
+    // a lead-in from the genesis block in the hero, then a link between each pair of blocks
+    link(Math.max(-40, hero.getBoundingClientRect().bottom), ps[0].y - u * 2, ps[0].a, .3);
+    for (let i = 0; i < ps.length - 1; i++) {
+      const A = ps[i], B = ps[i + 1]; if (A.a < .95) continue;
+      const y0 = A.y + u * 2, y1 = B.y - u * 2;
+      link(y0, y1, clamp(B.a * 1.15), .38);
+      if (B.a >= 1 && y1 > -20 && y0 < PH + 20) for (let k = 0; k < 2; k++) {
+        const f = (t * .18 + i * .31 + k * .5) % 1, py = y0 + (y1 - y0) * f;
+        pg.fillStyle = 'rgba(233,162,124,.85)'; pg.save(); pg.translate(x, py); pg.rotate(Math.PI / 4); pg.fillRect(-2.5, -2.5, 5, 5); pg.restore();
+      }
+    }
+    ps.forEach(({ b, y, a }, i) => {
+      if (a <= .01 || y < -80 || y > PH + 80) return;
+      if (a < .98) b.flash = -1;
+      if (a >= .999 && b.flash < 0) b.flash = t;
+      const rgb = b.head ? '147,174,224' : '200,173,127', al = .3 + a * .7;
+      const pts = cubeAt(x, y, u, t * .3 + i * .9 + smx * .9, -.42 + smy * .5, a, b.scatter);
+      pg.fillStyle = `rgba(${rgb},${(.06 * al).toFixed(3)})`;
+      FACES.forEach(fc => { pg.beginPath(); fc.forEach((v, n) => n ? pg.lineTo(pts[v][0], pts[v][1]) : pg.moveTo(pts[v][0], pts[v][1])); pg.closePath(); pg.fill(); });
+      const edges = (w, c) => { pg.strokeStyle = c; pg.lineWidth = w; pg.beginPath();
+        EDGES.forEach(([p, q]) => { pg.moveTo(pts[p][0], pts[p][1]); pg.lineTo(pts[q][0], pts[q][1]); }); pg.stroke(); };
+      edges(1.2, `rgba(${rgb},${(.65 * al).toFixed(3)})`);
+      if (b.flash >= 0) {
+        const fl = clamp(1 - (t - b.flash) / .7);
+        if (fl > 0) edges(2.2, `rgba(233,162,124,${(.8 * fl).toFixed(3)})`);
+        pg.font = '10px "JetBrains Mono", ui-monospace, monospace'; pg.textAlign = 'center';
+        pg.fillStyle = `rgba(${rgb},${(.85 * clamp((t - b.flash) / .5)).toFixed(3)})`;
+        pg.fillText(b.label, x, y + u * 2.9);
+      }
+    });
+    praf = requestAnimationFrame(pframe);
+  };
+  const pgo = () => { if (pOn && pLive && !praf) praf = requestAnimationFrame(pframe); };
+  document.addEventListener('visibilitychange', () => { pLive = !document.hidden; pgo(); });
+  addEventListener('pointermove', (e) => { mx = e.clientX / Math.max(1, PW) - .5; my = e.clientY / Math.max(1, PH) - .5; }, { passive: true });
+  addEventListener('resize', () => { psize(); pgo(); });
+  psize(); pgo();
+})();
+</script>
+
+<script>
+// Quote of the day: the same one the GitHub profile README shows. A daily workflow in
+// 0xendale/0xendale writes it into README.md; read it from there so both always match.
+// If it can't be read, the quote stays hidden rather than showing a stale one.
+(() => {
+  const box = document.querySelector('.quote');
+  fetch('https://raw.githubusercontent.com/0xendale/0xendale/master/README.md')
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(md => {
+      const m = md.match(/<i>"([^<]{1,400})"<\/i>[\s\S]{0,80}?<b>\s*—\s*([^<]{1,80})<\/b>/);
+      if (!m) return;
+      const quote = m[1].trim(), who = m[2].trim();
+      if (!quote || quote.includes('{__')) return;
+      box.querySelector('.q').textContent = '"' + quote + '"';
+      box.querySelector('.who').textContent = '— ' + who;
+      box.hidden = false;
+    })
+    .catch(() => {});
+})();
+</script>
+
+<script>
+// Click a screenshot to see it larger (works with reduced motion too).
+(() => {
+  const box = document.querySelector('.lightbox'), big = box.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; box.showModal();
+  }));
+  box.addEventListener('click', () => box.close());
+})();
+</script>
+
 </body>
 </html>
