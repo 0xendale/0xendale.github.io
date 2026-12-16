@@ -164,6 +164,15 @@
     .gallery figure { translate: 0 calc((.5 - var(--v, .5)) * var(--k, 0px)); }
     .gallery figure:nth-child(1) { --k: 50px; } .gallery figure:nth-child(2) { --k: 110px; }
     .gallery figure:nth-child(3) { --k: 70px; }  .gallery figure:nth-child(4) { --k: 130px; }
+    .gallery figure:nth-child(5) { --k: 90px; }  .gallery figure:nth-child(6) { --k: 40px; }
+    .gallery img { height: auto; cursor: zoom-in; }
+    .demo { margin: 40px auto 0; max-width: 300px; text-align: center; }
+    .demo video { width: 100%; height: auto; display: block; border-radius: 20px; border: 3px solid #0b1b4a; background: #0b1b4a;
+      box-shadow: 0 18px 40px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(255,106,19,.35); }
+    .demo figcaption { font-family: var(--mono); font-size: .78rem; margin-top: 10px; color: rgba(255,255,255,.85); }
+    .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 420px); }
+    .lightbox::backdrop { background: rgba(8,10,20,.82); }
+    .lightbox img { width: 100%; height: auto; max-height: 90vh; object-fit: contain; display: block; border-radius: 18px; }
 
     /* Extra flavour: hex field and cursor glow in the hero, decoding name,
        blocks on the timeline, tilt cards, magnetic pills, counters, and an easter egg. */
@@ -264,7 +273,7 @@
             <p>A side project of mine: a display system for collectibles, a grid of RGB-lit cells you control from your phone over Bluetooth.</p>
             <ul>
               <li><strong>Firmware:</strong> written in C; it drives the LED grid and takes commands from the app over Bluetooth. <!-- TODO(Endale): add chip, stack and features once the C repo is checked --></li>
-              <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects and a feed of collector posts.</li>
+              <li><strong>App:</strong> Flutter for iOS and Android, with device pairing, a per-cell colour studio, lighting effects, layouts for several units and a feed of collector posts.</li>
               <li><strong>Backend:</strong> Firebase, with a Cloud Functions pipeline that verifies and moderates posted photos.</li>
             </ul>
             <!-- TODO(Endale): firmware repo link once public -->
@@ -273,14 +282,19 @@
             <i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-1.75s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.40s"></i><i style="animation-delay:-1.75s"></i><i style="animation-delay:-2.10s"></i>
           </div>
         </div>
-        <!-- App screenshots: drop PNGs into assets/geckon/ and swap each .shot div for
-             <img src="assets/geckon/FILE.png" alt="..." loading="lazy" /> -->
         <div class="gallery">
-          <figure><div class="shot">Screenshot to come</div><figcaption>Studio</figcaption></figure>
-          <figure><div class="shot">Screenshot to come</div><figcaption>Device scan</figcaption></figure>
-          <figure><div class="shot">Screenshot to come</div><figcaption>Feed</figcaption></figure>
-          <figure><div class="shot">Screenshot to come</div><figcaption>Hardware</figcaption></figure>
+          <figure><img src="assets/geckon/boot.webp" alt="Geckon Studio start screen running its system calibration checks" width="600" height="1301" loading="lazy" /><figcaption>Boot</figcaption></figure>
+          <figure><img src="assets/geckon/radar.webp" alt="Radar scan screen finding a Geckon Display over Bluetooth" width="600" height="1301" loading="lazy" /><figcaption>Radar scan</figcaption></figure>
+          <figure><img src="assets/geckon/studio.webp" alt="Studio screen with a grid of coloured cells and effect buttons" width="600" height="1301" loading="lazy" /><figcaption>Studio</figcaption></figure>
+          <figure><img src="assets/geckon/colour.webp" alt="Colour wheel and swatches for painting a cell" width="600" height="1301" loading="lazy" /><figcaption>Colour</figcaption></figure>
+          <figure><img src="assets/geckon/effects.webp" alt="Effect list: static, breathing, rainbow, sweep, fade-in, comet, twinkle, fire and aurora" width="600" height="1301" loading="lazy" /><figcaption>Effects</figcaption></figure>
+          <figure><img src="assets/geckon/cluster.webp" alt="Smart cluster sheet for arranging several units as a row, grid or L-shape" width="600" height="1301" loading="lazy" /><figcaption>Smart cluster</figcaption></figure>
         </div>
+        <figure class="demo">
+          <video src="assets/geckon/demo.mp4" poster="assets/geckon/demo-poster.webp" width="480" height="854" muted loop playsinline controls preload="none"
+                 aria-label="Demo video: changing colours and effects on an LED strip from the Geckon app"></video>
+          <figcaption>Demo: changing colours and effects on an LED strip from the app</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -297,6 +311,8 @@
       <p class="more">More, including <a href="https://github.com/0xendale/ecvrf">ecvrf</a> and <a href="https://github.com/Godz-Eyes/godz-eyes-bot">Godz Eyes Bot</a>, on <a href="https://github.com/0xendale?tab=repositories">GitHub</a> →</p>
     </section>
   </main>
+
+  <dialog class="lightbox" aria-label="Screenshot"><img alt="" /></dialog>
 
   <footer>
     <div class="wrap">
@@ -486,7 +502,22 @@
     decode();
   });
 
+  // Demo video plays only while it is on screen.
+  const vid = document.querySelector('.demo video');
+  if (vid) new IntersectionObserver(([en]) => { if (en.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }, { threshold: .5 }).observe(vid);
+
   console.log('%cgm, curious one. Source: https://github.com/0xendale/0xendale.github.io', 'color:#c5a059;font-family:monospace');
+})();
+</script>
+
+<script>
+// Click a screenshot to see it larger (works with reduced motion too).
+(() => {
+  const box = document.querySelector('.lightbox'), big = box.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; box.showModal();
+  }));
+  box.addEventListener('click', () => box.close());
 })();
 </script>
 
