@@ -109,7 +109,7 @@
 
     footer { margin-top: 56px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
     blockquote { margin: 0 0 12px; font-style: italic; }
-    blockquote span { font-style: normal; color: var(--gold-ink); }
+    blockquote .who { font-style: normal; color: var(--gold-ink); }
 
     /* Motion */
     .avatar-wrap { position: relative; width: 148px; height: 148px; }
@@ -314,7 +314,7 @@
 
   <footer>
     <div class="wrap">
-      <blockquote>"Love is the expression of one's values." <span>— Ayn Rand</span></blockquote>
+      <blockquote class="quote" hidden><span class="q"></span> <span class="who"></span></blockquote>
       <p>© 2026 Dinh An Dai · Ho Chi Minh City <span class="hint">· psst, type gm</span></p>
     </div>
   </footer>
@@ -505,6 +505,27 @@
   if (vid) new IntersectionObserver(([en]) => { if (en.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }, { threshold: .5 }).observe(vid);
 
   console.log('%cgm, curious one. Source: https://github.com/0xendale/0xendale.github.io', 'color:#c8ad7f;font-family:monospace');
+})();
+</script>
+
+<script>
+// Quote of the day: the same one the GitHub profile README shows. A daily workflow in
+// 0xendale/0xendale writes it into README.md; read it from there so both always match.
+// If it can't be read, the quote stays hidden rather than showing a stale one.
+(() => {
+  const box = document.querySelector('.quote');
+  fetch('https://raw.githubusercontent.com/0xendale/0xendale/master/README.md')
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(md => {
+      const m = md.match(/<i>"([^<]{1,400})"<\/i>[\s\S]{0,80}?<b>\s*—\s*([^<]{1,80})<\/b>/);
+      if (!m) return;
+      const quote = m[1].trim(), who = m[2].trim();
+      if (!quote || quote.includes('{__')) return;
+      box.querySelector('.q').textContent = '"' + quote + '"';
+      box.querySelector('.who').textContent = '— ' + who;
+      box.hidden = false;
+    })
+    .catch(() => {});
 })();
 </script>
 
