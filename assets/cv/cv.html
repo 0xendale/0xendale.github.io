@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dinh An Dai</title>
+<!-- Source of dinh-an-dai-cv.pdf. Print to A4 PDF from Chrome with headers and footers off. -->
+<!-- Static Inter files: Chrome embeds the variable font as Type 3, which some CV parsers read badly. -->
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-400-italic.css" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 36pt 44pt 34pt; }
+  body { margin: 0 auto; max-width: 507pt; font: 9.2pt/1.34 Inter, Arial, sans-serif; color: #22252b; font-variant-ligatures: none; }
+  @media screen { body { padding: 24pt 16pt; } }
+  a { color: #8a5a14; text-decoration: none; }
+  p { margin: 0 0 2.5pt; }
+  h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 3pt; }
+  h2 { font-size: 11pt; line-height: 1.3; color: #8a5a14; margin: 8pt 0 3pt; }
+  h3 { font-size: 10pt; line-height: 1.3; margin: 5pt 0 1pt; }
+  h4 { font-size: 9.2pt; line-height: 1.34; margin: 3pt 0 1.5pt; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  ul { margin: 0; padding-left: 24pt; }
+  li { margin-bottom: 1.8pt; padding-left: 6pt; }
+  li, .project { break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>Dinh An Dai</h1>
+<p>Senior Protocol Engineer | Blockchain Infrastructure, Smart Contracts &amp; Backend Systems</p>
+<p>HCMC, Vietnam | Open to remote, contract and relocation | <a href="mailto:endadinh@gmail.com">endadinh@gmail.com</a></p>
+<p><a href="https://linkedin.com/in/endadinh">linkedin.com/in/endadinh</a> | <a href="https://github.com/0xendale">github.com/0xendale</a> | <a href="https://github.com/endale98">github.com/endale98</a> | <a href="https://0xendale.github.io/">0xendale.github.io</a></p>
+
+<h2>SUMMARY</h2>
+<p>Protocol engineer with 5+ years of experience building blockchain infrastructure, production smart contracts and backend services in Rust, Go and TypeScript. Experience spans Viction client migration, a Rust and PostgreSQL data backend, multichain token-sale contracts, on-chain game systems, staking protocols, and Solana DLMM rewards and integration tooling.</p>
+<p>Works with AI coding agents on production code. Outside work, writes open-source Rust and TypeScript tooling for data pipelines and AI coding agents, and builds Geckon, a hobby LED display for collectibles.</p>
+
+<h2>EXPERIENCE</h2>
+<h3>Senior Protocol Engineer | Ninety Eight (Coin98)</h3>
+<p>Sep 2022 to Dec 2026 | <a href="https://ne.xyz/">ne.xyz</a>. Protocol Engineer Sep 2022 to Dec 2025, Senior Protocol Engineer from Dec 2025. Best Performance of the Year, 2024.</p>
+<h4>Viction, chain client migration | Go</h4>
+<ul>
+<li>Independently researched and implemented core migration components from the legacy Viction client to vic-geth: transaction handling, processor flow, Viction hooks, legacy transactions, and native trading and lending transactions.</li>
+<li>Delivered migration components included in the initial mainnet release, with the full migration still in planning.</li>
+<li>Investigated and resolved migration-related issues across tracing, consensus, and mining, and supported the engineering manager with code reviews. <a href="https://viction.xyz/">Viction</a> | <a href="https://github.com/BuildOnViction">Codebase</a></li>
+</ul>
+<h4>Viction, blockchain data backend | Rust, PostgreSQL</h4>
+<ul>
+<li>Worked on the committer module for persisting fetched on-chain data to PostgreSQL, with a focus on data completeness and consistency.</li>
+<li>Worked on masternode data fetching and persistence, covering the masternode list, interaction events, current masternode information, and distributed rewards.</li>
+</ul>
+<h4>Starship, multichain token launchpad | Solidity, Move, Rust</h4>
+<ul>
+<li>Owned implementation of the complete smart-contract suite for sale rounds and sale pools, independently translating product requirements into on-chain logic.</li>
+<li>Developed contracts across EVM, Solana, Aptos, and CosmWasm, with the EVM implementation deployed to production on Viction. Supported 10+ launches raising $4M+. <a href="https://starship.network/">Starship</a> | <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Starship-audit-report.pdf">Audit</a></li>
+</ul>
+<h4>Eternals, on-chain game systems | Solidity</h4>
+<ul>
+<li>Independently researched and implemented the complete production smart-contract suite on Viction from product requirements, covering in-game items, purchase and sale mechanics, upgrades, evolution, referrals, and achievements. NFT and PFP collections recorded $600K+ in combined trading volume. <a href="https://www.eternals.game/">Eternals</a></li>
+</ul>
+<h4>Defusion, VIC staking protocol</h4>
+<ul>
+<li>Owned implementation of the complete production smart-contract suite, enabling users to stake native VIC, receive SVIC representing their stake, and earn masternode rewards without operating nodes.</li>
+<li>Implemented reward-distribution logic for masternodes with smart-contract owner addresses.</li>
+<li>Protocol scale as of Sep 2026: 22M VIC staked, 94 masternodes, and 9,000+ stakers. <a href="https://www.defusion.xyz/">Defusion</a></li>
+</ul>
+<h4>TON Network | FunC</h4>
+<ul>
+<li>Ported aggregator logic to FunC for SuperLink and Coin98 Vault, working with TON's asynchronous actor model.</li>
+</ul>
+<h3>Protocol Engineer | Saros Finance</h3>
+<p>Sep 2024 to Sep 2025 | <a href="https://saros.xyz/pools">saros.xyz</a> | <a href="https://github.com/saros-xyz">github.com/saros-xyz</a></p>
+<ul>
+<li>Implemented reward-distribution smart contracts for the DLMM protocol, including reward allocation across liquidity bins and updates to reward mechanisms based on product requirements.</li>
+<li>Independently researched and developed a Rust SDK enabling third-party platforms to fetch quotes and execute swaps on Saros, with production integrations including MEXC, Jupiter, and Raydium.</li>
+<li>Protocol scale: $100M+ peak TVL and $900M+ all-time trading volume. <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-Liquidity-Book-audit-report.pdf">Core audit</a> | <a href="https://github.com/cybring-xyz/audit-reports/blob/main/Saros-DLMM-Reward-final-audit-report.pdf">Rewards audit</a></li>
+</ul>
+<div class="project"><h3>Backend / Blockchain Developer | Uniontek Training Technology JSC</h3>
+<p>Nov 2021 to 2022</p>
+<ul>
+<li>Developed smart contracts and backend services, including SDKs and APIs for interacting with smart contracts.</li>
+</ul></div>
+
+<h2>HOW I WORK WITH AI</h2>
+<ul>
+<li><b>Writing code:</b> write production code with coding agents and review it personally before it merges.</li>
+<li><b>Reading and debugging:</b> use AI to trace code paths and find the cause of bugs in large codebases such as the Viction client and vic-geth.</li>
+<li><b>Building agent tools:</b> open-source MCP servers and tools that give agents structured, checkable results: EVM Agent Toolkit, game-theory-mcp and snapjudge (see Projects).</li>
+</ul>
+
+<h2>SKILLS</h2>
+<ul>
+<li><b>Languages:</b> Rust, Go, TypeScript, Solidity, Move, FunC</li>
+<li><b>Smart contracts:</b> EVM (Solidity, Hardhat, Foundry), Solana (Rust, Anchor), Aptos (Move), CosmWasm (Rust), TON (FunC)</li>
+<li><b>Backend and data:</b> PostgreSQL, SQLite, Firebase Cloud Functions, API and SDK development, data pipelines</li>
+<li><b>Domains:</b> chain client migration (geth-based), staking, Solana DLMM</li>
+<li><b>AI tooling:</b> MCP (Model Context Protocol) servers, coding-agent tooling</li>
+<li><b>Audited work:</b> production contracts independently audited by Cybring: Starship (Feb 2025), Saros Liquidity Book (Jun 2025) and Saros DLMM rewards (Oct 2025); every critical and high finding fixed. Reports: <a href="https://github.com/cybring-xyz/audit-reports">github.com/cybring-xyz/audit-reports</a></li>
+</ul>
+
+<h2>PROJECTS</h2>
+<h4>Geckon, phygital display system | Flutter, Firebase</h4>
+<p>Side project, since 2026</p>
+<ul>
+<li>Hobby firmware for a Pro Micro nRF52840 driving a 144-LED WS2812B strip: Bluetooth LE control from the app, 9 light effects and over-the-air updates. Source: <a href="https://github.com/geckon-labs/geckon-firmware-c">github.com/geckon-labs/geckon-firmware-c</a> (MIT)</li>
+<li>Flutter app for iOS and Android: BLE scanning and pairing, a per-cell colour studio with lighting effects, and a social feed of collector posts.</li>
+<li>Firebase backend: a Cloud Functions post pipeline that checks HMAC-signed image watermarks, rate-limits uploads server-side and moderates images.</li>
+<li>App screenshots and demo video: <a href="https://0xendale.github.io/#geckon">0xendale.github.io</a> (Geckon section)</li>
+</ul>
+<div class="project"><h4>EVM Agent Toolkit | TypeScript</h4>
+<p>An MCP server that gives AI coding agents schema-validated EVM tools: Slither scanning, Foundry gas reports and compiler diagnostics, and transaction simulation. Grew out of the EVM Skills Hub library. <a href="https://github.com/0xendale/evm-agent-toolkit">github.com/0xendale/evm-agent-toolkit</a></p></div>
+<div class="project"><h4>game-theory-mcp | Rust, published on crates.io</h4>
+<p>An MCP server that gives LLMs exact game-theoretic computation: equilibrium solving, dominance analysis and game classification, with no network calls or stored state. <a href="https://github.com/0xendale/game-theory-mcp">github.com/0xendale/game-theory-mcp</a></p></div>
+<div class="project"><h4>snapjudge | Rust</h4>
+<p>A CLI and judge runtime that finds LLM call sites making bounded decisions and measures whether TypeSafe Jev can answer them, with an MCP mode and OpenCode and Claude Code adapters. <a href="https://github.com/0xendale/snapjudge">github.com/0xendale/snapjudge</a></p></div>
+<div class="project"><h4>agent-jit | Rust (experimental, MIT)</h4>
+<p>Records repeated, repository-specific coding workflows from Claude Code and OpenCode sessions so they can later be compiled into deterministic, sandboxed capabilities. Private SQLite state with crash-recoverable event spools, redacted event normalization and versioned JSON schemas. <a href="https://github.com/0xendale/agent-jit">github.com/0xendale/agent-jit</a></p></div>
+<div class="project"><h4>pipeline-viz | Rust, published on crates.io</h4>
+<p>Item-level visualization for Rust data pipelines that shows where and why processing stalls, with zero overhead when the viz feature is off. <a href="https://github.com/0xendale/pipeline-viz">github.com/0xendale/pipeline-viz</a></p></div>
+<div class="project"><h4>Godz Eyes Bot | TypeScript, viem (MIT)</h4>
+<p>A Telegram bot that watches swaps on Viction in real time and alerts whale trades on VRC25 tokens, detecting buy or sell direction through multi-hop routes and native VIC transfers, with OneID address labels and broadcasting to several groups. <a href="https://github.com/Godz-Eyes/godz-eyes-bot">github.com/Godz-Eyes/godz-eyes-bot</a></p></div>
+<p><b>Also:</b> Elliptic Curve VRF (ecvrf), memtree (markdown memory-store checker). More at <a href="https://github.com/0xendale?tab=repositories">github.com/0xendale</a></p>
+<p><i>Dinh An Dai | Updated Dec 2026</i></p>
+</body>
+</html>
