@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Endale (Dinh An Dai) · Protocol Engineer</title>
-  <meta name="description" content="Dinh An Dai (Endale), Senior Protocol Engineer at Ninety Eight in Ho Chi Minh City. Blockchain infrastructure, smart contracts, Rust tooling, and Geckon." />
+  <meta name="description" content="Dinh An Dai (Endale), Senior Protocol Engineer at Ninety Eight in Ho Chi Minh City. Blockchain infrastructure, smart contracts, Rust, and developer tools for AI coding agents." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -51,7 +51,7 @@
       padding: 6px 12px; border-radius: 999px;
     }
     .pills a:hover { background: var(--gold); color: var(--night); text-decoration: none; }
-    .stack { margin-top: 36px; font-family: var(--mono); font-size: .8rem; color: #9a958a; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .hero .stack { margin-top: 36px; font-family: var(--mono); font-size: .8rem; color: #9a958a; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .stack span::before { content: "◆ "; color: var(--gold); }
     @media (max-width: 620px) {
       .hero .wrap { grid-template-columns: 1fr; }
@@ -294,14 +294,14 @@
       </div>
     </div>
     <div class="wrap stack">
-      <span>Rust</span><span>Go</span><span>TypeScript</span><span>Smart contracts · EVM, Solana, TON</span>
+      <span>Rust</span><span>Go</span><span>TypeScript</span><span>Smart contracts · EVM, Solana, TON</span><span>MCP · AI agent tooling</span>
     </div>
   </header>
 
   <main>
     <section class="wrap blockframe" id="about">
       <h2>About</h2>
-      <p>I build blockchain infrastructure and production smart contracts. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
+      <p>I build blockchain infrastructure, production smart contracts and backend services. Since 2021 I have worked on the Viction chain client, multichain token-sale contracts, on-chain games, staking protocols, and Solana DLMM rewards and integration tooling.</p>
       <p>Outside work I write small open-source Rust and TypeScript tools for data pipelines and AI coding agents, and tinker with Geckon, a hobby LED display for collectibles.</p>
     </section>
 
@@ -334,6 +334,17 @@
           <ul><li>Smart contracts and backend services, including SDKs and APIs for contract interaction.</li></ul>
         </div>
       </div>
+    </section>
+
+    <section class="wrap blockframe" id="ai">
+      <h2>How I work with AI</h2>
+      <p>I use coding agents in my day job and build open-source tools that make their output easier to check.</p>
+      <ul>
+        <li><strong>Writing code:</strong> I write production code with coding agents and review it myself before it merges.</li>
+        <li><strong>Reading and debugging:</strong> in large codebases such as the Viction client and vic-geth, I use AI to trace code paths and find the cause of a bug.</li>
+        <li><strong>Exact tools over guesses:</strong> <a href="https://github.com/0xendale/evm-agent-toolkit">EVM Agent Toolkit</a> turns Slither and Foundry output into structured data for agents, and <a href="https://github.com/0xendale/game-theory-mcp">game-theory-mcp</a> computes answers instead of letting the model estimate them.</li>
+        <li><strong>Evidence before trust:</strong> <a href="https://github.com/0xendale/repo-compass">repo-compass</a> (alpha) is a skill for Claude Code and Codex that shows which files support an answer and which tests ran, and leaves acceptance to a human reviewer.</li>
+      </ul>
     </section>
 
     <section class="wrap blockframe" id="audits">
@@ -401,7 +412,6 @@
     <section class="wrap blockframe" id="projects">
       <h2>Open source</h2>
       <div class="cards">
-        <div class="card ts"><span class="tag">TypeScript · pre-release</span><h3><a href="https://github.com/0xendale/dyl">Draw Your Life</a></h3><p>A local film studio for scripts, shot plans, animation preview and video export.</p></div>
         <div class="card rust"><span class="tag">Rust</span><h3><a href="https://github.com/0xendale/snapjudge">snapjudge</a></h3><p>Finds LLM call sites that make bounded decisions and measures whether a judge model can answer them.</p></div>
         <div class="card rust"><span class="tag">Rust · crates.io</span><h3><a href="https://github.com/0xendale/game-theory-mcp">game-theory-mcp</a></h3><p>An MCP server that computes game-theory answers exactly instead of letting the model guess.</p></div>
         <div class="card ts"><span class="tag">TypeScript · MCP</span><h3><a href="https://github.com/0xendale/evm-agent-toolkit">EVM Agent Toolkit</a></h3><p>Gives coding agents clean Slither, Foundry and simulation output.</p></div>
@@ -834,7 +844,7 @@
       n.replaceWith(s); return { el: s, full: s.textContent };
     });
   });
-  const secs = [['.hero', 'genesis'], ['#about', 'about'], ['#work', 'work'], ['#audits', 'audits'], ['#geckon', 'geckon'], ['#projects', 'open source']]
+  const secs = [['.hero', 'genesis'], ['#about', 'about'], ['#work', 'work'], ['#ai', 'ai'], ['#audits', 'audits'], ['#geckon', 'geckon'], ['#projects', 'open source']]
     .map(([q, name]) => ({ el: document.querySelector(q), name })).filter(s => s.el);
   const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');
   rail.innerHTML = '<i class="fill"></i>' + secs.map(() => '<em class="tick"></em>').join('') +
